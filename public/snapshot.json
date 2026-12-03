@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T11:16:01.926Z",
+  "generatedAt": "2026-12-03T13:35:37.080Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25294,6 +25294,261 @@
       "origin": "direct-official",
       "serviceStatus": "resolved",
       "publishedAt": "2026-12-01T14:43:33.000Z"
+    },
+    {
+      "id": "openai-news:https://openai.com/index/the-demand-for-frontier-intelligence",
+      "at": "2026-12-02T20:00:00.000Z",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "text": "The demand for frontier intelligence. OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/leave-a-nest",
+      "at": "2026-12-02T20:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/leave-a-nest",
+      "text": "How Leave a Nest’s CIO caught an outdated slide with his dot. The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/expanding-our-salesforce-partnership",
+      "at": "2026-12-02T01:05:00.000Z",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "text": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots. OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "at": "2026-12-02T08:00:00.000Z",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "text": "Joint statement on transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/godaddy",
+      "at": "2026-12-02T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/godaddy",
+      "text": "How GoDaddy brings OpenAI Daybreak into everyday security work. GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/momentic",
+      "at": "2026-12-02T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "text": "Momentic builds software tests that adapt as products change. Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "at": "2026-12-02T00:00:00.000Z",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "text": "Bringing dots to more people in ChatGPT. Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.22",
+      "at": "2026-12-03T13:06:56.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
+      "text": "rust-v0.175.0-alpha.22. Release 0.175.0-alpha.22",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.21",
+      "at": "2026-12-03T12:50:56.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.21",
+      "text": "0.175.0-alpha.21. Release 0.175.0-alpha.21",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.20",
+      "at": "2026-12-03T11:26:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.20",
+      "text": "0.175.0-alpha.20. Release 0.175.0-alpha.20",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.19",
+      "at": "2026-12-03T10:32:30.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
+      "text": "0.175.0-alpha.19. Release 0.175.0-alpha.19",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.18",
+      "at": "2026-12-03T09:07:42.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.18",
+      "text": "0.175.0-alpha.18. Release 0.175.0-alpha.18",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.17",
+      "at": "2026-12-03T07:27:41.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.17",
+      "text": "0.175.0-alpha.17. Release 0.175.0-alpha.17",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.16",
+      "at": "2026-12-03T05:57:58.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.16",
+      "text": "0.175.0-alpha.16. Release 0.175.0-alpha.16",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.15",
+      "at": "2026-12-03T04:19:47.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.15",
+      "text": "0.175.0-alpha.15. Release 0.175.0-alpha.15",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.14",
+      "at": "2026-12-03T02:48:35.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.14",
+      "text": "0.175.0-alpha.14. Release 0.175.0-alpha.14",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.13",
+      "at": "2026-12-03T01:24:34.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.13",
+      "text": "0.175.0-alpha.13. Release 0.175.0-alpha.13",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -25302,7 +25557,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-02T11:16:01.510Z",
+      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
       "error": null,
       "count": 150
     },
@@ -25311,7 +25566,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-02T11:16:01.510Z",
+      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
       "error": null,
       "count": 10
     },
@@ -25320,7 +25575,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-02T11:16:01.510Z",
+      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
       "error": null,
       "count": 25
     }
@@ -100461,6 +100716,346 @@
         "serviceStatus": "resolved",
         "publishedAt": "2026-12-01T14:43:33.000Z"
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/the-demand-for-frontier-intelligence:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/the-demand-for-frontier-intelligence",
+        "at": "2026-12-02T20:00:00.000Z",
+        "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+        "text": "The demand for frontier intelligence. OpenAI Economic Research examines how business use of frontier reasoning models is growing and how usage varies across roles and capabilities.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/leave-a-nest:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/leave-a-nest",
+        "at": "2026-12-02T20:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/leave-a-nest",
+        "text": "How Leave a Nest’s CIO caught an outdated slide with his dot. The day before a seminar, George Yoshida’s dot spotted an outdated slide. The CIO of Leave a Nest shares how his dot also helps him handle IT requests in Slack.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/expanding-our-salesforce-partnership:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/expanding-our-salesforce-partnership",
+        "at": "2026-12-02T01:05:00.000Z",
+        "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+        "text": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots. OpenAI and Salesforce expand their partnership to bring sales, marketing, and revenue operations workflows to ChatGPT and dots through the updated plugin.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "at": "2026-12-02T08:00:00.000Z",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "text": "Joint statement on transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/godaddy:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/godaddy",
+        "at": "2026-12-02T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/godaddy",
+        "text": "How GoDaddy brings OpenAI Daybreak into everyday security work. GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/momentic:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/momentic",
+        "at": "2026-12-02T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/momentic",
+        "text": "Momentic builds software tests that adapt as products change. Using GPT-6.2 Sol and GPT-6 Luna, Momentic’s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/bringing-dots-to-more-people-in-chatgpt:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "at": "2026-12-02T00:00:00.000Z",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "text": "Bringing dots to more people in ChatGPT. Dots are now available with ChatGPT Plus worldwide. Get a proactive assistant that handles everyday tasks, works across your apps, and helps at home and at work.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.22:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.22",
+        "at": "2026-12-03T13:06:56.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.22",
+        "text": "rust-v0.175.0-alpha.22. Release 0.175.0-alpha.22",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.21:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.21",
+        "at": "2026-12-03T12:50:56.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.21",
+        "text": "0.175.0-alpha.21. Release 0.175.0-alpha.21",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.20:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.20",
+        "at": "2026-12-03T11:26:51.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.20",
+        "text": "0.175.0-alpha.20. Release 0.175.0-alpha.20",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.19:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.19",
+        "at": "2026-12-03T10:32:30.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.19",
+        "text": "0.175.0-alpha.19. Release 0.175.0-alpha.19",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.18:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.18",
+        "at": "2026-12-03T09:07:42.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.18",
+        "text": "0.175.0-alpha.18. Release 0.175.0-alpha.18",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.17:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.17",
+        "at": "2026-12-03T07:27:41.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.17",
+        "text": "0.175.0-alpha.17. Release 0.175.0-alpha.17",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.16:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.16",
+        "at": "2026-12-03T05:57:58.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.16",
+        "text": "0.175.0-alpha.16. Release 0.175.0-alpha.16",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.15:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.15",
+        "at": "2026-12-03T04:19:47.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.15",
+        "text": "0.175.0-alpha.15. Release 0.175.0-alpha.15",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.14:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.14",
+        "at": "2026-12-03T02:48:35.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.14",
+        "text": "0.175.0-alpha.14. Release 0.175.0-alpha.14",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.13:2026-12-03T13:35:37.080Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-03T13:35:37.080Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.13",
+        "at": "2026-12-03T01:24:34.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.13",
+        "text": "0.175.0-alpha.13. Release 0.175.0-alpha.13",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -100496,7 +101091,8 @@
       "rust-v0.171.0-alpha.4": 1794594675767,
       "rust-v0.172.0": 1795480687000,
       "rust-v0.174.0-alpha.15": 1796128645094,
-      "rust-v0.175.0-alpha.5": 1796211061930
+      "rust-v0.175.0-alpha.5": 1796211061930,
+      "rust-v0.175.0-alpha.22": 1796305837084
     }
   }
 }
