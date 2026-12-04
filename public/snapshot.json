@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T13:35:37.080Z",
+  "generatedAt": "2026-12-04T08:22:49.721Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25549,6 +25549,201 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/how-we-measure-alignment",
+      "at": "2026-12-03T12:00:00.000Z",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "text": "How we measure alignment. We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/intuit",
+      "at": "2026-12-03T14:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "text": "Intuit and OpenAI build NightFalcon to secure complex workflows. NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/pillsbury",
+      "at": "2026-12-03T08:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/pillsbury",
+      "text": "Pillsbury is rethinking access to its collective legal knowledge. Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4",
+      "at": "2026-12-04T07:21:46.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
+      "text": "rust-v0.176.0-alpha.4. Release 0.176.0-alpha.4",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.3",
+      "at": "2026-12-04T07:00:36.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.3",
+      "text": "0.176.0-alpha.3. Release 0.176.0-alpha.3",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.2",
+      "at": "2026-12-04T05:30:56.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.2",
+      "text": "0.176.0-alpha.2. Release 0.176.0-alpha.2",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.1",
+      "at": "2026-12-04T01:58:18.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.1",
+      "text": "0.176.0-alpha.1. Release 0.176.0-alpha.1",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.174.0",
+      "at": "2026-12-04T02:06:59.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+      "text": "0.174.0. New Features Start a Cloud chat with codex --cloud , or reopen one with codex resume --cloud . Use --env &lt;ENV_ID&gt; to choose an environment for a new chat. The terminal also remembers the environment you select for each project. ( #65063 , #65033 ) Browse local and connected Cloud tasks together in the Agent Command Center. With features.tui_workspace enabled, you can dock and resize the task list beside a full-screen conversation on wide terminals. ( #64930 , #62986 , #62990 ) Review /diff beside your chat and open file citations with the entire cited line range highlighted. Supported terminals also preview local Markdown images directly in replies. ( #64258 , #64211 , #64254 ) Choose Auto, Concise, Detailed, or None for reasoning summaries in new chats under Sessions in /config . OpenAI models default to Auto in the terminal. ( #62904 , #62905 ) Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways by default. Compatible HTTPS gateways can populate the model picker from their /models endpoint. ( #64795 , #64791 , #63807 ) /status opens a tabbed report with live usage, rate limits, and the active chat’s confirmed permissions. Copy an individual field or the whole report. ( #64772 , #64396 ) Bug Fixes After a Cloud disconnect, the terminal can recover missed replies even in long chats, preserve your draft, and wait to send queued messages until history catches up. Press Ctrl+R if automatic reconnection fails. ( #64770 , #64932 , #63599 ) Read-only chats retain their restrictions across repeated resumes. Linux and Windows sandboxes also enforce filesystem restrictions when the same directory is reachable through a symlink or junction. ( #64829 , #64415 , #64416 ) codex exec honors configured approvals for new chats and inherits the saved policy and reviewer when resuming or forking. It warns when a human reviewer is required and declines requests that need interactive approval. ( #63515 ) Interrupting a turn during startup preserves the accepted prompt in history and stops a resumable shell command that was still starting. ( #63523 , #64753 ) Multiline pastes keep their line breaks and indentation in terminals that send pasted text as keystrokes, preventing a pasted newline from submitting the prompt early. ( #63785 ) Arabic and Hebrew text mixed with code, URLs, or numbers displays in the correct reading order in transcripts and resume previews. Copying preserves the original text. ( #63844 , #63845 ) Documentation The bundled MCP status line guide shows how to lay out fields and badges and provide a plain-text fallback for older clients. ( #64814 ) The CLI README now illustrates a code change with its inline diff and a side-by-side preview of the benchmark results. ( #63708 ) Chores Remote plugin installs and updates verify the digest and signature of signed archives before extracting files. ( #63487 , #63489 ) Restoring long chats batches history pages and terminal writes, reducing repeated scrollback redraws. ( #64005 , #64204 ) The CLI now ships with ripgrep 16.0.0 for file searches. ( #63811 ) Changelog Full Changelog: rust-v0.173.0...rust-v0.174.0 #62863 Ask the Responses API to omit the echoed tool catalog @charliemarsh-oai #62864 Keep agent concurrency guidance when native tools are disabled @rhan-oai #62865 Defer Windows sandbox owner restoration until sign-in @chess-oai #62867 Enable configuration server OAuth during app-server startup @arnavpatidar-OAI #62870 Use runtime authentication for TUI WebRTC calls @cooper-oai #62871 Preserve per-image metadata in app-server image generation items @sidlak-oai #62876 Prewarm MCP servers during cloud catalog refresh @jaychen-openai #62879 Allow new threads to opt out of Daybreak propagation @nedh-oai #62882 Compose managed domain rules across network config layers @viyatb-oai #62883 Tag user reports with the latest reasoning removal status @akira-oai #62884 Track explicit web search modes and expose indexed in the SDK @winston-openai #62888 Use a shared ToolCallId for dispatched tool invocations @cassirer-openai #62889 Avoid temporary JSON buffers when sizing executed tool call metadata @sebastian-oai #62893 Broaden legacy fallback for MCP discovery over HTTP @tsarlandie-oai #62894 Add an opt-in indexed web search default @winston-openai #62896 Allow model catalogs to set initial collaboration guidance @dylan-hurd-oai #62898 Distinguish conversation item IDs from Responses IDs in traces @cassirer-openai #62903 Enable concurrent reasoning summaries by default @etraut-openai #62904 Use automatic reasoning summaries by default in the TUI @etraut-openai #62905 Add a reasoning summary picker to /config @etraut-openai #62906 Report HTTP MCP startup problems clearly in codex exec @etraut-openai #62931 Forward TUI clipboard copies to Rex clients @etraut-openai #62932 Fix reasoning summary config lookup and request snapshot @anp-oai #62933 Skip empty permissions messages in the initial context @rhan-oai #62986 Dock the Agent Command Center beside the conversation @fcoury-oai #62990 Make Command Center easier to navigate in the TUI workspace @fcoury-oai #63013 Support the Orca integrated terminal @etraut-openai #63022 Fix clipboard text fallback and guard pending pastes in the TUI @etraut-openai #63036 Complete named settings for TUI slash commands @bc-openai #63046 Refresh the Code Mode exec catalog when helper signatures change @akira-oai #63047 Select and copy Markdown blocks in the transcript @fcoury-oai #63054 Suppress TUI completion popups in shell mode @etraut-openai #63056 Keep the TUI transcript selection cursor visible @etraut-openai #63058 Keep Cloud reply stream recovery retryable after transient failures @bc-openai #63069 Add an async user messaging opt-in for spawned subagents @won-openai #63075 Prevent MCP reply POSTs from resolving pending requests @dylan-hurd-oai #63077 Share truncation logic for environment startup errors @anp-oai #63085 Preserve fenced code source in TUI transcript copy mod",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.28",
+      "at": "2026-12-04T01:07:48.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.28",
+      "text": "0.175.0-alpha.28. Release 0.175.0-alpha.28",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.27",
+      "at": "2026-12-03T22:52:00.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
+      "text": "0.175.0-alpha.27. Release 0.175.0-alpha.27",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.26",
+      "at": "2026-12-03T21:06:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26",
+      "text": "0.175.0-alpha.26. Release 0.175.0-alpha.26",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.25",
+      "at": "2026-12-03T19:19:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.25",
+      "text": "0.175.0-alpha.25. Release 0.175.0-alpha.25",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.24",
+      "at": "2026-12-03T17:51:56.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.24",
+      "text": "0.175.0-alpha.24. Release 0.175.0-alpha.24",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -25557,7 +25752,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
+      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
       "error": null,
       "count": 150
     },
@@ -25566,7 +25761,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
+      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
       "error": null,
       "count": 10
     },
@@ -25575,7 +25770,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-03T13:35:36.719Z",
+      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
       "error": null,
       "count": 25
     }
@@ -101056,6 +101251,266 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/how-we-measure-alignment:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/how-we-measure-alignment",
+        "at": "2026-12-03T12:00:00.000Z",
+        "url": "https://openai.com/index/how-we-measure-alignment",
+        "text": "How we measure alignment. We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/intuit:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/intuit",
+        "at": "2026-12-03T14:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/intuit",
+        "text": "Intuit and OpenAI build NightFalcon to secure complex workflows. NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/pillsbury:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/pillsbury",
+        "at": "2026-12-03T08:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/pillsbury",
+        "text": "Pillsbury is rethinking access to its collective legal knowledge. Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4",
+        "at": "2026-12-04T07:21:46.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
+        "text": "rust-v0.176.0-alpha.4. Release 0.176.0-alpha.4",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.3:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.3",
+        "at": "2026-12-04T07:00:36.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.3",
+        "text": "0.176.0-alpha.3. Release 0.176.0-alpha.3",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.2:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.2",
+        "at": "2026-12-04T05:30:56.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.2",
+        "text": "0.176.0-alpha.2. Release 0.176.0-alpha.2",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.1:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.1",
+        "at": "2026-12-04T01:58:18.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.1",
+        "text": "0.176.0-alpha.1. Release 0.176.0-alpha.1",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.174.0:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.174.0",
+        "at": "2026-12-04T02:06:59.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+        "text": "0.174.0. New Features Start a Cloud chat with codex --cloud , or reopen one with codex resume --cloud . Use --env &lt;ENV_ID&gt; to choose an environment for a new chat. The terminal also remembers the environment you select for each project. ( #65063 , #65033 ) Browse local and connected Cloud tasks together in the Agent Command Center. With features.tui_workspace enabled, you can dock and resize the task list beside a full-screen conversation on wide terminals. ( #64930 , #62986 , #62990 ) Review /diff beside your chat and open file citations with the entire cited line range highlighted. Supported terminals also preview local Markdown images directly in replies. ( #64258 , #64211 , #64254 ) Choose Auto, Concise, Detailed, or None for reasoning summaries in new chats under Sessions in /config . OpenAI models default to Auto in the terminal. ( #62904 , #62905 ) Terminal sign-in now offers guided setup for Google Cloud Vertex AI and custom gateways by default. Compatible HTTPS gateways can populate the model picker from their /models endpoint. ( #64795 , #64791 , #63807 ) /status opens a tabbed report with live usage, rate limits, and the active chat’s confirmed permissions. Copy an individual field or the whole report. ( #64772 , #64396 ) Bug Fixes After a Cloud disconnect, the terminal can recover missed replies even in long chats, preserve your draft, and wait to send queued messages until history catches up. Press Ctrl+R if automatic reconnection fails. ( #64770 , #64932 , #63599 ) Read-only chats retain their restrictions across repeated resumes. Linux and Windows sandboxes also enforce filesystem restrictions when the same directory is reachable through a symlink or junction. ( #64829 , #64415 , #64416 ) codex exec honors configured approvals for new chats and inherits the saved policy and reviewer when resuming or forking. It warns when a human reviewer is required and declines requests that need interactive approval. ( #63515 ) Interrupting a turn during startup preserves the accepted prompt in history and stops a resumable shell command that was still starting. ( #63523 , #64753 ) Multiline pastes keep their line breaks and indentation in terminals that send pasted text as keystrokes, preventing a pasted newline from submitting the prompt early. ( #63785 ) Arabic and Hebrew text mixed with code, URLs, or numbers displays in the correct reading order in transcripts and resume previews. Copying preserves the original text. ( #63844 , #63845 ) Documentation The bundled MCP status line guide shows how to lay out fields and badges and provide a plain-text fallback for older clients. ( #64814 ) The CLI README now illustrates a code change with its inline diff and a side-by-side preview of the benchmark results. ( #63708 ) Chores Remote plugin installs and updates verify the digest and signature of signed archives before extracting files. ( #63487 , #63489 ) Restoring long chats batches history pages and terminal writes, reducing repeated scrollback redraws. ( #64005 , #64204 ) The CLI now ships with ripgrep 16.0.0 for file searches. ( #63811 ) Changelog Full Changelog: rust-v0.173.0...rust-v0.174.0 #62863 Ask the Responses API to omit the echoed tool catalog @charliemarsh-oai #62864 Keep agent concurrency guidance when native tools are disabled @rhan-oai #62865 Defer Windows sandbox owner restoration until sign-in @chess-oai #62867 Enable configuration server OAuth during app-server startup @arnavpatidar-OAI #62870 Use runtime authentication for TUI WebRTC calls @cooper-oai #62871 Preserve per-image metadata in app-server image generation items @sidlak-oai #62876 Prewarm MCP servers during cloud catalog refresh @jaychen-openai #62879 Allow new threads to opt out of Daybreak propagation @nedh-oai #62882 Compose managed domain rules across network config layers @viyatb-oai #62883 Tag user reports with the latest reasoning removal status @akira-oai #62884 Track explicit web search modes and expose indexed in the SDK @winston-openai #62888 Use a shared ToolCallId for dispatched tool invocations @cassirer-openai #62889 Avoid temporary JSON buffers when sizing executed tool call metadata @sebastian-oai #62893 Broaden legacy fallback for MCP discovery over HTTP @tsarlandie-oai #62894 Add an opt-in indexed web search default @winston-openai #62896 Allow model catalogs to set initial collaboration guidance @dylan-hurd-oai #62898 Distinguish conversation item IDs from Responses IDs in traces @cassirer-openai #62903 Enable concurrent reasoning summaries by default @etraut-openai #62904 Use automatic reasoning summaries by default in the TUI @etraut-openai #62905 Add a reasoning summary picker to /config @etraut-openai #62906 Report HTTP MCP startup problems clearly in codex exec @etraut-openai #62931 Forward TUI clipboard copies to Rex clients @etraut-openai #62932 Fix reasoning summary config lookup and request snapshot @anp-oai #62933 Skip empty permissions messages in the initial context @rhan-oai #62986 Dock the Agent Command Center beside the conversation @fcoury-oai #62990 Make Command Center easier to navigate in the TUI workspace @fcoury-oai #63013 Support the Orca integrated terminal @etraut-openai #63022 Fix clipboard text fallback and guard pending pastes in the TUI @etraut-openai #63036 Complete named settings for TUI slash commands @bc-openai #63046 Refresh the Code Mode exec catalog when helper signatures change @akira-oai #63047 Select and copy Markdown blocks in the transcript @fcoury-oai #63054 Suppress TUI completion popups in shell mode @etraut-openai #63056 Keep the TUI transcript selection cursor visible @etraut-openai #63058 Keep Cloud reply stream recovery retryable after transient failures @bc-openai #63069 Add an async user messaging opt-in for spawned subagents @won-openai #63075 Prevent MCP reply POSTs from resolving pending requests @dylan-hurd-oai #63077 Share truncation logic for environment startup errors @anp-oai #63085 Preserve fenced code source in TUI transcript copy mod",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.28:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.28",
+        "at": "2026-12-04T01:07:48.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.28",
+        "text": "0.175.0-alpha.28. Release 0.175.0-alpha.28",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.27:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.27",
+        "at": "2026-12-03T22:52:00.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.27",
+        "text": "0.175.0-alpha.27. Release 0.175.0-alpha.27",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.26:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.26",
+        "at": "2026-12-03T21:06:49.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.26",
+        "text": "0.175.0-alpha.26. Release 0.175.0-alpha.26",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.25:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.25",
+        "at": "2026-12-03T19:19:49.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.25",
+        "text": "0.175.0-alpha.25. Release 0.175.0-alpha.25",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.24:2026-12-04T08:22:49.721Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T08:22:49.721Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.175.0-alpha.24",
+        "at": "2026-12-03T17:51:56.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.24",
+        "text": "0.175.0-alpha.24. Release 0.175.0-alpha.24",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -101092,7 +101547,8 @@
       "rust-v0.172.0": 1795480687000,
       "rust-v0.174.0-alpha.15": 1796128645094,
       "rust-v0.175.0-alpha.5": 1796211061930,
-      "rust-v0.175.0-alpha.22": 1796305837084
+      "rust-v0.175.0-alpha.22": 1796305837084,
+      "rust-v0.176.0-alpha.4": 1796373469724
     }
   }
 }
