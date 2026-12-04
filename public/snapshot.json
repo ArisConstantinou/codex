@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T08:22:49.721Z",
+  "generatedAt": "2026-12-04T17:22:40.326Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25597,9 +25597,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4",
-      "at": "2026-12-04T07:21:46.000Z",
+      "at": "2026-12-04T08:35:40.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
-      "text": "rust-v0.176.0-alpha.4. Release 0.176.0-alpha.4",
+      "text": "0.176.0-alpha.4. Release 0.176.0-alpha.4",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -25744,6 +25744,96 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/expanding-ai-access-california-government",
+      "at": "2026-12-04T16:00:00.000Z",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "text": "Expanding AI access for California’s public servants. Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9",
+      "at": "2026-12-04T17:02:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
+      "text": "rust-v0.176.0-alpha.9. Release 0.176.0-alpha.9",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.8",
+      "at": "2026-12-04T16:45:53.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8",
+      "text": "0.176.0-alpha.8. Release 0.176.0-alpha.8",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.7",
+      "at": "2026-12-04T13:12:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.7",
+      "text": "0.176.0-alpha.7. Release 0.176.0-alpha.7",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.6",
+      "at": "2026-12-04T11:41:26.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.6",
+      "text": "0.176.0-alpha.6. Release 0.176.0-alpha.6",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.5",
+      "at": "2026-12-04T10:01:01.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.5",
+      "text": "0.176.0-alpha.5. Release 0.176.0-alpha.5",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -25752,7 +25842,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
+      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
       "error": null,
       "count": 150
     },
@@ -25761,7 +25851,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
+      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
       "error": null,
       "count": 10
     },
@@ -25770,7 +25860,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-04T08:22:48.519Z",
+      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
       "error": null,
       "count": 25
     }
@@ -101511,6 +101601,146 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/expanding-ai-access-california-government:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/expanding-ai-access-california-government",
+        "at": "2026-12-04T16:00:00.000Z",
+        "url": "https://openai.com/index/expanding-ai-access-california-government",
+        "text": "Expanding AI access for California’s public servants. Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9",
+        "at": "2026-12-04T17:02:51.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
+        "text": "rust-v0.176.0-alpha.9. Release 0.176.0-alpha.9",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.8:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.8",
+        "at": "2026-12-04T16:45:53.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.8",
+        "text": "0.176.0-alpha.8. Release 0.176.0-alpha.8",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.7:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.7",
+        "at": "2026-12-04T13:12:49.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.7",
+        "text": "0.176.0-alpha.7. Release 0.176.0-alpha.7",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.6:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.6",
+        "at": "2026-12-04T11:41:26.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.6",
+        "text": "0.176.0-alpha.6. Release 0.176.0-alpha.6",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.5:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.5",
+        "at": "2026-12-04T10:01:01.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.5",
+        "text": "0.176.0-alpha.5. Release 0.176.0-alpha.5",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4:2026-12-04T17:22:40.326Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-04T17:22:40.326Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.4",
+        "at": "2026-12-04T08:35:40.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.4",
+        "text": "0.176.0-alpha.4. Release 0.176.0-alpha.4",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -101548,7 +101778,8 @@
       "rust-v0.174.0-alpha.15": 1796128645094,
       "rust-v0.175.0-alpha.5": 1796211061930,
       "rust-v0.175.0-alpha.22": 1796305837084,
-      "rust-v0.176.0-alpha.4": 1796373469724
+      "rust-v0.176.0-alpha.4": 1796373469724,
+      "rust-v0.176.0-alpha.9": 1796405860329
     }
   }
 }
