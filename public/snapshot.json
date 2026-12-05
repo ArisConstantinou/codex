@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T00:08:17.055Z",
+  "generatedAt": "2026-12-05T08:03:50.675Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25852,9 +25852,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13",
-      "at": "2026-12-04T23:17:20.000Z",
+      "at": "2026-12-05T00:27:36.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
-      "text": "rust-v0.176.0-alpha.13. Release 0.176.0-alpha.13",
+      "text": "0.176.0-alpha.13. Release 0.176.0-alpha.13",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -25912,9 +25912,9 @@
     },
     {
       "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
-      "at": "2026-12-04T23:47:18.000Z",
+      "at": "2026-12-05T00:29:23.000Z",
       "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
-      "text": "Elevated error rates in the Agents API. We’re continuing to investigate elevated error rates in the Agents API. We’ll update as we know more.",
+      "text": "Elevated error rates in the Agents API. We’ve applied a mitigation and error rates in the Agents API have decreased. We’re monitoring to make sure the improvement holds.",
       "kind": "signal",
       "status": "post",
       "author": "OpenAI Status",
@@ -25923,7 +25923,7 @@
         "status"
       ],
       "origin": "direct-official",
-      "serviceStatus": "investigating",
+      "serviceStatus": "monitoring",
       "publishedAt": "2026-12-04T22:46:18.000Z"
     },
     {
@@ -25941,6 +25941,86 @@
       "origin": "direct-official",
       "serviceStatus": "monitoring",
       "publishedAt": "2026-12-04T19:10:39.000Z"
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.16",
+      "at": "2026-12-05T06:12:38.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+      "text": "0.176.0-alpha.16. Release 0.176.0-alpha.16",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.176.0-alpha.16",
+        "title": "0.176.0-alpha.16",
+        "body": "Release 0.176.0-alpha.16\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-05T08:03:50.679Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+        "publishedAt": "2026-12-05T06:07:03Z",
+        "commits": [
+          {
+            "sha": "363d8bcd70aaffe2285a8f2750265d5c18b2439b",
+            "title": "Reuse the thread setup helper in the cloud model selection test (#65820)",
+            "message": "Reuse the thread setup helper in the cloud model selection test (#65820)\n\nGitOrigin-RevId: 5f0f41c16a93c0c22c0033d9bfb185316afb0860",
+            "url": "https://github.com/openai/codex/commit/363d8bcd70aaffe2285a8f2750265d5c18b2439b"
+          },
+          {
+            "sha": "5c70ce7c982c844fbee3d037c3e70e44ed81d860",
+            "title": "Release 0.176.0-alpha.16",
+            "message": "Release 0.176.0-alpha.16",
+            "url": "https://github.com/openai/codex/commit/5c70ce7c982c844fbee3d037c3e70e44ed81d860"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.176.0-alpha.15",
+          "head": "rust-v0.176.0-alpha.16",
+          "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.15...rust-v0.176.0-alpha.16",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.15",
+      "at": "2026-12-05T04:01:06.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.15",
+      "text": "0.176.0-alpha.15. Release 0.176.0-alpha.15",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.14",
+      "at": "2026-12-05T02:33:53.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14",
+      "text": "0.176.0-alpha.14. Release 0.176.0-alpha.14",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -25949,7 +26029,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
+      "lastSuccessAt": "2026-12-05T08:03:50.254Z",
       "error": null,
       "count": 150
     },
@@ -25958,7 +26038,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
+      "lastSuccessAt": "2026-12-05T08:03:50.254Z",
       "error": null,
       "count": 10
     },
@@ -25967,7 +26047,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
+      "lastSuccessAt": "2026-12-05T08:03:50.254Z",
       "error": null,
       "count": 25
     }
@@ -102009,6 +102089,182 @@
         "origin": "direct-official",
         "serviceStatus": "monitoring",
         "publishedAt": "2026-12-04T19:10:39.000Z"
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.16:2026-12-05T08:03:50.675Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T08:03:50.675Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.16",
+        "at": "2026-12-05T06:12:38.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+        "text": "0.176.0-alpha.16. Release 0.176.0-alpha.16",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.176.0-alpha.16",
+          "title": "0.176.0-alpha.16",
+          "body": "Release 0.176.0-alpha.16\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-05T08:03:50.679Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+          "publishedAt": "2026-12-05T06:07:03Z",
+          "commits": [
+            {
+              "sha": "363d8bcd70aaffe2285a8f2750265d5c18b2439b",
+              "title": "Reuse the thread setup helper in the cloud model selection test (#65820)",
+              "message": "Reuse the thread setup helper in the cloud model selection test (#65820)\n\nGitOrigin-RevId: 5f0f41c16a93c0c22c0033d9bfb185316afb0860",
+              "url": "https://github.com/openai/codex/commit/363d8bcd70aaffe2285a8f2750265d5c18b2439b"
+            },
+            {
+              "sha": "5c70ce7c982c844fbee3d037c3e70e44ed81d860",
+              "title": "Release 0.176.0-alpha.16",
+              "message": "Release 0.176.0-alpha.16",
+              "url": "https://github.com/openai/codex/commit/5c70ce7c982c844fbee3d037c3e70e44ed81d860"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.176.0-alpha.15",
+            "head": "rust-v0.176.0-alpha.16",
+            "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.15...rust-v0.176.0-alpha.16",
+            "status": "diverged",
+            "total": 2,
+            "behind": 1,
+            "complete": true,
+            "fetched": 2
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.15:2026-12-05T08:03:50.675Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T08:03:50.675Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.15",
+        "at": "2026-12-05T04:01:06.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.15",
+        "text": "0.176.0-alpha.15. Release 0.176.0-alpha.15",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.14:2026-12-05T08:03:50.675Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T08:03:50.675Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.14",
+        "at": "2026-12-05T02:33:53.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.14",
+        "text": "0.176.0-alpha.14. Release 0.176.0-alpha.14",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13:2026-12-05T08:03:50.675Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T08:03:50.675Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13",
+        "at": "2026-12-05T00:27:36.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
+        "text": "0.176.0-alpha.13. Release 0.176.0-alpha.13",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC:2026-12-05T08:03:50.675Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T08:03:50.675Z",
+      "item": {
+        "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
+        "at": "2026-12-05T00:29:23.000Z",
+        "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+        "text": "Elevated error rates in the Agents API. We’ve applied a mitigation and error rates in the Agents API have decreased. We’re monitoring to make sure the improvement holds.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-04T22:46:18.000Z"
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.16:2026-12-05T08:03:50.675Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-05T08:03:50.675Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.176.0-alpha.16",
+        "title": "0.176.0-alpha.16",
+        "body": "Release 0.176.0-alpha.16\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-05T08:03:50.679Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.16",
+        "publishedAt": "2026-12-05T06:07:03Z",
+        "commits": [
+          {
+            "sha": "363d8bcd70aaffe2285a8f2750265d5c18b2439b",
+            "title": "Reuse the thread setup helper in the cloud model selection test (#65820)",
+            "message": "Reuse the thread setup helper in the cloud model selection test (#65820)\n\nGitOrigin-RevId: 5f0f41c16a93c0c22c0033d9bfb185316afb0860",
+            "url": "https://github.com/openai/codex/commit/363d8bcd70aaffe2285a8f2750265d5c18b2439b"
+          },
+          {
+            "sha": "5c70ce7c982c844fbee3d037c3e70e44ed81d860",
+            "title": "Release 0.176.0-alpha.16",
+            "message": "Release 0.176.0-alpha.16",
+            "url": "https://github.com/openai/codex/commit/5c70ce7c982c844fbee3d037c3e70e44ed81d860"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.176.0-alpha.15",
+          "head": "rust-v0.176.0-alpha.16",
+          "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.15...rust-v0.176.0-alpha.16",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
       }
     }
   ],
