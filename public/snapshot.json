@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T17:07:04.950Z",
+  "generatedAt": "2026-12-05T23:13:10.768Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25344,7 +25344,7 @@
       "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography",
       "at": "2026-12-02T08:00:00.000Z",
       "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-      "text": "Joint statement on transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+      "text": "Joint statement on transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
       "kind": "release",
       "status": "post",
       "author": "OpenAI News",
@@ -25912,9 +25912,9 @@
     },
     {
       "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
-      "at": "2026-12-05T00:29:23.000Z",
+      "at": "2026-12-05T19:20:24.000Z",
       "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
-      "text": "Elevated error rates in the Agents API. We’ve applied a mitigation and error rates in the Agents API have decreased. We’re monitoring to make sure the improvement holds.",
+      "text": "Elevated error rates in the Agents API. All affected services are operating normally again as of 4:30 PM PST 12/4. We’re sorry for the disruption, and we appreciate your patience.",
       "kind": "signal",
       "status": "post",
       "author": "OpenAI Status",
@@ -25923,7 +25923,7 @@
         "status"
       ],
       "origin": "direct-official",
-      "serviceStatus": "monitoring",
+      "serviceStatus": "resolved",
       "publishedAt": "2026-12-04T22:46:18.000Z"
     },
     {
@@ -26024,9 +26024,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.20",
-      "at": "2026-12-05T16:31:00.000Z",
+      "at": "2026-12-05T17:39:46.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
-      "text": "rust-v0.176.0-alpha.20. Release 0.176.0-alpha.20",
+      "text": "0.176.0-alpha.20. Release 0.176.0-alpha.20",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -26039,9 +26039,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.19",
-      "at": "2026-12-05T15:30:08.000Z",
+      "at": "2026-12-05T17:13:05.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
-      "text": "rust-v0.176.0-alpha.19. Release 0.176.0-alpha.19",
+      "text": "0.176.0-alpha.19. Release 0.176.0-alpha.19",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -26081,6 +26081,67 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "at": "2026-12-05T09:00:00.000Z",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "text": "Joint statement from OpenAI and Anthropic on recent advances in cryptography. OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22",
+      "at": "2026-12-05T23:11:18.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
+      "text": "rust-v0.176.0-alpha.22. Release 0.176.0-alpha.22",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.21",
+      "at": "2026-12-05T20:52:03.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.21",
+      "text": "0.176.0-alpha.21. Release 0.176.0-alpha.21",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5",
+      "at": "2026-12-05T22:25:43.000Z",
+      "url": "https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5",
+      "text": "Elevated errors in ChatGPT conversations. Error rates for ChatGPT conversations have decreased after mitigation. We’re monitoring to make sure the improvement holds.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "monitoring",
+      "publishedAt": "2026-12-05T22:08:45.000Z"
     }
   ],
   "sources": {
@@ -26089,7 +26150,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-05T17:07:04.526Z",
+      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
       "error": null,
       "count": 150
     },
@@ -26098,7 +26159,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-05T17:07:04.526Z",
+      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
       "error": null,
       "count": 10
     },
@@ -26107,7 +26168,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-05T17:07:04.526Z",
+      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
       "error": null,
       "count": 25
     }
@@ -102406,6 +102467,168 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/joint-statement-recent-advances-cryptography:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "at": "2026-12-05T09:00:00.000Z",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+        "text": "Joint statement from OpenAI and Anthropic on recent advances in cryptography. OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "at": "2026-12-02T08:00:00.000Z",
+        "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+        "text": "Joint statement on transition to post-quantum cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle back the U.S. call for faster adoption of NIST’s post-quantum cryptography standards.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22",
+        "at": "2026-12-05T23:11:18.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
+        "text": "rust-v0.176.0-alpha.22. Release 0.176.0-alpha.22",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.21:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.21",
+        "at": "2026-12-05T20:52:03.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.21",
+        "text": "0.176.0-alpha.21. Release 0.176.0-alpha.21",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.20:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.20",
+        "at": "2026-12-05T17:39:46.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.20",
+        "text": "0.176.0-alpha.20. Release 0.176.0-alpha.20",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.19:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.19",
+        "at": "2026-12-05T17:13:05.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.19",
+        "text": "0.176.0-alpha.19. Release 0.176.0-alpha.19",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5",
+        "at": "2026-12-05T22:25:43.000Z",
+        "url": "https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5",
+        "text": "Elevated errors in ChatGPT conversations. Error rates for ChatGPT conversations have decreased after mitigation. We’re monitoring to make sure the improvement holds.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-05T22:08:45.000Z"
+      }
+    },
+    {
+      "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC:2026-12-05T23:13:10.768Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T23:13:10.768Z",
+      "item": {
+        "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
+        "at": "2026-12-05T19:20:24.000Z",
+        "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+        "text": "Elevated error rates in the Agents API. All affected services are operating normally again as of 4:30 PM PST 12/4. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-04T22:46:18.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -102446,7 +102669,8 @@
       "rust-v0.176.0-alpha.4": 1796373469724,
       "rust-v0.176.0-alpha.9": 1796405860329,
       "rust-v0.176.0-alpha.13": 1796430197059,
-      "rust-v0.176.0-alpha.20": 1796491324955
+      "rust-v0.176.0-alpha.20": 1796491324955,
+      "rust-v0.176.0-alpha.22": 1796513290771
     }
   }
 }
