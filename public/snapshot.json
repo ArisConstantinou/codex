@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T17:22:40.326Z",
+  "generatedAt": "2026-12-05T00:08:17.055Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -25762,9 +25762,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9",
-      "at": "2026-12-04T17:02:51.000Z",
+      "at": "2026-12-04T18:16:55.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
-      "text": "rust-v0.176.0-alpha.9. Release 0.176.0-alpha.9",
+      "text": "0.176.0-alpha.9. Release 0.176.0-alpha.9",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -25834,6 +25834,113 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "at": "2026-12-04T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "text": "Sierra completes 3 months of work in 2 days with Codex. Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13",
+      "at": "2026-12-04T23:17:20.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
+      "text": "rust-v0.176.0-alpha.13. Release 0.176.0-alpha.13",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.12",
+      "at": "2026-12-04T23:01:20.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.12",
+      "text": "0.176.0-alpha.12. Release 0.176.0-alpha.12",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.11",
+      "at": "2026-12-04T21:37:37.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.11",
+      "text": "0.176.0-alpha.11. Release 0.176.0-alpha.11",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.10",
+      "at": "2026-12-04T19:56:18.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10",
+      "text": "0.176.0-alpha.10. Release 0.176.0-alpha.10",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
+      "at": "2026-12-04T23:47:18.000Z",
+      "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+      "text": "Elevated error rates in the Agents API. We’re continuing to investigate elevated error rates in the Agents API. We’ll update as we know more.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "investigating",
+      "publishedAt": "2026-12-04T22:46:18.000Z"
+    },
+    {
+      "id": "openai-status:01M917EE0Y1DMFPWYC5PNV4KP1",
+      "at": "2026-12-04T19:40:22.000Z",
+      "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+      "text": "Intermittent errors starting and resuming Codex Cloud tasks. Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on changes to reduce the likelihood and impact of a recurrence.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "monitoring",
+      "publishedAt": "2026-12-04T19:10:39.000Z"
     }
   ],
   "sources": {
@@ -25842,7 +25949,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
+      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
       "error": null,
       "count": 150
     },
@@ -25851,7 +25958,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
+      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
       "error": null,
       "count": 10
     },
@@ -25860,7 +25967,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-04T17:22:39.448Z",
+      "lastSuccessAt": "2026-12-05T00:08:16.390Z",
       "error": null,
       "count": 25
     }
@@ -101741,6 +101848,168 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/sierra-internal-ai-codex:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+        "at": "2026-12-04T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+        "text": "Sierra completes 3 months of work in 2 days with Codex. Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.13",
+        "at": "2026-12-04T23:17:20.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.13",
+        "text": "rust-v0.176.0-alpha.13. Release 0.176.0-alpha.13",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.12:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.12",
+        "at": "2026-12-04T23:01:20.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.12",
+        "text": "0.176.0-alpha.12. Release 0.176.0-alpha.12",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.11:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.11",
+        "at": "2026-12-04T21:37:37.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.11",
+        "text": "0.176.0-alpha.11. Release 0.176.0-alpha.11",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.10:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.10",
+        "at": "2026-12-04T19:56:18.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.10",
+        "text": "0.176.0-alpha.10. Release 0.176.0-alpha.10",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.9",
+        "at": "2026-12-04T18:16:55.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.9",
+        "text": "0.176.0-alpha.9. Release 0.176.0-alpha.9",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "openai-status:01M91KSA0G2CSC3N9HSRBXSWJC",
+        "at": "2026-12-04T23:47:18.000Z",
+        "url": "https://status.openai.com/incidents/01M91KSA0G2CSC3N9HSRBXSWJC",
+        "text": "Elevated error rates in the Agents API. We’re continuing to investigate elevated error rates in the Agents API. We’ll update as we know more.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "investigating",
+        "publishedAt": "2026-12-04T22:46:18.000Z"
+      }
+    },
+    {
+      "id": "openai-status:01M917EE0Y1DMFPWYC5PNV4KP1:2026-12-05T00:08:17.055Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-05T00:08:17.055Z",
+      "item": {
+        "id": "openai-status:01M917EE0Y1DMFPWYC5PNV4KP1",
+        "at": "2026-12-04T19:40:22.000Z",
+        "url": "https://status.openai.com/incidents/01M917EE0Y1DMFPWYC5PNV4KP1",
+        "text": "Intermittent errors starting and resuming Codex Cloud tasks. Codex Cloud is currently operating normally. We’re monitoring for a recurrence of the intermittent errors that affected starting and resuming cloud tasks. We’re also working on changes to reduce the likelihood and impact of a recurrence.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-04T19:10:39.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -101779,7 +102048,8 @@
       "rust-v0.175.0-alpha.5": 1796211061930,
       "rust-v0.175.0-alpha.22": 1796305837084,
       "rust-v0.176.0-alpha.4": 1796373469724,
-      "rust-v0.176.0-alpha.9": 1796405860329
+      "rust-v0.176.0-alpha.9": 1796405860329,
+      "rust-v0.176.0-alpha.13": 1796430197059
     }
   }
 }
