@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T13:18:03.276Z",
+  "generatedAt": "2026-12-06T21:22:36.947Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -26250,6 +26250,36 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.27",
+      "at": "2026-12-06T20:46:37.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.27",
+      "text": "rust-v0.176.0-alpha.27. Release 0.176.0-alpha.27",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.26",
+      "at": "2026-12-06T18:35:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.26",
+      "text": "0.176.0-alpha.26. Release 0.176.0-alpha.26",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -26258,7 +26288,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
+      "lastSuccessAt": "2026-12-06T21:22:36.471Z",
       "error": null,
       "count": 150
     },
@@ -26267,7 +26297,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
+      "lastSuccessAt": "2026-12-06T21:22:36.471Z",
       "error": null,
       "count": 10
     },
@@ -26276,7 +26306,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
+      "lastSuccessAt": "2026-12-06T21:22:36.471Z",
       "error": null,
       "count": 25
     }
@@ -102978,6 +103008,46 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.27:2026-12-06T21:22:36.947Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T21:22:36.947Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.27",
+        "at": "2026-12-06T20:46:37.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.27",
+        "text": "rust-v0.176.0-alpha.27. Release 0.176.0-alpha.27",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.26:2026-12-06T21:22:36.947Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T21:22:36.947Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.26",
+        "at": "2026-12-06T18:35:08.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.26",
+        "text": "0.176.0-alpha.26. Release 0.176.0-alpha.26",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -103020,7 +103090,8 @@
       "rust-v0.176.0-alpha.13": 1796430197059,
       "rust-v0.176.0-alpha.20": 1796491324955,
       "rust-v0.176.0-alpha.22": 1796513290771,
-      "rust-v0.176.0-alpha.24": 1796530693955
+      "rust-v0.176.0-alpha.24": 1796530693955,
+      "rust-v0.176.0-alpha.27": 1796593056951
     }
   }
 }
