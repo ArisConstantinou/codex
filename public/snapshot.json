@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T04:03:13.950Z",
+  "generatedAt": "2026-12-06T13:18:03.276Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -26145,9 +26145,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24",
-      "at": "2026-12-06T03:47:58.000Z",
+      "at": "2026-12-06T04:50:57.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
-      "text": "rust-v0.176.0-alpha.24. Release 0.176.0-alpha.24",
+      "text": "0.176.0-alpha.24. Release 0.176.0-alpha.24",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -26188,6 +26188,68 @@
       "origin": "direct-official",
       "serviceStatus": "resolved",
       "publishedAt": "2026-12-06T01:34:55.000Z"
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.25",
+      "at": "2026-12-06T07:37:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+      "text": "0.176.0-alpha.25. Release 0.176.0-alpha.25",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.176.0-alpha.25",
+        "title": "0.176.0-alpha.25",
+        "body": "Release 0.176.0-alpha.25\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-06T13:18:03.278Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+        "publishedAt": "2026-12-06T07:32:11Z",
+        "commits": [
+          {
+            "sha": "719e50622e5f0c7d32180eb0a13cf05d2b7c11be",
+            "title": "Surface the configurable agent concurrency limit in role instructions (#65972)",
+            "message": "Surface the configurable agent concurrency limit in role instructions (#65972)\n\n## Why\n\nAgents see how many concurrency slots are available. When configuration tools are enabled, they also need to know how to adjust that limit for tasks that could benefit from more slots.\n\n## What changed\n\nWith `config_tools` enabled, multi-agent role instructions explain that the limit is configurable and direct agents to the `match-settings-to-the-task` skill when the user requests more slots or the task could benefit from them.\n\n## Testing\n\nThe settings scenario checks that the hint is absent with configuration tools off and present with configuration tools on even when the skill is disabled and absent from the skill list.\n\nGitOrigin-RevId: e24de3bf9f6b975cf9bd50e05b3da220cbf3336e",
+            "url": "https://github.com/openai/codex/commit/719e50622e5f0c7d32180eb0a13cf05d2b7c11be"
+          },
+          {
+            "sha": "2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0",
+            "title": "Honor model-required Daybreak access in the TUI (#65973)",
+            "message": "Honor model-required Daybreak access in the TUI (#65973)\n\n## Why\n\nA model that only offers Daybreak can leave the TUI showing “Daybreak off”\nbecause the display follows the saved thread preference. Side chats can also\nomit the access program for these models, allowing the server to select\nDaybreak even though the side chat shows it as off.\n\n## What changed\n\n- Use Daybreak for eligible main-chat turns when the selected model requires\n  it, while preserving the saved thread preference. Show the effective setting\n  in the status line and terminal title, and have `/daybreak` direct users to\n  `/model` for Standard access.\n- Require a model with Standard access in side chats when the current model\n  requires Daybreak. Restore rejected turns as plain input so a question\n  beginning with `!` stays a model prompt when resubmitted.\n- Offer and dispatch faster-model retries that require Daybreak only when\n  the account is eligible and the saved preference is on.\n\n## Testing\n\nAdd regression coverage for access selection, status displays, side-chat\nrejection and resubmission, and retry eligibility after settings or model\navailability change.\n\nGitOrigin-RevId: b121ea6d1d677ae3686f46f93d06aea40d88be49",
+            "url": "https://github.com/openai/codex/commit/2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0"
+          },
+          {
+            "sha": "4a7cc49a2350e06aed1fcda8125a043bc18ed36b",
+            "title": "Make the settings update example task-specific (#65982)",
+            "message": "Make the settings update example task-specific (#65982)\n\nThe sample skill tells Codex to propose only the settings changes the\ntask calls for. Pass those changes to `codex_settings__update` in the\nexample so it applies beyond setting the subagent limit to eight.\n\nGitOrigin-RevId: c16c622552fec258dd96486057667d1c76c3c942",
+            "url": "https://github.com/openai/codex/commit/4a7cc49a2350e06aed1fcda8125a043bc18ed36b"
+          },
+          {
+            "sha": "86be298ef34530d0743fee6209aa8dccf4883162",
+            "title": "Release 0.176.0-alpha.25",
+            "message": "Release 0.176.0-alpha.25",
+            "url": "https://github.com/openai/codex/commit/86be298ef34530d0743fee6209aa8dccf4883162"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.176.0-alpha.24",
+          "head": "rust-v0.176.0-alpha.25",
+          "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.24...rust-v0.176.0-alpha.25",
+          "status": "diverged",
+          "total": 4,
+          "behind": 1,
+          "complete": true,
+          "fetched": 4
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -26196,7 +26258,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
+      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
       "error": null,
       "count": 150
     },
@@ -26205,7 +26267,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
+      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
       "error": null,
       "count": 10
     },
@@ -26214,7 +26276,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
+      "lastSuccessAt": "2026-12-06T13:18:02.744Z",
       "error": null,
       "count": 25
     }
@@ -102776,6 +102838,145 @@
         "origin": "direct-official",
         "serviceStatus": "resolved",
         "publishedAt": "2026-12-05T22:08:45.000Z"
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.25:2026-12-06T13:18:03.276Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T13:18:03.276Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.25",
+        "at": "2026-12-06T07:37:08.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+        "text": "0.176.0-alpha.25. Release 0.176.0-alpha.25",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.176.0-alpha.25",
+          "title": "0.176.0-alpha.25",
+          "body": "Release 0.176.0-alpha.25\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-06T13:18:03.278Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+          "publishedAt": "2026-12-06T07:32:11Z",
+          "commits": [
+            {
+              "sha": "719e50622e5f0c7d32180eb0a13cf05d2b7c11be",
+              "title": "Surface the configurable agent concurrency limit in role instructions (#65972)",
+              "message": "Surface the configurable agent concurrency limit in role instructions (#65972)\n\n## Why\n\nAgents see how many concurrency slots are available. When configuration tools are enabled, they also need to know how to adjust that limit for tasks that could benefit from more slots.\n\n## What changed\n\nWith `config_tools` enabled, multi-agent role instructions explain that the limit is configurable and direct agents to the `match-settings-to-the-task` skill when the user requests more slots or the task could benefit from them.\n\n## Testing\n\nThe settings scenario checks that the hint is absent with configuration tools off and present with configuration tools on even when the skill is disabled and absent from the skill list.\n\nGitOrigin-RevId: e24de3bf9f6b975cf9bd50e05b3da220cbf3336e",
+              "url": "https://github.com/openai/codex/commit/719e50622e5f0c7d32180eb0a13cf05d2b7c11be"
+            },
+            {
+              "sha": "2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0",
+              "title": "Honor model-required Daybreak access in the TUI (#65973)",
+              "message": "Honor model-required Daybreak access in the TUI (#65973)\n\n## Why\n\nA model that only offers Daybreak can leave the TUI showing “Daybreak off”\nbecause the display follows the saved thread preference. Side chats can also\nomit the access program for these models, allowing the server to select\nDaybreak even though the side chat shows it as off.\n\n## What changed\n\n- Use Daybreak for eligible main-chat turns when the selected model requires\n  it, while preserving the saved thread preference. Show the effective setting\n  in the status line and terminal title, and have `/daybreak` direct users to\n  `/model` for Standard access.\n- Require a model with Standard access in side chats when the current model\n  requires Daybreak. Restore rejected turns as plain input so a question\n  beginning with `!` stays a model prompt when resubmitted.\n- Offer and dispatch faster-model retries that require Daybreak only when\n  the account is eligible and the saved preference is on.\n\n## Testing\n\nAdd regression coverage for access selection, status displays, side-chat\nrejection and resubmission, and retry eligibility after settings or model\navailability change.\n\nGitOrigin-RevId: b121ea6d1d677ae3686f46f93d06aea40d88be49",
+              "url": "https://github.com/openai/codex/commit/2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0"
+            },
+            {
+              "sha": "4a7cc49a2350e06aed1fcda8125a043bc18ed36b",
+              "title": "Make the settings update example task-specific (#65982)",
+              "message": "Make the settings update example task-specific (#65982)\n\nThe sample skill tells Codex to propose only the settings changes the\ntask calls for. Pass those changes to `codex_settings__update` in the\nexample so it applies beyond setting the subagent limit to eight.\n\nGitOrigin-RevId: c16c622552fec258dd96486057667d1c76c3c942",
+              "url": "https://github.com/openai/codex/commit/4a7cc49a2350e06aed1fcda8125a043bc18ed36b"
+            },
+            {
+              "sha": "86be298ef34530d0743fee6209aa8dccf4883162",
+              "title": "Release 0.176.0-alpha.25",
+              "message": "Release 0.176.0-alpha.25",
+              "url": "https://github.com/openai/codex/commit/86be298ef34530d0743fee6209aa8dccf4883162"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.176.0-alpha.24",
+            "head": "rust-v0.176.0-alpha.25",
+            "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.24...rust-v0.176.0-alpha.25",
+            "status": "diverged",
+            "total": 4,
+            "behind": 1,
+            "complete": true,
+            "fetched": 4
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24:2026-12-06T13:18:03.276Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T13:18:03.276Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24",
+        "at": "2026-12-06T04:50:57.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
+        "text": "0.176.0-alpha.24. Release 0.176.0-alpha.24",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.25:2026-12-06T13:18:03.276Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-06T13:18:03.276Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.176.0-alpha.25",
+        "title": "0.176.0-alpha.25",
+        "body": "Release 0.176.0-alpha.25\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-06T13:18:03.278Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.25",
+        "publishedAt": "2026-12-06T07:32:11Z",
+        "commits": [
+          {
+            "sha": "719e50622e5f0c7d32180eb0a13cf05d2b7c11be",
+            "title": "Surface the configurable agent concurrency limit in role instructions (#65972)",
+            "message": "Surface the configurable agent concurrency limit in role instructions (#65972)\n\n## Why\n\nAgents see how many concurrency slots are available. When configuration tools are enabled, they also need to know how to adjust that limit for tasks that could benefit from more slots.\n\n## What changed\n\nWith `config_tools` enabled, multi-agent role instructions explain that the limit is configurable and direct agents to the `match-settings-to-the-task` skill when the user requests more slots or the task could benefit from them.\n\n## Testing\n\nThe settings scenario checks that the hint is absent with configuration tools off and present with configuration tools on even when the skill is disabled and absent from the skill list.\n\nGitOrigin-RevId: e24de3bf9f6b975cf9bd50e05b3da220cbf3336e",
+            "url": "https://github.com/openai/codex/commit/719e50622e5f0c7d32180eb0a13cf05d2b7c11be"
+          },
+          {
+            "sha": "2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0",
+            "title": "Honor model-required Daybreak access in the TUI (#65973)",
+            "message": "Honor model-required Daybreak access in the TUI (#65973)\n\n## Why\n\nA model that only offers Daybreak can leave the TUI showing “Daybreak off”\nbecause the display follows the saved thread preference. Side chats can also\nomit the access program for these models, allowing the server to select\nDaybreak even though the side chat shows it as off.\n\n## What changed\n\n- Use Daybreak for eligible main-chat turns when the selected model requires\n  it, while preserving the saved thread preference. Show the effective setting\n  in the status line and terminal title, and have `/daybreak` direct users to\n  `/model` for Standard access.\n- Require a model with Standard access in side chats when the current model\n  requires Daybreak. Restore rejected turns as plain input so a question\n  beginning with `!` stays a model prompt when resubmitted.\n- Offer and dispatch faster-model retries that require Daybreak only when\n  the account is eligible and the saved preference is on.\n\n## Testing\n\nAdd regression coverage for access selection, status displays, side-chat\nrejection and resubmission, and retry eligibility after settings or model\navailability change.\n\nGitOrigin-RevId: b121ea6d1d677ae3686f46f93d06aea40d88be49",
+            "url": "https://github.com/openai/codex/commit/2fd2a392ed1b78ed4e812b60ae1179c865b8a9f0"
+          },
+          {
+            "sha": "4a7cc49a2350e06aed1fcda8125a043bc18ed36b",
+            "title": "Make the settings update example task-specific (#65982)",
+            "message": "Make the settings update example task-specific (#65982)\n\nThe sample skill tells Codex to propose only the settings changes the\ntask calls for. Pass those changes to `codex_settings__update` in the\nexample so it applies beyond setting the subagent limit to eight.\n\nGitOrigin-RevId: c16c622552fec258dd96486057667d1c76c3c942",
+            "url": "https://github.com/openai/codex/commit/4a7cc49a2350e06aed1fcda8125a043bc18ed36b"
+          },
+          {
+            "sha": "86be298ef34530d0743fee6209aa8dccf4883162",
+            "title": "Release 0.176.0-alpha.25",
+            "message": "Release 0.176.0-alpha.25",
+            "url": "https://github.com/openai/codex/commit/86be298ef34530d0743fee6209aa8dccf4883162"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.176.0-alpha.24",
+          "head": "rust-v0.176.0-alpha.25",
+          "url": "https://github.com/openai/codex/compare/rust-v0.176.0-alpha.24...rust-v0.176.0-alpha.25",
+          "status": "diverged",
+          "total": 4,
+          "behind": 1,
+          "complete": true,
+          "fetched": 4
+        },
+        "comparisonError": null
       }
     }
   ],
