@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T23:13:10.768Z",
+  "generatedAt": "2026-12-06T04:03:13.950Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -26099,9 +26099,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22",
-      "at": "2026-12-05T23:11:18.000Z",
+      "at": "2026-12-06T01:02:37.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
-      "text": "rust-v0.176.0-alpha.22. Release 0.176.0-alpha.22",
+      "text": "0.176.0-alpha.22. Release 0.176.0-alpha.22",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -26129,9 +26129,9 @@
     },
     {
       "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5",
-      "at": "2026-12-05T22:25:43.000Z",
+      "at": "2026-12-06T01:29:11.000Z",
       "url": "https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5",
-      "text": "Elevated errors in ChatGPT conversations. Error rates for ChatGPT conversations have decreased after mitigation. We’re monitoring to make sure the improvement holds.",
+      "text": "Elevated errors in ChatGPT conversations. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
       "kind": "signal",
       "status": "post",
       "author": "OpenAI Status",
@@ -26140,8 +26140,54 @@
         "status"
       ],
       "origin": "direct-official",
-      "serviceStatus": "monitoring",
+      "serviceStatus": "resolved",
       "publishedAt": "2026-12-05T22:08:45.000Z"
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24",
+      "at": "2026-12-06T03:47:58.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
+      "text": "rust-v0.176.0-alpha.24. Release 0.176.0-alpha.24",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.23",
+      "at": "2026-12-06T02:38:26.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.23",
+      "text": "0.176.0-alpha.23. Release 0.176.0-alpha.23",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01M94FTRJS73YW2AP7XEB4WSES",
+      "at": "2026-12-06T03:50:40.000Z",
+      "url": "https://status.openai.com/incidents/01M94FTRJS73YW2AP7XEB4WSES",
+      "text": "Delayed sign-in verification in ChatGPT. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-06T01:34:55.000Z"
     }
   ],
   "sources": {
@@ -26150,7 +26196,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
+      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
       "error": null,
       "count": 150
     },
@@ -26159,7 +26205,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
+      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
       "error": null,
       "count": 10
     },
@@ -26168,7 +26214,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-05T23:13:10.352Z",
+      "lastSuccessAt": "2026-12-06T04:03:13.541Z",
       "error": null,
       "count": 25
     }
@@ -102629,6 +102675,108 @@
         "serviceStatus": "resolved",
         "publishedAt": "2026-12-04T22:46:18.000Z"
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24:2026-12-06T04:03:13.950Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T04:03:13.950Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.24",
+        "at": "2026-12-06T03:47:58.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.24",
+        "text": "rust-v0.176.0-alpha.24. Release 0.176.0-alpha.24",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.23:2026-12-06T04:03:13.950Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T04:03:13.950Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.23",
+        "at": "2026-12-06T02:38:26.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.23",
+        "text": "0.176.0-alpha.23. Release 0.176.0-alpha.23",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22:2026-12-06T04:03:13.950Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T04:03:13.950Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.22",
+        "at": "2026-12-06T01:02:37.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.22",
+        "text": "0.176.0-alpha.22. Release 0.176.0-alpha.22",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01M94FTRJS73YW2AP7XEB4WSES:2026-12-06T04:03:13.950Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T04:03:13.950Z",
+      "item": {
+        "id": "openai-status:01M94FTRJS73YW2AP7XEB4WSES",
+        "at": "2026-12-06T03:50:40.000Z",
+        "url": "https://status.openai.com/incidents/01M94FTRJS73YW2AP7XEB4WSES",
+        "text": "Delayed sign-in verification in ChatGPT. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-06T01:34:55.000Z"
+      }
+    },
+    {
+      "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5:2026-12-06T04:03:13.950Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-06T04:03:13.950Z",
+      "item": {
+        "id": "openai-status:01M944191D1M1Z7RX5S060K8Y5",
+        "at": "2026-12-06T01:29:11.000Z",
+        "url": "https://status.openai.com/incidents/01M944191D1M1Z7RX5S060K8Y5",
+        "text": "Elevated errors in ChatGPT conversations. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-05T22:08:45.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -102670,7 +102818,8 @@
       "rust-v0.176.0-alpha.9": 1796405860329,
       "rust-v0.176.0-alpha.13": 1796430197059,
       "rust-v0.176.0-alpha.20": 1796491324955,
-      "rust-v0.176.0-alpha.22": 1796513290771
+      "rust-v0.176.0-alpha.22": 1796513290771,
+      "rust-v0.176.0-alpha.24": 1796530693955
     }
   }
 }
