@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T02:31:55.601Z",
+  "generatedAt": "2026-12-08T13:39:16.496Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -26526,6 +26526,97 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/millennium-expands-openai-access",
+      "at": "2026-12-08T05:00:00.000Z",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "text": "Millennium expands access to OpenAI models and expertise. Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.42",
+      "at": "2026-12-08T12:57:16.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42",
+      "text": "rust-v0.176.0-alpha.42. Release 0.176.0-alpha.42",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.41",
+      "at": "2026-12-08T12:18:38.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
+      "text": "0.176.0-alpha.41. Release 0.176.0-alpha.41",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.40",
+      "at": "2026-12-08T08:12:11.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.40",
+      "text": "0.176.0-alpha.40. Release 0.176.0-alpha.40",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.39",
+      "at": "2026-12-08T04:16:16.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.39",
+      "text": "0.176.0-alpha.39. Release 0.176.0-alpha.39",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01M9A77Y1ESXC8R0B0SV7Q3M8F",
+      "at": "2026-12-08T07:04:31.000Z",
+      "url": "https://status.openai.com/incidents/01M9A77Y1ESXC8R0B0SV7Q3M8F",
+      "text": "Elevated errors with ChatGPT conversations. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-08T07:00:16.000Z"
     }
   ],
   "sources": {
@@ -26534,7 +26625,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-08T02:31:54.929Z",
+      "lastSuccessAt": "2026-12-08T13:39:16.014Z",
       "error": null,
       "count": 150
     },
@@ -26543,7 +26634,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-08T02:31:54.929Z",
+      "lastSuccessAt": "2026-12-08T13:39:16.014Z",
       "error": null,
       "count": 10
     },
@@ -26552,7 +26643,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-08T02:31:54.929Z",
+      "lastSuccessAt": "2026-12-08T13:39:16.014Z",
       "error": null,
       "count": 25
     }
@@ -103752,10 +103843,131 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/millennium-expands-openai-access:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/millennium-expands-openai-access",
+        "at": "2026-12-08T05:00:00.000Z",
+        "url": "https://openai.com/index/millennium-expands-openai-access",
+        "text": "Millennium expands access to OpenAI models and expertise. Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.42:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.42",
+        "at": "2026-12-08T12:57:16.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.42",
+        "text": "rust-v0.176.0-alpha.42. Release 0.176.0-alpha.42",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.41:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.41",
+        "at": "2026-12-08T12:18:38.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.41",
+        "text": "0.176.0-alpha.41. Release 0.176.0-alpha.41",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.40:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.40",
+        "at": "2026-12-08T08:12:11.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.40",
+        "text": "0.176.0-alpha.40. Release 0.176.0-alpha.40",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.39:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.176.0-alpha.39",
+        "at": "2026-12-08T04:16:16.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.39",
+        "text": "0.176.0-alpha.39. Release 0.176.0-alpha.39",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01M9A77Y1ESXC8R0B0SV7Q3M8F:2026-12-08T13:39:16.496Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-08T13:39:16.496Z",
+      "item": {
+        "id": "openai-status:01M9A77Y1ESXC8R0B0SV7Q3M8F",
+        "at": "2026-12-08T07:04:31.000Z",
+        "url": "https://status.openai.com/incidents/01M9A77Y1ESXC8R0B0SV7Q3M8F",
+        "text": "Elevated errors with ChatGPT conversations. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-08T07:00:16.000Z"
+      }
     }
   ],
   "releaseRequests": {
-    "blockedUntil": 1796611940801,
+    "blockedUntil": 1796737931000,
     "retryByTag": {
       "rust-v0.162.0-alpha.17": 1791321037742,
       "rust-v0.163.0-alpha.1": 1791488791542,
@@ -103797,7 +104009,8 @@
       "rust-v0.176.0-alpha.24": 1796530693955,
       "rust-v0.176.0-alpha.27": 1796593056951,
       "rust-v0.176.0-alpha.29": 1796611940801,
-      "rust-v0.176.0-alpha.34": 1796647156608
+      "rust-v0.176.0-alpha.34": 1796647156608,
+      "rust-v0.176.0-alpha.42": 1796737931000
     }
   }
 }
