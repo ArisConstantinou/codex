@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T09:08:02.993Z",
+  "generatedAt": "2026-12-12T02:37:19.308Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -20518,7 +20518,7 @@
       "id": "openai-news:https://openai.com/index/the-silent-consensus",
       "at": "2026-11-18T10:00:00.000Z",
       "url": "https://openai.com/index/the-silent-consensus",
-      "text": "The Silent Consensus. Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
+      "text": "The silent consensus. Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
       "kind": "release",
       "status": "post",
       "author": "OpenAI News",
@@ -28145,6 +28145,82 @@
       "origin": "direct-official",
       "serviceStatus": "resolved",
       "publishedAt": "2026-12-11T04:31:26.000Z"
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-6-3-astra",
+      "at": "2026-12-11T19:00:00.000Z",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "text": "Introducing GPT‑6.3 Astra. We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "at": "2026-12-11T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "text": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs. Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.3",
+      "at": "2026-12-11T23:28:18.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+      "text": "0.177.3. New Features GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. ( #67276 ) Bug Fixes Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. ( #67276 ) Changelog Full Changelog: rust-v0.177.1...rust-v0.177.3",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.2",
+      "at": "2026-12-11T19:32:44.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.2",
+      "text": "rust-v0.177.2. Release 0.177.2",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-status:01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+      "at": "2026-12-11T13:01:59.000Z",
+      "url": "https://status.openai.com/incidents/01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+      "text": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-11T12:19:44.000Z"
     }
   ],
   "sources": {
@@ -28153,7 +28229,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-11T09:08:02.291Z",
+      "lastSuccessAt": "2026-12-12T02:37:18.700Z",
       "error": null,
       "count": 150
     },
@@ -28162,7 +28238,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-11T09:08:02.291Z",
+      "lastSuccessAt": "2026-12-12T02:37:18.700Z",
       "error": null,
       "count": 10
     },
@@ -28171,7 +28247,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-11T09:08:02.291Z",
+      "lastSuccessAt": "2026-12-12T02:37:18.700Z",
       "error": null,
       "count": 25
     }
@@ -108331,10 +108407,131 @@
         "comparison": null,
         "comparisonError": null
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-6-3-astra:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/introducing-gpt-6-3-astra",
+        "at": "2026-12-11T19:00:00.000Z",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "text": "Introducing GPT‑6.3 Astra. We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/mozilla-firefox-security:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/mozilla-firefox-security",
+        "at": "2026-12-11T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+        "text": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs. Mozilla reported finding 146 Firefox bugs in about three weeks of testing with GPT-6 Cyber. Its browser engineers assess the findings and review fixes before they reach users.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/the-silent-consensus:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/the-silent-consensus",
+        "at": "2026-11-18T10:00:00.000Z",
+        "url": "https://openai.com/index/the-silent-consensus",
+        "text": "The silent consensus. Dean Ball, Head of Strategic Futures at OpenAI, examines how more capable AI could reshape society and how people can retain control of their institutions.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.3:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.3",
+        "at": "2026-12-11T23:28:18.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+        "text": "0.177.3. New Features GPT-6.3 Astra is now the default model in the bundled catalog and is available on Amazon Bedrock and Google Vertex AI. ( #67276 ) Bug Fixes Hide unsupported Persistent reasoning options on Bedrock and Vertex AI, and Fast mode on Vertex AI. ( #67276 ) Changelog Full Changelog: rust-v0.177.1...rust-v0.177.3",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.2:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.2",
+        "at": "2026-12-11T19:32:44.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.2",
+        "text": "rust-v0.177.2. Release 0.177.2",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-status:01M9JGQ2Q4W0YCBJ9Y7MK83G1A:2026-12-12T02:37:19.308Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-12T02:37:19.308Z",
+      "item": {
+        "id": "openai-status:01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+        "at": "2026-12-11T13:01:59.000Z",
+        "url": "https://status.openai.com/incidents/01M9JGQ2Q4W0YCBJ9Y7MK83G1A",
+        "text": "Elevated errors with ChatGPT conversations on Business, Education and Team plans, and Work. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-11T12:19:44.000Z"
+      }
     }
   ],
   "releaseRequests": {
-    "blockedUntil": 1796737931000,
+    "blockedUntil": 1797043205000,
     "retryByTag": {
       "rust-v0.162.0-alpha.17": 1791321037742,
       "rust-v0.163.0-alpha.1": 1791488791542,
@@ -108379,7 +108576,8 @@
       "rust-v0.176.0-alpha.34": 1796647156608,
       "rust-v0.176.0-alpha.42": 1796737931000,
       "rust-v0.177.0-alpha.1": 1796776665500,
-      "rust-v0.177.0-alpha.2": 1796818249036
+      "rust-v0.177.0-alpha.2": 1796818249036,
+      "rust-v0.177.3": 1797043205000
     }
   }
 }
