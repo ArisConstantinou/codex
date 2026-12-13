@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T07:02:16.439Z",
+  "generatedAt": "2026-12-13T22:45:41.491Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -28279,6 +28279,22 @@
         "comparison": null,
         "comparisonError": null
       }
+    },
+    {
+      "id": "openai-status:01M9RNR3B60NGC52DM88NQ673R",
+      "at": "2026-12-13T21:56:13.000Z",
+      "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "text": "Elevated error rates in ChatGPT, Codex. We’ve applied a mitigation and are monitoring the affected services to confirm recovery.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "monitoring",
+      "publishedAt": "2026-12-13T21:43:07.000Z"
     }
   ],
   "sources": {
@@ -28287,7 +28303,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-13T07:02:15.828Z",
+      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
       "error": null,
       "count": 150
     },
@@ -28296,7 +28312,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-13T07:02:15.828Z",
+      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
       "error": null,
       "count": 10
     },
@@ -28305,7 +28321,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-13T07:02:15.828Z",
+      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
       "error": null,
       "count": 25
     }
@@ -108696,6 +108712,27 @@
         "commits": [],
         "comparison": null,
         "comparisonError": null
+      }
+    },
+    {
+      "id": "openai-status:01M9RNR3B60NGC52DM88NQ673R:2026-12-13T22:45:41.491Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-13T22:45:41.491Z",
+      "item": {
+        "id": "openai-status:01M9RNR3B60NGC52DM88NQ673R",
+        "at": "2026-12-13T21:56:13.000Z",
+        "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+        "text": "Elevated error rates in ChatGPT, Codex. We’ve applied a mitigation and are monitoring the affected services to confirm recovery.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-13T21:43:07.000Z"
       }
     }
   ],
