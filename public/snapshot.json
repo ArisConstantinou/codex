@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T22:45:41.491Z",
+  "generatedAt": "2026-12-14T10:17:03.928Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -28272,7 +28272,7 @@
         "title": "0.177.4",
         "body": "\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4\n\n\n\n",
         "authored": true,
-        "fetchedAt": "2026-12-13T07:02:16.443Z",
+        "fetchedAt": "2026-12-14T10:17:03.932Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
         "publishedAt": "2026-12-12T21:59:07Z",
         "commits": [],
@@ -28303,7 +28303,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
+      "lastSuccessAt": "2026-12-14T10:17:03.438Z",
       "error": null,
       "count": 150
     },
@@ -28312,7 +28312,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
+      "lastSuccessAt": "2026-12-14T10:17:03.438Z",
       "error": null,
       "count": 10
     },
@@ -28321,7 +28321,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-13T22:45:41.026Z",
+      "lastSuccessAt": "2026-12-14T10:17:03.438Z",
       "error": null,
       "count": 25
     }
@@ -108733,6 +108733,24 @@
         "origin": "direct-official",
         "serviceStatus": "monitoring",
         "publishedAt": "2026-12-13T21:43:07.000Z"
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.177.4:2026-12-14T10:17:03.928Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-14T10:17:03.928Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.177.4",
+        "title": "0.177.4",
+        "body": "\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.3...rust-v0.177.4\n\n\n\n",
+        "authored": true,
+        "fetchedAt": "2026-12-14T10:17:03.932Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.177.4",
+        "publishedAt": "2026-12-12T21:59:07Z",
+        "commits": [],
+        "comparison": null,
+        "comparisonError": null
       }
     }
   ],
