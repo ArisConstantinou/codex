@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T08:57:00.216Z",
+  "generatedAt": "2026-12-17T15:45:11.626Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -28947,7 +28947,7 @@
         "title": "0.180.0-alpha.2",
         "body": "Release 0.180.0-alpha.2\n\n",
         "authored": false,
-        "fetchedAt": "2026-12-17T08:57:00.222Z",
+        "fetchedAt": "2026-12-17T15:45:11.630Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2",
         "publishedAt": "2026-12-16T04:53:59Z",
         "commits": [
@@ -29696,6 +29696,21 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/perfectted",
+      "at": "2026-12-17T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "text": "PerfectTed is making AI everyone’s advantage. Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
     }
   ],
   "sources": {
@@ -29704,7 +29719,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-17T08:56:59.690Z",
+      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
       "error": null,
       "count": 150
     },
@@ -29713,7 +29728,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-17T08:56:59.690Z",
+      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
       "error": null,
       "count": 10
     },
@@ -29722,7 +29737,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-17T08:56:59.690Z",
+      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
       "error": null,
       "count": 25
     }
@@ -114195,6 +114210,756 @@
         "body": "Release 0.180.0-alpha.2\n\n",
         "authored": false,
         "fetchedAt": "2026-12-17T08:57:00.222Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2",
+        "publishedAt": "2026-12-16T04:53:59Z",
+        "commits": [
+          {
+            "sha": "5cb9b7861b4800505e61cd7387a6f6e0d2720499",
+            "title": "Keep the TUI retry status visible across thread renames and goal refreshes (#68003)",
+            "message": "Keep the TUI retry status visible across thread renames and goal refreshes (#68003)\n\n## Why\n\nA thread rename or a goal refresh on resume could restore the previous status header while a retry was still pending, hiding the retry count and error details.\n\n## What changed\n\nPreserve the retry header and details when the thread name changes, the goal is cleared, or a goal update has no `turn_id`.\n\n## Testing\n\nExtend the stream recovery test to verify that the TUI applies these updates while keeping the retry status visible and restores the previous header when streaming resumes.\n\nGitOrigin-RevId: fa21a40c8bdb7dee03720a2ded74ba154c0fdd39",
+            "url": "https://github.com/openai/codex/commit/5cb9b7861b4800505e61cd7387a6f6e0d2720499"
+          },
+          {
+            "sha": "91b5939cf67a78bfa81e577ec848f6277554f0d4",
+            "title": "Keep inline code distinct in Markdown replies on 256-color terminals (#68004)",
+            "message": "Keep inline code distinct in Markdown replies on 256-color terminals (#68004)\n\n## Why\n\nMapping theme colors to the terminal palette can make inline code blend\ninto surrounding prose or disappear against the background. The background\ncan also change while a transcript layout is held for selection or search.\n\n## What changed\n\nPreserve theme colors until paint time so live replies, transcript rows,\nand deferred scrollback use the current terminal background. When color\nalone cannot distinguish inline code, apply consistent emphasis across\nwrapped lines. Leave fenced code blocks unchanged.\n\n## Testing\n\nAdd regression tests for low-contrast palettes, wrapped Markdown, streamed\nreplies, and search highlighting in the transcript.\n\nGitOrigin-RevId: 565f96adb4c96c9665933427a3bb2f9d9b4ea567",
+            "url": "https://github.com/openai/codex/commit/91b5939cf67a78bfa81e577ec848f6277554f0d4"
+          },
+          {
+            "sha": "53d82a4323eedc9e83c000a74705c2f1d3b2eb28",
+            "title": "Retry macOS stapler operations on CloudKit ticket lookup disconnects (#68005)",
+            "message": "Retry macOS stapler operations on CloudKit ticket lookup disconnects (#68005)\n\n## Why\n\nA dropped connection during notarization ticket lookup can fail verification of `CodexCLI.app`. The same `stapler` exit code, `68`, can also indicate an invalid ticket.\n\n## What changed\n\nRetry only the failed `staple` or `validate` operation, up to twice with increasing randomized delays. Require exit code `68`, `NSURLErrorDomain Code=-1005`, and Apple's CloudKit ticket lookup URL in the error output. Propagate other failures immediately.\n\n## Testing\n\nAdd tests with a stubbed `xcrun` to verify retry order, the three-attempt limit, and rejection of unrelated errors and lookalike URLs.\n\nGitOrigin-RevId: 265542d5787b080faadd9bcbc12703f6166a274c",
+            "url": "https://github.com/openai/codex/commit/53d82a4323eedc9e83c000a74705c2f1d3b2eb28"
+          },
+          {
+            "sha": "815ab5347c89be341892a6900c003f425dfd8859",
+            "title": "Add a Conversation only shortcut to the TUI (#68006)",
+            "message": "Add a Conversation only shortcut to the TUI (#68006)\n\nUse `leader o` (`Ctrl+X` then `o` by default) to hide both side panes and\nreturn focus to the main conversation without losing the current draft.\n\nExpose the action as `hide_all_sidebars` in the keymap and show it in the\nshortcut guide only when available. Preserve existing shortcuts when the\ndefault chord would conflict.\n\nAdd tests for custom leaders, shortcut conflicts, and returning to the\ncomposer without typing a held shortcut key into the draft.\n\nGitOrigin-RevId: 585ff1d82fc5e1d98e1c0947b283eefb9f88b8ed",
+            "url": "https://github.com/openai/codex/commit/815ab5347c89be341892a6900c003f425dfd8859"
+          },
+          {
+            "sha": "29b25e10896c43ca14e4954dfeaf152b69b559c3",
+            "title": "Repair interrupted thread archives during rollout scans (#68009)",
+            "message": "Repair interrupted thread archives during rollout scans (#68009)\n\n## Why\n\nIf archiving stops after moving the rollout but before updating SQLite, the thread still points to a missing active file. A thread ID alone cannot identify the moved rollout because `thread/revert` can leave multiple revisions with the same ID.\n\n## What changed\n\nDuring archive scans, match the selected rollout by filename and verify the thread ID in the archived file. Skip busy writers and hold the thread's writer lock while checking that neither the plain nor compressed active file exists and updating SQLite.\n\nUpdate only the rollout path and archive fields if the thread is still active and the selected path is unchanged. Use `updated_at` for `archived_at`.\n\n## Testing\n\nExtend the filesystem repair test to cover recovery from a compressed archive and verify that an archive copy or a different revision cannot replace the selected rollout.\n\nGitOrigin-RevId: 040643100ad6a88bf5e5a8810df2aafb1d6379bf",
+            "url": "https://github.com/openai/codex/commit/29b25e10896c43ca14e4954dfeaf152b69b559c3"
+          },
+          {
+            "sha": "9f9d38154991729f895ff0ce98ff3bd8efe2bd4f",
+            "title": "Enable durable read state for agent-created chats (#68010)",
+            "message": "Enable durable read state for agent-created chats (#68010)\n\nAgent-created chats follow the same turn visibility rules as ordinary user\nthreads, but the app server excluded them from read state tracking.\n\nInclude local, persisted `agent_created_thread` chats in `thread/read` and\n`thread/list` read receipts and publish read state updates for them.\nOther feature-owned threads remain ineligible.\n\nRun the existing integration test for turn completion and history reverts\nwith both ordinary and agent-created chats.\n\nGitOrigin-RevId: 9c5539a15d526e678a5a8611f6a9a6789749511c",
+            "url": "https://github.com/openai/codex/commit/9f9d38154991729f895ff0ce98ff3bd8efe2bd4f"
+          },
+          {
+            "sha": "7499f920ca8e504ce106fd2758bb1cb42e8e1e7e",
+            "title": "Refresh the TUI palette when Orca regains focus (#68011)",
+            "message": "Refresh the TUI palette when Orca regains focus (#68011)\n\n## Why\n\nOrca reports focus changes and answers `OSC 10` and `OSC 11` color queries, but it doesn't recognize mode `2031` for color scheme notifications.\n\n## What changed\n\nIn direct local Orca sessions, query the default foreground and background colors on refocus without enabling notifications. Use each mode status reply to mark the end of one query batch, so a delayed reply can't close a newer batch or release the terminal to an editor too early.\n\nGitOrigin-RevId: b357fe6562a8d96d03b186d6a5cbed486d87af19",
+            "url": "https://github.com/openai/codex/commit/7499f920ca8e504ce106fd2758bb1cb42e8e1e7e"
+          },
+          {
+            "sha": "92892fd465cc99adbcd66cc041e9d801e4af9fad",
+            "title": "Preserve cached MCP inputs across repeated `Ready` reports (#68012)",
+            "message": "Preserve cached MCP inputs across repeated `Ready` reports (#68012)\n\nA new `Ready` report can change the capability roots used for policy.\nThe executor reads MCP configuration from the working directory\nindependently of those roots, so the report alone shouldn't invalidate\ncached MCP inputs.\n\nApply the `Ready` report and TTL checks only to policy inputs. Both\ncaches still require the same environment, working directory, and\nexecutor connection.\n\nAdd a regression test that verifies a repeated `Ready` report preserves\ncached MCP inputs and forces the next policy read to refresh before\nthe TTL expires.\n\nGitOrigin-RevId: 2b80c48b060391bc109211e4ad4e51025690d264",
+            "url": "https://github.com/openai/codex/commit/92892fd465cc99adbcd66cc041e9d801e4af9fad"
+          },
+          {
+            "sha": "5a3c22b420c170ffa510d9df524c64976d3c3d6f",
+            "title": "Log timing and HTTP status for Apple Notary submissions (#68014)",
+            "message": "Log timing and HTTP status for Apple Notary submissions (#68014)\n\nMeasure submission creation separately from signing, upload, and polling.\nLog the UTC start time, elapsed milliseconds, and HTTP status for each\nApple Notary API `POST`, using `unknown` when no status is available.\n\nTests cover successful submissions and verify that HTTP and I/O failures\nproduce timing logs without retrying the request or exposing secrets.\n\nGitOrigin-RevId: b30d1a90ee44fbc9da0f98eb97e4b0129539152d",
+            "url": "https://github.com/openai/codex/commit/5a3c22b420c170ffa510d9df524c64976d3c3d6f"
+          },
+          {
+            "sha": "cf73057761bed3878ce18aca0155fe2997c29927",
+            "title": "Keep the TUI responsive while loading visible cloud threads (#68015)",
+            "message": "Keep the TUI responsive while loading visible cloud threads (#68015)\n\n## Why\n\nPaging through cloud history depended on the input loop polling again.\nMeasuring history rows could also tie up Tokio workers needed for redraws.\n\n## What changed\n\nAfter the subscription handshake, page through history in a separate task\nand cancel it when the thread leaves view. Run layout on the blocking pool,\nlimit concurrent layout jobs to four per connection, and stop measuring\nonce the row budget is met.\n\nWhen resuming a thread with server-owned settings, use the sandbox\npermission template to avoid probing server paths on the client.\n\n## Testing\n\nExtend the agents overview test to verify that paging continues without\nanother UI poll and that scrolling away cancels the pending request.\nCheck that resumed threads use the server template for both active and\nconfirmed permissions.\n\nGitOrigin-RevId: 1baea2cb81771900e6294b322c0ad03aa22c465a",
+            "url": "https://github.com/openai/codex/commit/cf73057761bed3878ce18aca0155fe2997c29927"
+          },
+          {
+            "sha": "aeec865cc1f2770a4464bdb36ac81f4dc1d47ce2",
+            "title": "Support cloud thread pins in the TUI agents overview (#68016)",
+            "message": "Support cloud thread pins in the TUI agents overview (#68016)\n\n## What changed\n\nList pinned cloud threads in section order across all pages and allow\npinning and unpinning without loading the thread. Reject results from\noutside the requested section so older servers that ignore the filter\ncannot display ordinary history as pins.\n\nResolve saved thread IDs beyond the current history page only when Cloud\nconfirms they belong in active history. Clear stale section metadata after\na move so reopening a thread preserves an unpin.\n\n## Testing\n\nAdd tests for paginated cloud pins, section moves and ordering, mismatched\nsection results, and preserving the loaded thread when metadata requests\nfail.\n\nGitOrigin-RevId: e6412f38fe9ebcc837a0755397695fda5c8445e7",
+            "url": "https://github.com/openai/codex/commit/aeec865cc1f2770a4464bdb36ac81f4dc1d47ce2"
+          },
+          {
+            "sha": "a5dcef2c57540823bbfd4a99b4f195cd5c39f51f",
+            "title": "Report Linux sandbox launch routes and bubblewrap sealing metrics (#68017)",
+            "message": "Report Linux sandbox launch routes and bubblewrap sealing metrics (#68017)\n\n## What changed\n\nHave the Linux sandbox helper report its final launch decision to the executor over a nonblocking Unix socket. Count launches by file descriptor or pathname. For file descriptor launches with system bubblewrap, also record whether the helper observed a change at its install path.\n\nRecord whether the host user can modify the selected system `bwrap` executable or replace an entry along its lookup path. This check does not affect launcher selection.\n\nMeasure how long sealing bundled bubblewrap takes and tag the duration with the outcome.\n\n## Testing\n\nAdd coverage for install path replacement, host permissions, and launches with and without a reporting socket.\n\nGitOrigin-RevId: 097a7c2bf34253d612371a25730fa3458558ce38",
+            "url": "https://github.com/openai/codex/commit/a5dcef2c57540823bbfd4a99b4f195cd5c39f51f"
+          },
+          {
+            "sha": "b603c70cda4dfe5fb9b303030305120c4751533b",
+            "title": "Respect ambiguous character widths in the Windows TUI (#68020)",
+            "message": "Respect ambiguous character widths in the Windows TUI (#68020)\n\n## Why\n\nSome Windows terminals display characters such as `·` in two columns. Counting them as one can misplace the composer cursor and cause Codex to reserve too few rows for history.\n\n## What changed\n\nMeasure how far `A·` advances the cursor in an inactive console buffer on supported Windows terminals. Keep the narrow default when the measurement is unavailable or inconclusive.\n\nUse the measured widths for composer layout, cursor placement, and history wrapping. Preserve word boundaries, prompt indentation, styles, and links when text wraps.\n\n## Testing\n\nAdd regression tests for width detection, cursor alignment across edits, and history wrapping with wide characters and links.\n\nGitOrigin-RevId: e0389c964a9f99410a1445341c1d589d191138a3",
+            "url": "https://github.com/openai/codex/commit/b603c70cda4dfe5fb9b303030305120c4751533b"
+          },
+          {
+            "sha": "66b32dbf514b3f175b59f86e4aec491f4d16af3a",
+            "title": "Preview shortcuts by holding modifiers in the TUI keyboard guide (#68021)",
+            "message": "Preview shortcuts by holding modifiers in the TUI keyboard guide (#68021)\n\nOn supported terminals, hold modifiers to see matching shortcuts and\nrelease them to return to the previous selection. The guide tracks left\nand right keys independently.\n\nLimit standalone modifier reporting to the keyboard guide because the\nterminal mode also affects printable input. Preserve pending key chords\nand right-click pastes when queued modifier events arrive.\n\nAlso rename the `Aurora` effort animation to `Ribbon`.\n\nGitOrigin-RevId: 9ad3494b106999c5fb6c021a018a1b4174acb677",
+            "url": "https://github.com/openai/codex/commit/66b32dbf514b3f175b59f86e4aec491f4d16af3a"
+          },
+          {
+            "sha": "ad80c9b0590bc08857b51d3a573123f6e752dd08",
+            "title": "Skip unnecessary work when building app and code mode prompts (#68023)",
+            "message": "Skip unnecessary work when building app and code mode prompts (#68023)\n\nApp usage guidance only needs one enabled app. Check the model and\nconfiguration first, then scan Apps MCP tools until an enabled connector\nis found. This avoids building and sorting the full app catalog on each\nsampling step and defers policy evaluation until a connector ID appears.\n\nThe code mode `exec` prompt explains how to discover deferred tools.\nSkip building prompt definitions for those tools while keeping them\navailable for execution. Share the remaining prompt specs via `Arc`\nto avoid cloning each `ToolSpec`.\n\nGitOrigin-RevId: 07cec2ee76fc707f88cc324b1fff93a8c181e2f2",
+            "url": "https://github.com/openai/codex/commit/ad80c9b0590bc08857b51d3a573123f6e752dd08"
+          },
+          {
+            "sha": "146a2639cf1cb5fa7a1a27b95487e73497f4b5b9",
+            "title": "Keep remote plugin cache writes serialized and bound receipt reads (#68024)",
+            "message": "Keep remote plugin cache writes serialized and bound receipt reads (#68024)\n\n## Why\n\nCancelling an async install or uninstall can release the cache permit while a blocking filesystem task is still running. A second writer can then modify the same cache concurrently.\n\nDiscovery also needs to distinguish a missing receipt from an unreadable one. Treating both as missing could let a remote plugin use local enablement rules.\n\n## What changed\n\n- Share the writer permit with blocking install and removal tasks so they retain it until they finish.\n- Use a shared reader in discovery and the plugin store that rejects symlinks and non-regular files, limits receipts to 16 KiB, and caps remote plugin IDs at 1 KiB. Reject oversized IDs before downloading bundles.\n- Warn and skip only the affected plugin when discovery cannot read or validate its receipt.\n\n## Testing\n\nAdd coverage for oversized receipts and IDs, symlinked receipts on Unix, and discovery of other plugins and standalone skills when a receipt is unreadable or locked on Windows.\n\nGitOrigin-RevId: e39b83f3a9e48f9f68bdeae6437fdc713d2efd09",
+            "url": "https://github.com/openai/codex/commit/146a2639cf1cb5fa7a1a27b95487e73497f4b5b9"
+          },
+          {
+            "sha": "9548fd7bcfe32fc3972976e68ad07ec470226c05",
+            "title": "Reuse the Responses HTTP connection pool within a turn (#68026)",
+            "message": "Reuse the Responses HTTP connection pool within a turn (#68026)\n\n## Why\n\nCreating a new HTTP client for each Responses request prevented follow-up requests in the same turn from reusing pooled connections.\n\n## What changed\n\nCache the HTTP client per turn and auth owner while rebuilding and signing each request. Reuse the pool only after the provider confirms stream completion and the connection settings and default headers still match. Skip reuse when proxy or custom trust settings require fresh discovery.\n\nKeep the routing token tied to the same owner so a WebSocket reconnect preserves the current account's token after HTTP fallback. Recheck the request budget after blocking client setup.\n\n## Testing\n\nAdd coverage for proxy and network policy changes within a turn, blocked client setup, and routing token ownership across WebSocket reconnects.\n\nGitOrigin-RevId: fa17a6e18885728929c5989035dfb8c7077f3b25",
+            "url": "https://github.com/openai/codex/commit/9548fd7bcfe32fc3972976e68ad07ec470226c05"
+          },
+          {
+            "sha": "b5bd72bf07f165f7482047ac099d46499ad33b55",
+            "title": "Drain chunked SSE bodies after completion to allow connection reuse (#68027)",
+            "message": "Drain chunked SSE bodies after completion to allow connection reuse (#68027)\n\n## Why\n\nA Responses stream can emit `response.completed` before the HTTP/1.1 chunked transfer ends. Dropping the body immediately can prevent the connection from returning to the pool.\n\n## What changed\n\nClose the event channel as soon as the response completes. For chunked responses, keep reading the body for up to 100 ms to consume a late terminator. Stop if newly read chunks exceed the size of `data: [DONE]\\r\\n\\r\\n`. Bytes already buffered by the SSE parser do not count toward this limit.\n\n## Testing\n\nAdd tests for a split `[DONE]` marker followed by a late terminator, a stalled body, and the distinction between buffered bytes and bytes read during cleanup.\n\nGitOrigin-RevId: dbcefccd94734fff9351f75717a431c2e1cfd44f",
+            "url": "https://github.com/openai/codex/commit/b5bd72bf07f165f7482047ac099d46499ad33b55"
+          },
+          {
+            "sha": "1163f0bebbc9863a720dd560ca5af7223e0cc821",
+            "title": "Reuse direct HTTP connections on macOS when trust settings match (#68028)",
+            "message": "Reuse direct HTTP connections on macOS when trust settings match (#68028)\n\n## Why\n\nWithout explicit HTTP and HTTPS proxy settings, Codex built a fresh client for each model request on macOS even when system proxies were disabled. Reusing a pool also requires checking for changes to certificate trust between requests.\n\n## What changed\n\nCheck the proxy route and macOS user, admin, and system trust settings before reusing a client. Pin verified direct routes when building the client, including lazy builds. Skip reuse when the route or trust settings cannot be verified, and discard pools that fell back to a different configuration.\n\n## Testing\n\nAdd coverage for macOS proxy selection and default-route connection counts. Update request budget tests to account for blocking macOS checks even on cache hits.\n\nGitOrigin-RevId: cd4f5280d57d03b1fd26c1a6269048963592395d",
+            "url": "https://github.com/openai/codex/commit/1163f0bebbc9863a720dd560ca5af7223e0cc821"
+          },
+          {
+            "sha": "8b6f08c1ee68645382241d102192276c59047854",
+            "title": "Support device-local pins for Cloud tasks in the TUI (#68029)",
+            "message": "Support device-local pins for Cloud tasks in the TUI (#68029)\n\n## Why\n\nWhen shared Cloud sections are unavailable, users still need a way to keep tasks in the Pinned group.\n\n## What changed\n\nLet users pin Cloud tasks on the current device and show that scope in the shortcut help. Store only ordered thread IDs, separately for each user and workspace.\n\nGive shared pins precedence without uploading device pins on refresh. If unpinning succeeds in Cloud but fails on the device, explain that the task is still pinned locally and retry only the device cleanup on the next unpin.\n\n## Testing\n\nAdd tests for pin order and scope after search, retries after slow pin lookups, and recovery from partial unpin failures.\n\nGitOrigin-RevId: d1e4dfcbc5f5fc79495a9010e458d4bd1a7dc496",
+            "url": "https://github.com/openai/codex/commit/8b6f08c1ee68645382241d102192276c59047854"
+          },
+          {
+            "sha": "aee79604ab07a8f5f7242d4279e547f2cb394b27",
+            "title": "Expose realtime history recovery status on `CodexThread` (#68030)",
+            "message": "Expose realtime history recovery status on `CodexThread` (#68030)\n\nCallers can use `realtime_history_recovery_required()` to check whether\nthe thread must be reloaded before it can accept new input. An already\naccepted turn may still be running.\n\nExtend the realtime attachment tests to verify that an uncertain close\nrequires recovery and a failed attachment handshake does not.\n\nGitOrigin-RevId: f2ec4db117bee57b114e51db72074a451218199e",
+            "url": "https://github.com/openai/codex/commit/aee79604ab07a8f5f7242d4279e547f2cb394b27"
+          },
+          {
+            "sha": "e9beb27cb011c8ec0496266b30e61a2a915317d5",
+            "title": "Configure skill tool deferral and description length per model (#68032)",
+            "message": "Configure skill tool deferral and description length per model (#68032)\n\n## What changed\n\nAdd two independent options to `ModelInfo`. Set `defer_skill_tools` to `true` to defer native skill tools when the model supports tool search or uses Code Mode. Otherwise, the tools remain directly available.\n\nSet `short_skill_tool_descriptions` to `true` to use concise descriptions regardless of how the tools are exposed or how the skill catalog is presented.\n\n## Testing\n\nAdd tests for both options across catalog layouts, including fallback to direct exposure when tool search is unavailable. Verify that Code Mode can discover deferred skill tools through `ALL_TOOLS` and read a skill and a supporting file.\n\nGitOrigin-RevId: c9066da65134724091892c5d3a50ea02497412d1",
+            "url": "https://github.com/openai/codex/commit/e9beb27cb011c8ec0496266b30e61a2a915317d5"
+          },
+          {
+            "sha": "97ba28085d5d3184efa290dc2f91782b139fd3a4",
+            "title": "Preserve sandbox restrictions across symlink aliases (#68036)",
+            "message": "Preserve sandbox restrictions across symlink aliases (#68036)\n\n## Why\n\nA writable root can point to a directory whose read-only subpaths are\nlisted under its physical name. Matching rules only against the alias can\nleave those subpaths writable. On macOS, resolving a denied path once can\nalso miss a target that appears after the sandbox starts.\n\n## What changed\n\n- On Linux, apply otherwise unmatched read-only rules beneath the physical\n  destination of an aliased writable bind. Preserve explicit write grants\n  for nested subtrees.\n- On macOS, protect intermediate symlinks from replacement and enforce\n  literal denials at both configured and resolved paths. Keep the full\n  remaining path when resolution stops so siblings stay accessible.\n- Require both the configured name and resolved target of a Seatbelt grant\n  to fall strictly beneath a denial before the grant can reopen access.\n\n## Testing\n\nExtend sandbox regression coverage for aliased writable roots, intermediate\nlink removal, and denied targets created or replaced after Seatbelt applies\nthe policy.\n\nGitOrigin-RevId: c3b7b2b977d0011d58fbe76c3424faad5e795094",
+            "url": "https://github.com/openai/codex/commit/97ba28085d5d3184efa290dc2f91782b139fd3a4"
+          },
+          {
+            "sha": "9abdaac471c7b6ffee86709c7b7a2aba2e576ca8",
+            "title": "Tag MCP discovery metrics with the session protocol flag and transport (#68038)",
+            "message": "Tag MCP discovery metrics with the session protocol flag and transport (#68038)\n\nServer overrides and local stdio discovery can change the effective protocol mode, so the existing `mode` tag alone cannot show whether the session enabled the protocol flag.\n\nCapture `protocol_flag_enabled` and `transport` before applying overrides or running discovery. Add both tags to the discovery counter and duration metric for all servers except Codex Apps, which keeps its existing tags.\n\nGitOrigin-RevId: efae56d4321cca69465456e581d8cced1af9fd2b",
+            "url": "https://github.com/openai/codex/commit/9abdaac471c7b6ffee86709c7b7a2aba2e576ca8"
+          },
+          {
+            "sha": "68659a81b4df14e03dc9772c6b4815b3efce90b5",
+            "title": "Report remote plugin archive download failures separately from verification (#68042)",
+            "message": "Report remote plugin archive download failures separately from verification (#68042)\n\n## Why\n\nWhen a remote plugin install stops before archive verification, there is no verifier outcome to explain the failure. A missing download URL can mean the service blocked an unsigned plugin, while a transfer can fail even when the service supplies a URL.\n\n## What changed\n\nEmit `codex.plugins.archive_download_failed` with the plugin scope and failure reason. For missing URLs, use a recognized service diagnostic or fall back to `unknown`. Report invalid URLs and transfer failures as `download_error`.\n\nInclude the scope and available missing-URL details in app-server install telemetry. Ignore stale diagnostics when a URL is present so they cannot override verification results.\n\n## Testing\n\nAdd CLI and app-server coverage for unsigned plugin blocks, failed transfers, and digest mismatches. Verify that download diagnostics are never cached.\n\nGitOrigin-RevId: c8326480af0ce64ad8c471913eebf99378ff6049",
+            "url": "https://github.com/openai/codex/commit/68659a81b4df14e03dc9772c6b4815b3efce90b5"
+          },
+          {
+            "sha": "194888b776a27c53608bab5e4372b309723587cc",
+            "title": "Let the standalone network proxy consult a Unix policy socket (#68043)",
+            "message": "Let the standalone network proxy consult a Unix policy socket (#68043)\n\n## Why\n\nEmbedded proxies can use `NetworkProxyBuilder::policy_decider` to review\nallowlist misses. The standalone proxy previously denied every miss.\n\n## What changed\n\nOn Unix, `--policy-socket` lets a separate process review TCP destinations\nmissing from an expandable allowlist. The proxy sends the host and port as\nJSON. Only a complete `true` reply approves the current check. The proxy\nnever saves a grant.\n\nStatic allows and explicit denials bypass review. UDP misses stay denied.\nThe option requires `--strict`, an absolute socket path, and\n`constraints.allowlist_expansion_enabled` set to `true`. It cannot be\ncombined with workload Unix socket grants.\n\nGitOrigin-RevId: c9bdc9144bdc40553522d00769da905f14142666",
+            "url": "https://github.com/openai/codex/commit/194888b776a27c53608bab5e4372b309723587cc"
+          },
+          {
+            "sha": "547196451d6f22f1cca932183b7d549ab3008a1c",
+            "title": "Use the current thread Daybreak setting for automatic goal turns (#68044)",
+            "message": "Use the current thread Daybreak setting for automatic goal turns (#68044)\n\n## Why\n\nA goal can continue after the user changes the thread’s Daybreak setting\nor restarts the app server. An explicit `cyberAccessProgram` applies only\nto the original turn.\n\n## What changed\n\nWith `daybreak_program_propagation` enabled, resolve `daybreakEnabled` at\nthe start of each automatic goal turn, even for threads outside the\npropagation experiment. Let native subagents inherit that turn’s choice.\n\nIf the model requires Daybreak, use it without changing the saved setting.\nOtherwise, leave program selection to the server when the setting is unset.\n\n## Testing\n\nCover live and resumed threads, API key authentication, disabled propagation,\nand models that require Daybreak. Verify that an explicit program does not\ncarry over to later goal turns.\n\nGitOrigin-RevId: 722a4e0b0d02df4dc0093939298b23c95ab2e126",
+            "url": "https://github.com/openai/codex/commit/547196451d6f22f1cca932183b7d549ab3008a1c"
+          },
+          {
+            "sha": "9e1772849600ff96bd8677533f52d234f02f02e0",
+            "title": "Control environment context deferral per model (#68048)",
+            "message": "Control environment context deferral per model (#68048)\n\n## Why\n\nA single feature flag applied the same environment context policy to every model, even when switching models mid-thread.\n\n## What changed\n\nUse the active model's `defer_environment_context` catalog field to control both prompt content and tool availability. Models that opt in receive environment IDs and can look up details through `environment_info`. By default, Codex includes the working directory and shell inline. The former feature flag no longer has any effect.\n\n## Testing\n\nAdd a regression test that switches between deferred and inline models and back. It verifies that each switch appends the appropriate context, preserves earlier turns, and updates tool availability.\n\nGitOrigin-RevId: 2090b73cd0e7806ce45552d9dfe451821f6bb11b",
+            "url": "https://github.com/openai/codex/commit/9e1772849600ff96bd8677533f52d234f02f02e0"
+          },
+          {
+            "sha": "4c4bec5c32c12735445d54f3a6e9117ef55aa791",
+            "title": "Add an animated 2026 Codex recap to the TUI (#68050)",
+            "message": "Add an animated 2026 Codex recap to the TUI (#68050)\n\n## What changed\n\nOffer eligible users a recap on fresh, idle local sessions during December 2026 and January 2027. Cancel the invitation check when the user starts typing. Keep the recap available from `/usage` so users can watch it again or skip the startup invitation.\n\nBuild the recap from the signed-in account’s local history, excluding side chats. Show highlights such as prompt counts and favorite models in animated underwater scenes with optional audio on supported platforms.\n\n## Testing\n\nAdd tests for account and side-chat filtering, invitation navigation, and replay from `/usage`. Snapshot the player prompts, scenes, and captions at different terminal widths.\n\nGitOrigin-RevId: f4c6550e2193010177b553b9501dd15793d9c7ad",
+            "url": "https://github.com/openai/codex/commit/4c4bec5c32c12735445d54f3a6e9117ef55aa791"
+          },
+          {
+            "sha": "753549cc325cec9b21b912e761f3fb96505b57e9",
+            "title": "Include `originator` in Responses API client metadata (#68053)",
+            "message": "Include `originator` in Responses API client metadata (#68053)\n\nSet `client_metadata.originator` from `ModelClient` on both HTTP and\nWebSocket requests, even when `include_internal` is false.\n\nExtend the request tests to verify the serialized value on both transports.\n\nGitOrigin-RevId: 6996dde7b1f5eef72620f20bb66c0d098aee8005",
+            "url": "https://github.com/openai/codex/commit/753549cc325cec9b21b912e761f3fb96505b57e9"
+          },
+          {
+            "sha": "b0d9131e0e76883ce5fb22912fda87b00be0c73f",
+            "title": "Enable live palette notifications in iTerm2 and Herdr panes (#68057)",
+            "message": "Enable live palette notifications in iTerm2 and Herdr panes (#68057)\n\nDetect Herdr panes via `TERM_PROGRAM=herdr` even when the terminal name\nis unknown. Keep notifications limited to direct local sessions.\n\nExtend the TUI capability tests to cover both terminals and verify that\nHerdr panes over SSH still skip live palette updates.\n\nGitOrigin-RevId: bf84fa9f0b27c994d2d5c619bd611ab01c8806b5",
+            "url": "https://github.com/openai/codex/commit/b0d9131e0e76883ce5fb22912fda87b00be0c73f"
+          },
+          {
+            "sha": "880cc563092b2c1777118981a010c4c7e4515464",
+            "title": "Remove unused Landlock filesystem enforcement from the Linux sandbox (#68058)",
+            "message": "Remove unused Landlock filesystem enforcement from the Linux sandbox (#68058)\n\nFilesystem-restricted commands already require bubblewrap to isolate\napp-server sockets. The helper only accepts `--use-legacy-landlock` with\nfull disk write access, so the Landlock filesystem rules were unreachable.\n\nRemove the Landlock implementation, dependency, and associated errors.\nKeep the legacy flag for seccomp-only execution.\n\nReplace the guard's unit test with an integration test that verifies the\nhelper rejects a read-only profile in legacy mode before running the command.\n\nGitOrigin-RevId: 01a4d08c9e3fc3721af2b7bef1f73f08a3d09a53",
+            "url": "https://github.com/openai/codex/commit/880cc563092b2c1777118981a010c4c7e4515464"
+          },
+          {
+            "sha": "3bf328077c76dc25a1112bd0a8eb730b822cb5eb",
+            "title": "Park the hidden cursor above the approval footer to avoid IME scrolling (#68060)",
+            "message": "Park the hidden cursor above the approval footer to avoid IME scrolling (#68060)\n\n## Why\n\nTerminal.app displays uncommitted IME text at the cursor even when it is hidden. If that text wraps on the last row, the terminal can scroll while the TUI buffer stays in place.\n\n## What changed\n\nAfter each approval redraw, including status-only updates, move the hidden cursor to a blank row above the footer. When a compact approval has no blank row, use the space after the header if a wide character can fit.\n\n## Testing\n\nExtend the VT100 test to check cursor visibility and position after the initial draw, an indicator-only update, and a compact approval draw.\n\nGitOrigin-RevId: 5bf51a7850bf1235cc8be9b4c539a81cdb7d3894",
+            "url": "https://github.com/openai/codex/commit/3bf328077c76dc25a1112bd0a8eb730b822cb5eb"
+          },
+          {
+            "sha": "fe8f9448813cdac15889a14285ddbdc0871bb65f",
+            "title": "Parse and validate workspace announcements in managed requirements (#68066)",
+            "message": "Parse and validate workspace announcements in managed requirements (#68066)\n\nAccept `workspace_announcements` as an ordered list of tables. Each entry\nrequires a unique, nonblank `id` and a nonblank `message` of at most\n200 characters.\n\nUse the entire list from the highest-priority layer that defines it,\npreserving file order. An empty list clears lower-priority announcements.\n\nAdd tests for invalid entries, the character limit with multibyte text,\nand list replacement. Verify that Codex warns when a top-level setting\nsuch as `allowed_sandbox_modes` is accidentally placed inside an\nannouncement table.\n\nGitOrigin-RevId: dc2e7b2484b510a4d70f2e4b6df55a8e47174f78",
+            "url": "https://github.com/openai/codex/commit/fe8f9448813cdac15889a14285ddbdc0871bb65f"
+          },
+          {
+            "sha": "1f612800d09619c069dd10e9c4aad4f0babaa315",
+            "title": "Support supervised startup of `codex-network-proxy` (#68070)",
+            "message": "Support supervised startup of `codex-network-proxy` (#68070)\n\n## Why\n\nA host supervisor needs to discover dynamically assigned listener ports before routing traffic to the proxy. Hosts that manage routing themselves can also encounter loops if the proxy inherits upstream proxy settings.\n\n## What changed\n\n- Allow loopback-only listener overrides with `--http-addr` and `--socks-addr`. Use port `0` to let the OS choose a free port.\n- After startup, atomically publish the bound addresses as JSON at `--ready-file` without overwriting an existing file. Report `socks_addr` as `null` when SOCKS is disabled.\n- Add `--ignore-proxy-env` to use direct upstream connections, including for intercepted HTTPS.\n- Accept `--mitm-ca-certificate` and `--mitm-ca-key` together when policy already enables TLS interception.\n\nGitOrigin-RevId: b0ddcdd12267b7211accd21ca283e47ff3708156",
+            "url": "https://github.com/openai/codex/commit/1f612800d09619c069dd10e9c4aad4f0babaa315"
+          },
+          {
+            "sha": "0741da944549a77a408699879f740deb0371f9fc",
+            "title": "Collect Git metadata with fewer subprocesses (#68071)",
+            "message": "Collect Git metadata with fewer subprocesses (#68071)\n\n`collect_git_info` waited for a separate repository check before looking up\nthe commit, branch, and origin. Resolve the commit and branch in one\n`git rev-parse` call and run it alongside the origin lookup.\n\nUse `--revs-only` to distinguish a repository with no commits from a\ndirectory outside Git. Parse each output line independently so a non-UTF-8\nbranch name doesn't discard a valid commit ID.\n\nExtend the unborn `HEAD` test to verify that the sanitized origin survives\na failed or missing `HEAD` lookup.\n\nGitOrigin-RevId: 4bd663aaf28acd333adec9bb1896b25cfa168660",
+            "url": "https://github.com/openai/codex/commit/0741da944549a77a408699879f740deb0371f9fc"
+          },
+          {
+            "sha": "93bb656299d6441a46cd14b10021590bc6c4db6a",
+            "title": "Encode local plugin mentions as links in TUI prompts (#68072)",
+            "message": "Encode local plugin mentions as links in TUI prompts (#68072)\n\n## Why\n\nMultiple mentions can share a label. When history stores plugin IDs separately from the text, recalling a prompt can bind a plugin to the wrong occurrence.\n\n## What changed\n\nSend installed local plugin selections as inline `plugin://` links so each selection keeps its position. Fall back to a structured mention if the parser misses the link in the final prompt. Show readable labels in transcript previews and preserve explicit bindings on recall.\n\nCheck the expanded local prompt against the app-server character limit before sending. If it exceeds the limit, restore the draft, including any `/plan` prefix, and pause queued follow-ups.\n\n## Testing\n\nAdd regression tests for same-label mentions, recalled plugin links, unparseable Markdown, and draft recovery after link expansion exceeds the limit.\n\nGitOrigin-RevId: 4526d399ba90c449a139fd89cfb54cba13697635",
+            "url": "https://github.com/openai/codex/commit/93bb656299d6441a46cd14b10021590bc6c4db6a"
+          },
+          {
+            "sha": "a847395d7b2f2e16e96300b5c55373467d13ed00",
+            "title": "Record the launch environment in command execution analytics (#68079)",
+            "message": "Record the launch environment in command execution analytics (#68079)\n\n## Why\n\nA command can outlive its turn. To attribute the command to the provisioned executor that ran it, Codex needs to capture the environment ID at launch.\n\n## What changed\n\nStore the selected environment ID on the unified exec process when the executor has reported `Ready`. Include it as `executor_environment_id` in live command execution analytics when available. Keep the field out of serialized command items.\n\n## Testing\n\nExtend tests to verify that asynchronous completion preserves the launch ID, analytics includes it when present, and serialized core and app-server items omit it.\n\nGitOrigin-RevId: 0497d8392a19b4d8aae65a5d2257d6cca1637389",
+            "url": "https://github.com/openai/codex/commit/a847395d7b2f2e16e96300b5c55373467d13ed00"
+          },
+          {
+            "sha": "a1ff1703b360af16d2c905a7536ba9ba41500425",
+            "title": "Open local files and reveal them in Finder from the macOS TUI sidebar (#68082)",
+            "message": "Open local files and reveal them in Finder from the macOS TUI sidebar (#68082)\n\n## Why\n\nWhen the terminal can't display an image or the sidebar can't decode a file, users need a way to inspect it outside the TUI.\n\n## What changed\n\nIn local macOS sessions, click a sidebar action or press `o` to open a supported file and `f` to show it in Finder. Eligible images open in Preview. Finder remains available for verified regular files even when decoding fails.\n\nRecheck the file's identity before acting. If it has changed, ask the user to reopen the preview.\n\n## Testing\n\nAdded tests for file eligibility and identity, remote session detection, and clickable actions when shortcuts conflict with custom keybindings.\n\nGitOrigin-RevId: 803ed07af3a84a309ff60d3121f879c1d5347706",
+            "url": "https://github.com/openai/codex/commit/a1ff1703b360af16d2c905a7536ba9ba41500425"
+          },
+          {
+            "sha": "444f8ae65eac698eb4eb1e384a21a0551ceae9d8",
+            "title": "Keep tool search available on Codex model catalog misses (#68087)",
+            "message": "Keep tool search available on Codex model catalog misses (#68087)\n\n## Why\n\nWhen a model is missing from the catalog, Codex can send every tool schema up front. With enough tools, those schemas can exhaust the context window even after compaction.\n\n## What changed\n\nEnable tool search for synthetic model metadata on the default ChatGPT Codex inference route. Trusted hosts can opt in other Codex endpoints through `tool_search_fallback`. The fallback requires Codex backend authentication and leaves explicitly configured model catalogs alone.\n\nExpose allowed MCP and agent tools directly when host policy disables search or a client already defines `tool_search`. Preserve the client's tool in that case.\n\n## Testing\n\nAdd coverage for discovering and invoking a deferred MCP tool when the models endpoint returns HTTP 503, discovering deferred client tools without MCP, and preserving direct access under host restrictions or name collisions.\n\nGitOrigin-RevId: d5c4769c3db7906b52e195f2ea556637c51bee7d",
+            "url": "https://github.com/openai/codex/commit/444f8ae65eac698eb4eb1e384a21a0551ceae9d8"
+          },
+          {
+            "sha": "cb44e038f36b16ccc2141c81b10e7dd42917e0da",
+            "title": "Accept hex color styles on Mermaid flowchart nodes (#68091)",
+            "message": "Accept hex color styles on Mermaid flowchart nodes (#68091)\n\n## Why\n\nA single node color declaration could prevent an otherwise supported flowchart from rendering, even though the terminal theme supplies the colors.\n\n## What changed\n\nAccept single-node `style` statements such as `style A fill:#abc,color:#fff` at the end of a line. Treat the target as a node reference and validate hex values for `fill`, `stroke`, and `color` without applying them.\n\n## Testing\n\nVerify that adding colors to existing nodes leaves rendered output unchanged and that a style can introduce a node. Cover rejection of malformed colors, unsupported properties, generated edge IDs, and trailing statements.\n\nGitOrigin-RevId: fbd9efc357c7cc48844fb5ad2dc06bd90e866c32",
+            "url": "https://github.com/openai/codex/commit/cb44e038f36b16ccc2141c81b10e7dd42917e0da"
+          },
+          {
+            "sha": "8eb85aeac39c3b7b1dc8ed4c6e202195f5872bff",
+            "title": "Add environment-scoped credential masking for context text (#68094)",
+            "message": "Add environment-scoped credential masking for context text (#68094)\n\n## Why\n\nA credential can span adjacent text blocks, and the same value can have multiple placeholders with different destinations. Masking context must account for block boundaries without registering new credentials or changing where existing ones can be used.\n\n## What changed\n\nAdd network proxy APIs that reuse an unambiguous placeholder from the owning environment. Withhold the entire field when a match cannot be resolved safely or scanning exceeds its limits.\n\nCheck adjacent blocks both individually and joined, preserve block boundaries, and rescan substitutions to catch credentials formed by the replacement and surrounding text.\n\n## Testing\n\nAdd tests for route preservation, unregistered and ambiguous credentials, overlapping matches, oversized fields, and substitutions that reconstruct another credential.\n\nGitOrigin-RevId: 1526a47a4db78227f5001ba18907cca5b8ebb69e",
+            "url": "https://github.com/openai/codex/commit/8eb85aeac39c3b7b1dc8ed4c6e202195f5872bff"
+          },
+          {
+            "sha": "b703687bafc666247efd02fa8dd7aad0c307aacb",
+            "title": "Tie the Linux network proxy lifetime to a policy session (#68097)",
+            "message": "Tie the Linux network proxy lifetime to a policy session (#68097)\n\n## Why\n\nA proxy that consults the controller only for review requests can keep serving statically allowed traffic after the controller disconnects.\n\n## What changed\n\nOn Linux, use `--strict --policy-socket PATH --policy-session` in place of `--config` to receive the strict policy and managed review domains over a persistent controller connection. EOF, a read error, or unexpected data cancels startup or stops the running proxy and its tunnels, even if a readiness write stalls.\n\nFor subsequent review requests, verify that the socket peer has the original controller PID and include the network protocol in the request.\n\n## Testing\n\nAdd a Linux test that closes the controller connection immediately after sending the policy and verifies that the proxy detects EOF before attempting to bind an occupied port.\n\nGitOrigin-RevId: 80a8be67899c752c04a075daa13b4fdefee4d6ca",
+            "url": "https://github.com/openai/codex/commit/b703687bafc666247efd02fa8dd7aad0c307aacb"
+          },
+          {
+            "sha": "34eea345e066522630127a1fa7ce9e2fa549871e",
+            "title": "Reuse MCP tool catalogs across turns without retaining live bindings (#68098)",
+            "message": "Reuse MCP tool catalogs across turns without retaining live bindings (#68098)\n\n## Why\n\nThe runtime held only a weak reference to the MCP binding. Once the last caller dropped it, the next turn had to rebuild model-specific tool descriptions even when the server inventories were unchanged.\n\n## What changed\n\nCache normalized tool descriptions separately from execution handles. When the model and catalog revisions still match, reuse the descriptions and reacquire current tool snapshots for the new binding. Fall back to a fresh capture if a tool list changes or a server becomes ready during lookup.\n\n## Testing\n\nVerify that dropping the last binding releases it, that a new binding reuses the catalog and supports tool calls and resource template listing, and that notifications and server startup invalidate stale catalogs during lookup.\n\nGitOrigin-RevId: 81077d81c12ab0edda2bf4fb3b3129240c8e6070",
+            "url": "https://github.com/openai/codex/commit/34eea345e066522630127a1fa7ce9e2fa549871e"
+          },
+          {
+            "sha": "f80815276939fe3b81945deff0cda4fac7108ef5",
+            "title": "Queue remote Guardian checkpoints before delivering review decisions (#68109)",
+            "message": "Queue remote Guardian checkpoints before delivering review decisions (#68109)\n\n## Why\n\nWaiting for a full remote flush delays the parent’s next action. Guardian forks read the reviewer’s live history, so the parent can use the decision while the remote writer finishes saving it.\n\n## What changed\n\nAfter appending a successful private Guardian review’s terminal event, wait up to 250 ms for the remote writer to accept the checkpoint. Once accepted, deliver the decision and let the ordered writer finish the save by the next flush or shutdown.\n\nFlush before delivery if the review fails, the append fails, or the checkpoint request fails or times out. Always flush local stores so deferred SQLite metadata is applied on NFS.\n\n## Testing\n\nCover checkpoint ordering, fallback flushes, shutdown draining, and local metadata visibility before shutdown.\n\nGitOrigin-RevId: 91436492daf2766d86301fd11b0bf0898b266ba8",
+            "url": "https://github.com/openai/codex/commit/f80815276939fe3b81945deff0cda4fac7108ef5"
+          },
+          {
+            "sha": "7cec1a56367d86985ad2b35872f50b7ec7791cea",
+            "title": "Read subagent media attachments through the sender's executor (#68111)",
+            "message": "Read subagent media attachments through the sender's executor (#68111)\n\n## Why\n\nRelative image and audio paths in `spawn_agent` and `send_input` refer to the sender's workspace, which may be on a separate executor. Reading them on the host can resolve the wrong file or bypass the sender's read restrictions.\n\n## What changed\n\nResolve local attachments against the sender's working directory and enforce read permissions and media size limits before dispatch. Reject paths containing `..` and require exactly one selected environment for local attachments.\n\n## Testing\n\nAdd coverage for executor-relative attachments, denied reads through symlinks, oversized audio, ambiguous environments, and parent components in Windows and POSIX paths.\n\nGitOrigin-RevId: 79820bdc0176df75dc9acca19bb883da2ac8c3c7",
+            "url": "https://github.com/openai/codex/commit/7cec1a56367d86985ad2b35872f50b7ec7791cea"
+          },
+          {
+            "sha": "6b5312b8cd19a173a6f71934ff5086ce015c3f94",
+            "title": "Preserve `--approve-for-me` when leaving the resume picker with Esc (#68119)",
+            "message": "Preserve `--approve-for-me` when leaving the resume picker with Esc (#68119)\n\nPressing Esc in the resume picker explicitly starts a fresh session.\nThe TUI treated that choice as a failed resume and rejected\n`--approve-for-me`.\n\nUse the selected session to decide whether to resume. Keep the missing\nconversation error for a failed `--last` lookup and skip the preliminary\n`--add-dir` check when an approval preset will set the permissions.\n\nAdd a CLI regression test that presses Esc in an empty picker and verifies\nthat `/status` shows “Approve for me” with `--sandbox read-only`,\n`--add-dir .`, and `--strict-config`.\n\nGitOrigin-RevId: 805abadb7a881cfad82e1b8b128af256fa9079fb",
+            "url": "https://github.com/openai/codex/commit/6b5312b8cd19a173a6f71934ff5086ce015c3f94"
+          },
+          {
+            "sha": "c618b1008b55b01f44ffd6f6e836641906725ac6",
+            "title": "Tag executor skill catalog metrics by discovery version (#68147)",
+            "message": "Tag executor skill catalog metrics by discovery version (#68147)\n\n## Why\n\nAll three skill discovery paths reported catalog entry counts under the same `executor` stage, making it impossible to compare counts by discovery path.\n\n## What changed\n\nAdd a `discovery_version` tag with the value `v1`, `v2`, or `direct` to executor skill catalog samples. Keep the existing `stage` and `status` tags and leave cloud skill and MCP catalog metrics unchanged.\n\n## Testing\n\nCheck the tag for all three paths and verify that repeated discovery of a partial `v1` catalog across two steps records only one sample.\n\nGitOrigin-RevId: 2133023d81f0784eeaf558eef9c59367cf6eec11",
+            "url": "https://github.com/openai/codex/commit/c618b1008b55b01f44ffd6f6e836641906725ac6"
+          },
+          {
+            "sha": "9b4691889de44a0517d6409aa68a1b91ecacc437",
+            "title": "Use bracketed paste for `/quit` in the late DA1 mouse report test (#68162)",
+            "message": "Use bracketed paste for `/quit` in the late DA1 mouse report test (#68162)\n\nThe popup can show “exit Codex” after just `/q`, so the test could send\nEnter while the remaining keystrokes were still buffered. Paste `/quit`\nas a single event to avoid that race.\n\nGitOrigin-RevId: b7b823df63e340f0efd1deff00b9a74793bd37d3",
+            "url": "https://github.com/openai/codex/commit/9b4691889de44a0517d6409aa68a1b91ecacc437"
+          },
+          {
+            "sha": "74d685f14c11ba00b6e2b53e727348cf23be168d",
+            "title": "Preserve nested `guardianv2` settings across boolean overrides (#68167)",
+            "message": "Preserve nested `guardianv2` settings across boolean overrides (#68167)\n\nTreat `guardianv2` as a structured feature so a boolean override updates\n`enabled` without discarding options such as `async_elastic_budgeting`.\nAttribute both `features.guardianv2` and `features.guardianv2.enabled`\nto the layer that supplied the boolean.\n\nAdd regression coverage for top-level and profile overrides and verify\norigin tracking for session flags.\n\nGitOrigin-RevId: 3a3ecb06b89a4f301d891f2014403aaa57df791d",
+            "url": "https://github.com/openai/codex/commit/74d685f14c11ba00b6e2b53e727348cf23be168d"
+          },
+          {
+            "sha": "f03392deb3fbe16306b951378896e81e5c55b6e4",
+            "title": "Separate sandbox denial detection from diagnostic recording (#68198)",
+            "message": "Separate sandbox denial detection from diagnostic recording (#68198)\n\nUse `SandboxDenial::detect` to classify command failures once and borrow the matching output stream. Defer path extraction and snippet creation until the caller invokes `record`. This lets sensitive captures return a sandbox denial without logging command output.\n\nAdd a regression test that checks both capture policies return `SandboxErr::Denied` and only the ordinary shell capture logs the denied path.\n\nGitOrigin-RevId: 3bbbae98c324405d969973de5bd810940be47f52",
+            "url": "https://github.com/openai/codex/commit/f03392deb3fbe16306b951378896e81e5c55b6e4"
+          },
+          {
+            "sha": "8c0af20cc066e44b6848e69ea228fedc28db984c",
+            "title": "Generate the fallback thread ID only when the session ID is absent (#68222)",
+            "message": "Generate the fallback thread ID only when the session ID is absent (#68222)\n\nGitOrigin-RevId: 5ab4a19fd642b21c4af95d1d8db3625d96469525",
+            "url": "https://github.com/openai/codex/commit/8c0af20cc066e44b6848e69ea228fedc28db984c"
+          },
+          {
+            "sha": "e25c1fec35513e50020da31121f274b00104d5a2",
+            "title": "Cache thread ID strings when sorting stage 1 memory outputs (#68224)",
+            "message": "Cache thread ID strings when sorting stage 1 memory outputs (#68224)\n\nGitOrigin-RevId: cb4cc8f8dc8f08f54221b87cc4fe83dd4dc85594",
+            "url": "https://github.com/openai/codex/commit/e25c1fec35513e50020da31121f274b00104d5a2"
+          },
+          {
+            "sha": "d60db2231b68037986c8741143ca62d802cafc57",
+            "title": "Log sandbox violations directly from denials and blocked requests (#68225)",
+            "message": "Log sandbox violations directly from denials and blocked requests (#68225)\n\nThe warning logs used only part of each violation event. Recording a\nfilesystem denial copied an unused output snippet, and recording a\nnetwork denial cloned request data.\n\nRemove the public violation event types and shared recorder. Borrow the\ndenied path from the first matching output stream and log network\ndenials directly from `BlockedRequest`. Preserve both warning formats.\n\nAdd tests for the warning text, Unicode paths, and output stream\nprecedence.\n\nGitOrigin-RevId: b852b8cd49978a333359141d563bc4b4a6e2c7bc",
+            "url": "https://github.com/openai/codex/commit/d60db2231b68037986c8741143ca62d802cafc57"
+          },
+          {
+            "sha": "764194b7d11c05456b0bcbd304952f0911465ef1",
+            "title": "Deliver each Guardian v3 inbox post as a separate reviewer input (#68227)",
+            "message": "Deliver each Guardian v3 inbox post as a separate reviewer input (#68227)\n\nBatching posts by byte budget could group the same posts differently\nduring replay. Keep exactly one post in each `guardian_original_evidence`\ninput’s `sources` array and apply the byte budget to each input separately.\n\nWrite all inputs for a page to reviewer history together. Advance the\ndelivery cursor only after the write succeeds so a failed page can be\nretried in full.\n\nGitOrigin-RevId: bd026e32911fc80c3c31a6bf9eb09ca1f0ffe887",
+            "url": "https://github.com/openai/codex/commit/764194b7d11c05456b0bcbd304952f0911465ef1"
+          },
+          {
+            "sha": "4e3df4509be64b0a549ad16947a1ee2636c601d7",
+            "title": "Budget Guardian inbox evidence alongside the pending action (#68229)",
+            "message": "Budget Guardian inbox evidence alongside the pending action (#68229)\n\nGuardian previously added subscribed posts to reviewer history as they\narrived, before it knew how much room the next action would need.\n\nKeep unread posts pending until review time. Reserve space for the action\nand include as many consecutive posts as fit, with a notice when evidence\nis omitted. Keep both the action and the posts pending across compaction\nretries. Advance the inbox cursor only by the number of posts included\nin the review.\n\nAdd tests for deferred delivery, ordered inclusion after compaction, and\ntruncation of oversized posts.\n\nGitOrigin-RevId: c4f160d01906dd5cdca2befe2859ef554c33770c",
+            "url": "https://github.com/openai/codex/commit/4e3df4509be64b0a549ad16947a1ee2636c601d7"
+          },
+          {
+            "sha": "6f5a6149ab40afeaf0cac3d3f92d5b0c41d710ce",
+            "title": "Honor Guardian review input limits and share one omission notice (#68232)",
+            "message": "Honor Guardian review input limits and share one omission notice (#68232)\n\n## Why\n\nInbox posts can fit in a single read but exceed the review budget once the policy and action are included. If the action already carries an omission notice, reserving tokens for a second notice can cause the review to fail even when all inbox posts can be deferred.\n\n## What changed\n\nUse the review session's model and configured `model_context_window` to compute Guardian v3's effective input limit. When deferring inbox posts, reserve tokens and add a notice only if the action context lacks one.\n\n## Testing\n\nCover notice reuse with zero tokens remaining. Verify across two reviews that compaction includes only the delivered post and that the deferred post arrives before newer evidence.\n\nGitOrigin-RevId: 65733693d72b350fbb592f2391ad5c91af2dd1c2",
+            "url": "https://github.com/openai/codex/commit/6f5a6149ab40afeaf0cac3d3f92d5b0c41d710ce"
+          },
+          {
+            "sha": "689da2049a661ccdeab9e1cf3a57313cb83c5dcc",
+            "title": "Use `contains` to deduplicate `host_executable` paths (#68237)",
+            "message": "Use `contains` to deduplicate `host_executable` paths (#68237)\n\nGitOrigin-RevId: 82685abb1ead3341f327a634393964ed657d5f21",
+            "url": "https://github.com/openai/codex/commit/689da2049a661ccdeab9e1cf3a57313cb83c5dcc"
+          },
+          {
+            "sha": "51be6bfbd50a59c1e502b00853c6feb2c7907785",
+            "title": "Avoid repeated ID scans during realtime handoff cleanup (#68238)",
+            "message": "Avoid repeated ID scans during realtime handoff cleanup (#68238)\n\nCleanup could take quadratic time because each pending entry triggered\na linear scan of the sealed item IDs or consumed event IDs.\n\nBuild a `HashSet<&str>` for each group of IDs and reuse the consumed\nevent set when filtering both the pending transcript and recovered\nframe IDs.\n\nGitOrigin-RevId: fa185fd5cf21de716341e4fdbf3d16d560013737",
+            "url": "https://github.com/openai/codex/commit/51be6bfbd50a59c1e502b00853c6feb2c7907785"
+          },
+          {
+            "sha": "316548fade1917e134de5d0502223a7a154810cd",
+            "title": "Make Guardian v2 async scoring inherit sync budgeting by default (#68246)",
+            "message": "Make Guardian v2 async scoring inherit sync budgeting by default (#68246)\n\nBoth reviewers now share the elastic budget by default. If\n`async_elastic_budgeting` is unset, async scoring follows\n`sync_elastic_budgeting`. Set `async_elastic_budgeting = false` under\n`[features.guardianv2]` to keep fixed limits for async scoring.\n\nLower the default elastic limit for each previous review from 8,000 to\n1,000 tokens while keeping the section minimum at 8,000 tokens.\n\nUpdate tests to verify the shared default and cover fixed async limits\nboth inherited from sync budgeting and configured explicitly.\n\nGitOrigin-RevId: 95d044a19f8ccf91564a4c64704a09b52b78cd7d",
+            "url": "https://github.com/openai/codex/commit/316548fade1917e134de5d0502223a7a154810cd"
+          },
+          {
+            "sha": "ab2e80e48354051577f1502b63ebbf1296b5fe0b",
+            "title": "Align unified exec start times across Windows sandbox backends (#68252)",
+            "message": "Align unified exec start times across Windows sandbox backends (#68252)\n\n## Why\n\nThe restricted-token backend waits for the child process to spawn, while MXC returns a launcher. Recording the command start after launch therefore includes different portions of startup time depending on the backend.\n\n## What changed\n\nUse the start of the launch attempt for both Windows backends when no proposal timestamp is available. Keep the output collection deadline unchanged.\n\n## Testing\n\nExtend the remote process event tests for both backends to verify that `ItemStarted` and `ExecCommandBegin` report the same timestamp and that it falls no later than the server's receipt of `process/start`.\n\nGitOrigin-RevId: 17c39a87326c0d939888daae1b6b45e4a863cde0",
+            "url": "https://github.com/openai/codex/commit/ab2e80e48354051577f1502b63ebbf1296b5fe0b"
+          },
+          {
+            "sha": "62889d2f07d189856864ffb05b8dd0cc55b30c82",
+            "title": "Extend the `gh` timeout for TUI branch summaries (#68258)",
+            "message": "Extend the `gh` timeout for TUI branch summaries (#68258)\n\nWhen GitHub rotates a token, `gh` needs time to save the refreshed\ntoken. Increase the timeout for branch summary commands from 5 to 15\nseconds to give `gh` time to finish.\n\nGitOrigin-RevId: 06f9126c0e2f72f53ed5e321619fcc4b79e11366",
+            "url": "https://github.com/openai/codex/commit/62889d2f07d189856864ffb05b8dd0cc55b30c82"
+          },
+          {
+            "sha": "223f2988225904008dac1ac408db4c4b7c127cff",
+            "title": "Use the step context as the single source of turn state for tool calls (#68262)",
+            "message": "Use the step context as the single source of turn state for tool calls (#68262)\n\n`ToolInvocation` carried a compatibility field that duplicated the turn\nalready available through `step_context.turn`. Remove `ToolInvocation.turn`\nand update tool handlers, lifecycle tracking, and telemetry to read the\nturn from the step context.\n\nGitOrigin-RevId: 3266dea52e45faaecafb0be256f014e20ae618db",
+            "url": "https://github.com/openai/codex/commit/223f2988225904008dac1ac408db4c4b7c127cff"
+          },
+          {
+            "sha": "5c2825613804b61f67e5833f94760f87b65fee41",
+            "title": "Skip the installed version check when the TUI reuses a daemon (#68266)",
+            "message": "Skip the installed version check when the TUI reuses a daemon (#68266)\n\nThe TUI uses the running app server's version, so launching the installed\nCodex binary with `--version` on every warm start adds an unnecessary\nprocess.\n\nOmit `managed_codex_version` only when TUI auto-start returns\n`AlreadyRunning`. Cold starts and explicit commands still report the\ninstalled version.\n\nExtend the daemon startup test to use distinct installed and running\nversions and count `--version` calls across startup paths.\n\nGitOrigin-RevId: 6a3171277d08fc7373616ddf12f2817cdd85ce78",
+            "url": "https://github.com/openai/codex/commit/5c2825613804b61f67e5833f94760f87b65fee41"
+          },
+          {
+            "sha": "04cea358b0ed204cbe2fd70fa9114de4280d8c62",
+            "title": "Let users expand individual commands in TUI transcript groups (#68270)",
+            "message": "Let users expand individual commands in TUI transcript groups (#68270)\n\n## Why\n\nOpening a tool group showed all command output at once, making it hard to inspect one command while keeping the others in view.\n\n## What changed\n\nShow a list of command summaries when a group opens. Users can expand or collapse each command independently with the keyboard or mouse. Preserve focus and expansion as new commands arrive or older history loads.\n\n## Testing\n\nExtend transcript tests to cover independent toggles, live output, history loading, search, and copying across expanded commands.\n\nGitOrigin-RevId: 5c9e59e070b7e9f4ba539d607bd94851c0fa0b9a",
+            "url": "https://github.com/openai/codex/commit/04cea358b0ed204cbe2fd70fa9114de4280d8c62"
+          },
+          {
+            "sha": "02ba0a4ee41f7151614dc1889fe4a91671b15477",
+            "title": "Allow `skills.read` to resolve unlisted skills by exact name (#68274)",
+            "message": "Allow `skills.read` to resolve unlisted skills by exact name (#68274)\n\n## Why\n\nHiding an enabled skill from the prompt and `skills.list` also prevented callers from reading it by name. This left no way to read hidden host skills, which can only be addressed by name.\n\n## What changed\n\nAllow exact-name reads of enabled host, cloud, and executor skills without exposing unlisted skills in the prompt, `skills.list`, or name lookups through `skills.installations`.\n\nPrefer visible matches when names collide and avoid generating cloud prompt labels that conflict with unlisted skill names.\n\n## Testing\n\nAdd coverage for reading unlisted skills across both discovery versions, including host resources, and for resolving cloud label collisions.\n\nGitOrigin-RevId: 1c4738a4a3eb3d41e4810a4e2c93036018d186a0",
+            "url": "https://github.com/openai/codex/commit/02ba0a4ee41f7151614dc1889fe4a91671b15477"
+          },
+          {
+            "sha": "b05befe9437d4f5a57143dc2ef0cb91ec8aeea32",
+            "title": "Allow turn-specific MCP config refreshes to defer prewarming (#68276)",
+            "message": "Allow turn-specific MCP config refreshes to defer prewarming (#68276)\n\n## Why\n\nMCP and plugin settings need to be available before input admission, but\nprewarming at that point can precede the next turn's environment selection.\n\n## What changed\n\nAdd `CodexThread::refresh_mcp_config_for_turn` to publish settings immediately\nand defer prewarming until the next regular turn applies its environment\nselection. An active turn can still pick up the settings at its next step.\n\nKeep immediate prewarming for existing refresh calls and for rejected\nupdates that revoke access, since a turn may never start.\n\n## Testing\n\nAdd a session test that verifies plugin settings take effect immediately\nand turn start queues exactly one prewarm request even if the active turn\nalready consumed the pending reload.\n\nGitOrigin-RevId: cfb14866ecb8a56c20a76b27697a708855fd117c",
+            "url": "https://github.com/openai/codex/commit/b05befe9437d4f5a57143dc2ef0cb91ec8aeea32"
+          },
+          {
+            "sha": "f3fbc8be3a185f7264fe6c065c402125c8f0beed",
+            "title": "Retry TUI cloud recovery when history lags behind a live reply (#68277)",
+            "message": "Retry TUI cloud recovery when history lags behind a live reply (#68277)\n\n## Why\n\nAfter a disconnect, cloud history can omit a reply the TUI already displayed or contain only a prefix of it. A turn can also appear complete before its final answer is available.\n\n## What changed\n\nWhen history for an unconfirmed, in-progress turn still lags behind a live reply, discard the unchecked stream and retry with a fresh connection. Allow two additional history reads when the active turn appears complete on the last scheduled check.\n\n## Testing\n\nExtend the cloud recovery test to cover turns that finish between connection attempts or on the last scheduled check. Verify that the TUI stays disconnected during retries, recovers the delayed final answer, and preserves the draft.\n\nGitOrigin-RevId: 3ecf751a371c05062afdb3853cabe55e4a9d54e0",
+            "url": "https://github.com/openai/codex/commit/f3fbc8be3a185f7264fe6c065c402125c8f0beed"
+          },
+          {
+            "sha": "c780fc5aa5358f44523dd1bad76a834718f46066",
+            "title": "Start cloud plugin discovery during child turn startup (#68281)",
+            "message": "Start cloud plugin discovery during child turn startup (#68281)\n\n## Why\n\nWaiting until step preparation to request the initial cloud plugin catalog\nprevents child threads from overlapping the lookup with model warmup.\n\n## What changed\n\nStart the lookup in the background at turn start. During step preparation,\nreuse the result or await the pending request if the Apps MCP authentication\nand server cache keys still match. Fall back to a fresh lookup if the keys\nchange or the request fails.\n\nCancel any unclaimed request when the turn stops or aborts.\n\n## Testing\n\nAdd child thread tests for completed and pending lookups, retry behavior,\nand recovery from a failed background request.\n\nGitOrigin-RevId: c5fb202265463488b94694a80771890af769e8cb",
+            "url": "https://github.com/openai/codex/commit/c780fc5aa5358f44523dd1bad76a834718f46066"
+          },
+          {
+            "sha": "c4c4061091609ffe5b708a5c50f0a4946c04f04b",
+            "title": "Omit interruption markers from inherited V2 child forks (#68283)",
+            "message": "Omit interruption markers from inherited V2 child forks (#68283)\n\nClosing a copied turn during a fork could tell the child that its own\nturn was interrupted. Match native agent forks by omitting the\n`<turn_aborted>` marker from model context when a V2 child inherits the\nsession. Keep the `TurnAborted` event in persisted history.\n\nExtend the hosted child test to resolve V2 from saved history and verify\nthat the child's first model request includes ancestor instructions\nwithout the interruption marker.\n\nGitOrigin-RevId: 86d49a3c2929c2aaf632191f3019fabf25578c95",
+            "url": "https://github.com/openai/codex/commit/c4c4061091609ffe5b708a5c50f0a4946c04f04b"
+          },
+          {
+            "sha": "a31737e7b60f29d1a16056597812505770e4eba7",
+            "title": "Keep resume thread IDs positional in the TypeScript SDK (#68285)",
+            "message": "Keep resume thread IDs positional in the TypeScript SDK (#68285)\n\nA thread ID starting with `-`, such as `--last`, could be interpreted as\na CLI option. Pass image options first, then insert `--` before the\nthread ID to end option parsing.\n\nAdd a regression test that checks the SDK passes\n`resume --image img.png -- --last` when resuming with an image.\n\nGitOrigin-RevId: 7a5c2ddaad66116d20671581f515ee6ac2fae297",
+            "url": "https://github.com/openai/codex/commit/a31737e7b60f29d1a16056597812505770e4eba7"
+          },
+          {
+            "sha": "f78fa6077cecb4593d658eb3d6e18f71723662b9",
+            "title": "Enable external agent memory import by default (#68286)",
+            "message": "Enable external agent memory import by default (#68286)\n\nMark `external_agent_memory_import` as stable. Users can still opt out by\nsetting `features.external_agent_memory_import = false`.\n\nLimit project directory lookup to complete records near the start of the\nnewest session files. If memory discovery fails, skip memory detection\nand keep other migration items available. This avoids treating unreadable\nprojects as deleted.\n\nValidate selected project keys before opening the memory workspace and\nremove stale imports before writing current ones.\n\nTests cover explicit opt-out, session scan limits, incomplete records,\ninvalid project keys, and detection when memory discovery fails.\n\nGitOrigin-RevId: c7b0aacaad6641b94770296ae48a9e556d0914ca",
+            "url": "https://github.com/openai/codex/commit/f78fa6077cecb4593d658eb3d6e18f71723662b9"
+          },
+          {
+            "sha": "91134ae19151e1b21acb9b03a2569c9e3fccee39",
+            "title": "Skip automatic gateway browser sign-in when device login is preferred (#68289)",
+            "message": "Skip automatic gateway browser sign-in when device login is preferred (#68289)\n\n## Why\n\nAn app server running over SSH or in a headless daemon may have no browser available, even when the user's terminal can open one.\n\n## What changed\n\nShare the TUI's device login preference check with gateway OAuth. When the provider supports device authorization and the app server prefers it, return `DeviceLoginRequired` immediately instead of attempting automatic browser sign-in.\n\nThe error directs users to sign in with `codex` and retry. If sign-in doesn't start, `codex --no-daemon` lets Codex use a browser available to the current terminal.\n\n## Testing\n\nCover automatic and explicit sign-in over SSH with and without device authorization. Verify that after a rejected token refresh, the original session picks up credentials from a device login in another session.\n\nGitOrigin-RevId: 6cc72bca41246a61ff4e53dcb7d50b5f808ac67d",
+            "url": "https://github.com/openai/codex/commit/91134ae19151e1b21acb9b03a2569c9e3fccee39"
+          },
+          {
+            "sha": "06a7dda18f704c5a0da3d28710823b680dbbc5c4",
+            "title": "Use server-confirmed permissions for fresh TUI threads (#68291)",
+            "message": "Use server-confirmed permissions for fresh TUI threads (#68291)\n\n## Why\n\nReplaying launch settings on the first turn can override the permissions the app server resolved at `thread/start`. The TUI still needs those settings to check whether a change of working directory would alter access.\n\n## What changed\n\nUse the server's permission summary as the baseline for fresh threads and blank tasks in the agents overview. Keep launch restrictions needed for directory checks separate from turn overrides.\n\nBlock history-preserving directory forks when the legacy sandbox summary cannot verify that read denials will carry over. Keep this safeguard in place across permission picker changes.\n\n## Testing\n\nAdd regression coverage for first turns and reviews without redundant permission updates, conflicting directory settings, and read denials that persist after switching profiles.\n\nGitOrigin-RevId: 5256427a32fc39d63d452f283f8a2ebcebf750d7",
+            "url": "https://github.com/openai/codex/commit/06a7dda18f704c5a0da3d28710823b680dbbc5c4"
+          },
+          {
+            "sha": "0f1e5ff66940a2beae07e1c08e8050980d93858e",
+            "title": "Let the app server resolve permissions for new TUI sessions (#68292)",
+            "message": "Let the app server resolve permissions for new TUI sessions (#68292)\n\n## Why\n\nThe TUI may lack permission profiles defined on the executing server.\nThe server also needs to apply managed settings when resolving CLI overrides.\n\n## What changed\n\nForward explicit permission and approval choices to the server and leave\nunspecified defaults for it to resolve. Carry permission picker changes\ninto new chats, even before the widget receives confirmation. When viewing\nanother writer's task, carry only the user's own explicit choices.\n\n## Testing\n\nExtend TUI tests to cover server-only profiles, managed settings taking\nprecedence over CLI overrides, and starting a chat immediately after a\npicker change.\n\nGitOrigin-RevId: 44dee9f798b96c2e3b8f039e3139b0f8ce3f5bc8",
+            "url": "https://github.com/openai/codex/commit/0f1e5ff66940a2beae07e1c08e8050980d93858e"
+          },
+          {
+            "sha": "ac336758d7ddad62ccb69406e85f9c839b65c10b",
+            "title": "Preserve non-UTF-8 paths in Linux sandbox mounts (#68293)",
+            "message": "Preserve non-UTF-8 paths in Linux sandbox mounts (#68293)\n\n## Why\n\nLossy UTF-8 conversion can redirect a file mask to a different file whose name contains the replacement character, leaving the denied file accessible.\n\n## What changed\n\nKeep mount operations and paths in a structured plan until credential and resolver overlays are in place. Render the plan into `OsString` arguments for `bwrap` so mount destinations retain their original bytes.\n\n## Testing\n\nExtend the denied-file tests to verify that `key?.env` blocks a filename containing the byte `0xff` while `key�.env` remains readable and writable.\n\nGitOrigin-RevId: 124e65f769bcec5784e5c7765ad793ced8c81cea",
+            "url": "https://github.com/openai/codex/commit/ac336758d7ddad62ccb69406e85f9c839b65c10b"
+          },
+          {
+            "sha": "14fbbc517aa244b1d3042296b760fc46831164dd",
+            "title": "Enable sidebar file actions on Linux desktops (#68294)",
+            "message": "Enable sidebar file actions on Linux desktops (#68294)\n\n## What changed\n\nIn local Linux desktop sessions, press `o` to choose an application for a previewed file or `f` to show it in its folder. These actions use the XDG desktop portal and stay disabled in WSL and sessions without a display.\n\nThe portal derives a path from the file descriptor, so replacing a build output directory can change what that path points to. Recheck the file against the preview and use `inotify` to watch the file and its resolved parent directories while the portal request is pending.\n\n## Testing\n\nAdd tests for file replacement, symlink substitution, and moving a parent directory. Verify that edits to sibling files leave the preview valid.\n\nGitOrigin-RevId: 65e65a602871548089e66d874e6641cb6da00073",
+            "url": "https://github.com/openai/codex/commit/14fbbc517aa244b1d3042296b760fc46831164dd"
+          },
+          {
+            "sha": "68d94e49bae6ae59684f9533bb0172e57ec18877",
+            "title": "Tag local compaction prompts as harness-generated content (#68297)",
+            "message": "Tag local compaction prompts as harness-generated content (#68297)\n\nManual and automatic local compaction both passed the summarization prompt through `ResolvedUserInput`, leaving it indistinguishable from ordinary user text in the content metadata.\n\nBuild the prompt in the shared local compaction path and tag it with `compaction.prompt` and harness metadata. Keep the `user` role and continue to use `compact_prompt` when configured, falling back to `SUMMARIZATION_PROMPT`.\n\nExtend the retry test to verify that every request carries the `compaction.prompt` content kind.\n\nGitOrigin-RevId: 5aa0acb60a2c4a67201ddc824c300ec6d7b81433",
+            "url": "https://github.com/openai/codex/commit/68d94e49bae6ae59684f9533bb0172e57ec18877"
+          },
+          {
+            "sha": "7d22c4b5f26de9ad4dfd0bc0c852686df2ca58d7",
+            "title": "Preserve custom model slugs in configured Vertex AI catalogs (#68303)",
+            "message": "Preserve custom model slugs in configured Vertex AI catalogs (#68303)\n\nSwitching to GCP could drop a configured default model if its slug was\nmissing from the Vertex AI allowlist. Apply the allowlist only to the\nbundled catalog and keep normalizing capabilities for both catalogs.\n\nUpdate the GCP setup test to verify that a custom model remains the\ndefault and loses the Fast tier after the switch.\n\nGitOrigin-RevId: e8bdd6d1eff12a82d67667a30e31bc6d68dfdf95",
+            "url": "https://github.com/openai/codex/commit/7d22c4b5f26de9ad4dfd0bc0c852686df2ca58d7"
+          },
+          {
+            "sha": "0cb7f1dac4004c945e674acb24e6b788b3bbf3e5",
+            "title": "Gate requests by path in the runtime auth test proxy (#68306)",
+            "message": "Gate requests by path in the runtime auth test proxy (#68306)\n\nWaiting inside a `wiremock` responder would also block unrelated model\nrequests. Add `run_harness_through_gated_proxy` to hold requests for a\nsingle path before they reach the mock server.\n\nThe test subprocess can call `release_proxy_requests(count)` to release\none matching request per loopback connection, even before the requests\nreach the proxy.\n\nGitOrigin-RevId: 5dc0af8e6569ec1ca71a3ffd46e1b42b5a223cb8",
+            "url": "https://github.com/openai/codex/commit/0cb7f1dac4004c945e674acb24e6b788b3bbf3e5"
+          },
+          {
+            "sha": "f932f2866b90d94df7032c7e360e951228d2bf8d",
+            "title": "Avoid serializing the tool inventory twice for WebSocket requests (#68307)",
+            "message": "Avoid serializing the tool inventory twice for WebSocket requests (#68307)\n\nWebSocket requests rebuild client metadata after connection setup to\ninclude the latest workspace information. Skip the initial serialization\nby building the base request without `client_metadata` and populating it\nonly after the connection is ready.\n\nGitOrigin-RevId: d38b5ef1ac99a79b3e5ae875559904f1de0554f9",
+            "url": "https://github.com/openai/codex/commit/f932f2866b90d94df7032c7e360e951228d2bf8d"
+          },
+          {
+            "sha": "44d9b87d1b68a6044fbaf5d62faff24747c27e37",
+            "title": "Export OTLP exponential histograms alongside fixed-bucket histograms (#68308)",
+            "message": "Export OTLP exponential histograms alongside fixed-bucket histograms (#68308)\n\nExisting dashboards need a continuous series for historical comparisons\nwhile exponential histograms build up their own history. Some collectors\nmay also reject exponential histograms.\n\nKeep the original metric names and bucket boundaries, including custom\nboundaries. Export the same observations as base-2 exponential histograms\nunder versioned names such as `codex.tool.call.v2.duration_ms`. Query one\nversion at a time to avoid double counting.\n\nUse independent readers on the same export interval so collectors can\nreject the `v2` request without losing the original metrics.\n\nGitOrigin-RevId: e964a48b88088270a91abca2410519e0e119f97d",
+            "url": "https://github.com/openai/codex/commit/44d9b87d1b68a6044fbaf5d62faff24747c27e37"
+          },
+          {
+            "sha": "d93ebb4c1bdbf599cbd047b587cb7abfc7e51c69",
+            "title": "Expose managed workspace announcements in `configRequirements/read` (#68311)",
+            "message": "Expose managed workspace announcements in `configRequirements/read` (#68311)\n\nReturn each announcement’s stable `id` and `message` in\n`requirements.workspaceAnnouncements`, preserving the order in\n`requirements.toml`. Clients should treat a missing or null list as no\nconfigured announcements.\n\nAdd an RPC test that verifies the response preserves both the contents\nand file order of two announcements.\n\nGitOrigin-RevId: 4e2cbae639a250e2e7ff9625e7f4af1da765c2da",
+            "url": "https://github.com/openai/codex/commit/d93ebb4c1bdbf599cbd047b587cb7abfc7e51c69"
+          },
+          {
+            "sha": "9cba57fcb74d4c6fece8140ad4bc11ee0f7fc255",
+            "title": "Exclude reasoning from the suffix retained after async compaction (#68315)",
+            "message": "Exclude reasoning from the suffix retained after async compaction (#68315)\n\nAsync compaction preserves work added after the snapshot. That work can\ninclude reasoning the model generated against the old conversation prefix.\n\nFilter out `ResponseItem::Reasoning` when appending the suffix to the\ncompacted prefix. Keep all other suffix items in their original order.\n\nExtend the async compaction scenario to verify that the rollout still\nrecords the reasoning while the compaction checkpoint and the next model\nrequest omit it.\n\nGitOrigin-RevId: dbf3594fc6f96ea6c5e87323c4b4b0ec10ec6500",
+            "url": "https://github.com/openai/codex/commit/9cba57fcb74d4c6fece8140ad4bc11ee0f7fc255"
+          },
+          {
+            "sha": "1a9bbd441d6c2a3b5701cfe4df7717597a49e665",
+            "title": "Let models frame messages retained after async compaction (#68319)",
+            "message": "Let models frame messages retained after async compaction (#68319)\n\n## Why\n\nMessages can arrive while Codex summarizes a conversation. A model may need guidance on which messages fall outside the summary and where to resume.\n\n## What changed\n\nAllow the model catalog to supply `before_suffix` and `after_suffix` under `model_messages.async_compaction`. Insert these developer instructions around the newer conversation only if items remain after filtering out reasoning. Keep rebuilt context outside the pair.\n\nBoth instructions must be nonblank and at most 512 UTF-8 bytes each. Otherwise, omit both.\n\n## Testing\n\nAdd scenario coverage for instruction placement, empty suffixes, and foreground fallback. Verify that resuming without the catalog setting replays the framed conversation exactly once.\n\nGitOrigin-RevId: d3fd9a3461315e817d2f2d52321df4502d63b4fa",
+            "url": "https://github.com/openai/codex/commit/1a9bbd441d6c2a3b5701cfe4df7717597a49e665"
+          },
+          {
+            "sha": "e72c48e53b3caebafb3216b130d38d103255c4b2",
+            "title": "Add native Rex file links to the visible TUI transcript (#68324)",
+            "message": "Add native Rex file links to the visible TUI transcript (#68324)\n\n## Why\n\nRex resolves file URLs on the pane's host. In a nested SSH session or a remote workspace, the same path can point to a different file.\n\n## What changed\n\nIn native Rex panes on Unix, add terminal hyperlinks to visible document links after confirming that the workspace is local and the target is a supported text file or image. Validate files relative to an open workspace directory without following symlinks.\n\nWatch visible targets for changes and discard stale results when files or backends change. Keep ordinary clicks available and leave native links out of Markdown and scrollback.\n\n## Testing\n\nAdd tests for session eligibility, workspace replacement, stale results, and retries after transient workspace or file errors.\n\nGitOrigin-RevId: 963616d12a0a0933df35dbec1832b1fc986e6f14",
+            "url": "https://github.com/openai/codex/commit/e72c48e53b3caebafb3216b130d38d103255c4b2"
+          },
+          {
+            "sha": "2dd6f1db54048b5c878028ab1476d670e35ffc34",
+            "title": "Request a background update check for older local daemons on TUI startup (#68325)",
+            "message": "Request a background update check for older local daemons on TUI startup (#68325)\n\n## Why\n\nThe TUI can connect to a local daemon older than the CLI while the updater is still waiting for its first scheduled check. If the updater has exited, the daemon can keep running without any automatic checks.\n\n## What changed\n\nWhen startup update checks and daemon updates are enabled, wait until startup RPCs finish and the TUI can reconnect before requesting a check. For stable standalone installations with automatic updates enabled, start a missing updater without restarting the daemon.\n\nThe request advances only the first scheduled check. Subsequent TUI launches respect the configured interval and retry backoff. A policy read error leaves a running updater alive so it can retry on schedule.\n\n## Testing\n\nAdd Unix tests for recovering a killed updater, preserving a running updater on policy read errors, and verifying that repeated requests leave the next check on schedule.\n\nGitOrigin-RevId: f0519a722d0ab283eca9630d40940442551a79d9",
+            "url": "https://github.com/openai/codex/commit/2dd6f1db54048b5c878028ab1476d670e35ffc34"
+          },
+          {
+            "sha": "30afbf654445bf94523f58a5affd583207956934",
+            "title": "Refresh the automatic TUI theme after color detection on Windows (#68326)",
+            "message": "Refresh the automatic TUI theme after color detection on Windows (#68326)\n\n## Why\n\nOn Windows, the TUI can cache Catppuccin Mocha before it detects the\nterminal background. This can leave a light terminal using dark theme\ncolors even after the startup probe finishes.\n\n## What changed\n\nWhen the probe detects a background and `tui.theme` is unset, reselect\nthe theme and refresh the status line. Preserve explicit theme choices.\n\n## Testing\n\nAdd a regression test that simulates late detection of a light background,\nchecks inline code and status line colors, and verifies that an explicit\n`catppuccin-mocha` theme stays in effect.\n\nGitOrigin-RevId: edb9033eb644bdc2e07bd98dd05dd65962e6df91",
+            "url": "https://github.com/openai/codex/commit/30afbf654445bf94523f58a5affd583207956934"
+          },
+          {
+            "sha": "07aa74ff4749d10e9c7764b413f6b8ceb7e4943b",
+            "title": "Defer inline visualization permission checks during TUI history replay (#68327)",
+            "message": "Defer inline visualization permission checks during TUI history replay (#68327)\n\n## Why\n\nOrdinary Markdown, literal mentions of visualization directives, and fenced code examples don't need a local viewer. Resolving writable roots for these messages adds unnecessary work when replaying a thread.\n\n## What changed\n\nResolve the viewer context only when a completed message needs it and reuse the result across each transcript batch. Keep eager resolution for live streams because a directive can arrive later or span multiple chunks.\n\n## Testing\n\nAdd regression tests that count root lookups, verify that both directive formats produce working viewer links, and check the unavailable-viewer fallback for threads without a timestamp.\n\nGitOrigin-RevId: d9d5645d59f79001504ceb640339453950407f85",
+            "url": "https://github.com/openai/codex/commit/07aa74ff4749d10e9c7764b413f6b8ceb7e4943b"
+          },
+          {
+            "sha": "2c983c83b041cd96db62764512ff8c7609c6685d",
+            "title": "Handle oversized and malformed MCP responses with `rmcp` 3.14.0 (#68335)",
+            "message": "Handle oversized and malformed MCP responses with `rmcp` 3.14.0 (#68335)\n\n## Why\n\nResponse decode errors can include server-provided values in the error chain that callers log. Oversized replies on legacy local stdio also need to fail the pending call without preventing subsequent calls from succeeding.\n\n## What changed\n\nUpgrade `rmcp` to `3.14.0`. Replace `ResponseDecode` errors with `UnexpectedResponse` to keep server values out of logs, and report `ResponseTooLarge` as `response_too_large`.\n\n## Testing\n\nAdd regression coverage for a malformed `resources/list` response and verify that legacy local stdio rejects replies above its native limit while still accepting a subsequent reply above the modern limit.\n\nGitOrigin-RevId: b01373d5a399421c9517c478a1e423e531ea675b",
+            "url": "https://github.com/openai/codex/commit/2c983c83b041cd96db62764512ff8c7609c6685d"
+          },
+          {
+            "sha": "491c7df50b24ee039cd17a302b4f89796f0f046c",
+            "title": "Pass per-call host data to thread reattach hooks (#68336)",
+            "message": "Pass per-call host data to thread reattach hooks (#68336)\n\nReattach hooks could access session and thread stores, but hosts had no\nway to supply data scoped to a single reattach call.\n\nAdd `CodexThread::prewarm_with_history_and_reattach_data` to pass the\nhost's `ExtensionDataInit` to `on_thread_reattach` through\n`ThreadReattachInput::reattach_data`. Keep `prewarm_with_history` as a\nwrapper that supplies empty data.\n\nExtend the WebSocket resume test to verify that the hook receives a\nmarker on the first call and that the marker is absent on the next\n`prewarm_with_history` call.\n\nGitOrigin-RevId: 0eb2f48ee8198fcdda3719c9b1d58e2e22fa82f7",
+            "url": "https://github.com/openai/codex/commit/491c7df50b24ee039cd17a302b4f89796f0f046c"
+          },
+          {
+            "sha": "3c28c555029ab000edf36d954e75ff9ca45fff07",
+            "title": "Enable local Windows text previews in TUI sidebar tabs (#68337)",
+            "message": "Enable local Windows text previews in TUI sidebar tabs (#68337)\n\nPreview workspace text files up to 8 MiB through the embedded app server.\nHold the file and its parent directories open during reads to prevent\npath replacement, and reject paths that traverse junctions.\n\nPoll for file changes and retry temporary failures even when metadata\nis unchanged, so previews recover when an editor releases a write handle.\n\nLet users reveal files in Explorer or open eligible text files in\nNotepad from the tab. Recheck file identity before either action.\n\nAdd Windows tests for workspace boundaries, read timeouts, editor\nlocks, file replacement, and distinct tabs for paths that differ in case.\n\nGitOrigin-RevId: 9ac82b4e5d6f7c75a17f5a2156a912be1600948b",
+            "url": "https://github.com/openai/codex/commit/3c28c555029ab000edf36d954e75ff9ca45fff07"
+          },
+          {
+            "sha": "709e721fb1c718dc7c5d126693015fa08b3497b7",
+            "title": "Allow custom titles and dismiss button labels for workspace announcements (#68341)",
+            "message": "Allow custom titles and dismiss button labels for workspace announcements (#68341)\n\n## What changed\n\nAdmins can set `title` and `button_label` independently in `requirements.toml`. The app server returns them as `title` and `buttonLabel`, with `null` for each omitted field so clients can use their default text. The label changes only the dismiss button's text.\n\nRequire nonblank text and limit `message` to 500 Unicode characters and each optional field to 100.\n\n## Testing\n\nCover independent overrides, blank values, and Unicode length boundaries in config tests. Verify that the RPC preserves announcement order and returns both configured values and explicit nulls.\n\nGitOrigin-RevId: 2a5b8de27a087a9073f8836b4ab171dea19d5325",
+            "url": "https://github.com/openai/codex/commit/709e721fb1c718dc7c5d126693015fa08b3497b7"
+          },
+          {
+            "sha": "e1741c7048b163e13341c46c065aeee9a7161750",
+            "title": "Enforce offline Windows sandbox loopback restrictions with WFP (#68345)",
+            "message": "Enforce offline Windows sandbox loopback restrictions with WFP (#68345)\n\n## Why\n\nWindows can permit AppContainer loopback traffic before Defender evaluates\nthe sandbox firewall rules. This can let the offline account reach local\nservices outside the configured proxy allowlist.\n\n## What changed\n\nWhen `allow_local_binding` is disabled, use Windows Filtering Platform\n(WFP) filters to block IPv4 and IPv6 loopback UDP traffic and all loopback\nTCP connections except those to configured proxy ports. Defender and WFP\nshare the same blocked TCP port ranges.\n\nReplace the WFP policy atomically so enabling local binding removes stale\nloopback filters. If installation fails, stop setup before publishing the\nsetup marker or re-enabling sandbox accounts.\n\n## Testing\n\nAdd unit tests for blocked TCP ranges with an empty allowlist, a single\nproxy port, duplicate entries, and ports at the range boundaries.\n\nGitOrigin-RevId: 91f03375b9672f3a4960fe0fd52e52e91f8a3b59",
+            "url": "https://github.com/openai/codex/commit/e1741c7048b163e13341c46c065aeee9a7161750"
+          },
+          {
+            "sha": "4312352326d71718b252baee84d4022d611c4253",
+            "title": "Honor loopback IPs and explicit ports in MCP OAuth callbacks (#68346)",
+            "message": "Honor loopback IPs and explicit ports in MCP OAuth callbacks (#68346)\n\n## Why\n\nOnly portless HTTP callbacks on `127.0.0.1` picked up the listener port. A redirect to `[::1]` could miss the listener entirely. URL parsing also stripped explicit `:80` ports, allowing Codex to replace a forwarding proxy's port with the listener port.\n\n## What changed\n\nBind direct HTTP callbacks to the configured IPv4 or IPv6 loopback address and insert the listener port only when the URL omits it. For loopback callbacks with a different scheme or a port that differs from the listener's, preserve the registered redirect URI and listen on `127.0.0.1` for forwarded requests.\n\n## Testing\n\nExtend callback tests to cover portless IPv6 redirects, matching explicit ports, and forwarded callbacks with explicit `:80`, HTTPS, or a custom scheme.\n\nGitOrigin-RevId: d9c8862eea417ca0f8e1631e078ed7a0d9379d0c",
+            "url": "https://github.com/openai/codex/commit/4312352326d71718b252baee84d4022d611c4253"
+          },
+          {
+            "sha": "59c6df9f865f5eefd9dd04d2ffec965907a5e586",
+            "title": "Warn once per TUI launch about deprecated `-c` overrides (#68347)",
+            "message": "Warn once per TUI launch about deprecated `-c` overrides (#68347)\n\nGroup affected conversation and server settings into one warning that\nlists only explicitly supplied keys. Recommend `--model` for new\nconversations and `config.toml` for other defaults. For `log_dir`, explain\nhow relative paths resolve and suggest a restart only when Codex may\nreconnect to a background server.\n\nShow the warning once the first chat is ready so loading history won't\nerase it. Fall back to stderr if startup fails or skips chat, and avoid\nrepeating the warning after database recovery.\n\nAdd tests for grouped guidance, daemon-specific restart advice, and\nwarning delivery before startup errors and across recovery attempts.\n\nGitOrigin-RevId: 25b8999c7add5443157d06ba784097d674c7e4f3",
+            "url": "https://github.com/openai/codex/commit/59c6df9f865f5eefd9dd04d2ffec965907a5e586"
+          },
+          {
+            "sha": "78b91c3706b9437bf5558f95cc897a9259c477ce",
+            "title": "List skills across enabled authorities by default (#68348)",
+            "message": "List skills across enabled authorities by default (#68348)\n\nMake `authority` optional in `skills.list` so callers can discover visible\ncloud, executor, and host skills in one paginated listing. Keep each\nskill's authority in the response and allow callers to filter by\n`authority`, `plugin`, or both.\n\nMark a combined page as external context if it contains cloud skills or\ncloud warnings, even when no skills match the filter.\n\nAdd tests for pagination across authorities, cursor rejection when the\nauthority filter changes, ambiguous plugin names, and warning-only pages.\n\nGitOrigin-RevId: f7746fcd772e38033c557e1c661b63744d960236",
+            "url": "https://github.com/openai/codex/commit/78b91c3706b9437bf5558f95cc897a9259c477ce"
+          },
+          {
+            "sha": "15894a8414d792d45759456e07ab3696cfa34336",
+            "title": "Hide redundant authority labels in the grouped skill catalog (#68354)",
+            "message": "Hide redundant authority labels in the grouped skill catalog (#68354)\n\nWhen a plugin name is unique, `skills.list` can find its skills by plugin\nname alone. Showing `host`, `cloud`, or `executor` on that plugin's row\nuses prompt space without helping distinguish plugins.\n\nCheck for name collisions after grouping installations of the same plugin.\nShow these labels only when distinct plugins share a name, and count only\nvisible routes against the catalog budget. Keep explicit paths and\ninstallation hints visible.\n\nAdd a regression test that verifies labels appear when a name collision\narises and disappear when it clears.\n\nGitOrigin-RevId: 0d096530330bc09992a09e9ff1485ecec49826c7",
+            "url": "https://github.com/openai/codex/commit/15894a8414d792d45759456e07ab3696cfa34336"
+          },
+          {
+            "sha": "196e533626f0fc970de393bd48f186a0ca63530a",
+            "title": "Archive tasks in the background in Agent Command Center (#68355)",
+            "message": "Archive tasks in the background in Agent Command Center (#68355)\n\n## Why\n\nThe archive progress dialog blocked the dashboard while an archive was in flight. Users had to wait before archiving another task.\n\n## What changed\n\nKeep the dashboard available for browsing and archiving unrelated tasks. Deletion still uses a modal dialog.\n\nPause queued input and dynamic tool calls for threads that may be archived while continuing to process live events. Once the archive finishes, resume eligible work on surviving threads and report any archive errors in the TUI.\n\n## Testing\n\nAdd coverage for concurrent archives, modal deletion, and resuming only unresolved tool calls after an archive preflight failure.\n\nGitOrigin-RevId: a6e56e8f1e8e5e847af1a35afaf1c10be4e70613",
+            "url": "https://github.com/openai/codex/commit/196e533626f0fc970de393bd48f186a0ca63530a"
+          },
+          {
+            "sha": "e59e0d153159d7954ebf87e88f600a83b4b89b86",
+            "title": "Allow one-time HTTP request approval through the proxy policy socket (#68356)",
+            "message": "Allow one-time HTTP request approval through the proxy policy socket (#68356)\n\n## Why\n\nA destination alone cannot distinguish two requests to the same host and port. A policy engine may need to approve only a specific HTTP request on an allowlist miss.\n\n## What changed\n\nWith `--review-requests`, the proxy holds eligible requests before upstream DNS resolution, dialing, or credential substitution. It sends the policy socket the protocol, method, body size, and SHA-256 hashes of the request target, headers, and body.\n\nOnly the JSON string `\"allow_once\"` approves the held request. Boolean replies, malformed responses, and timeouts deny it. Explicit denials still take precedence, and a `CONNECT` miss alone cannot grant a tunnel.\n\n## Testing\n\nExtend policy socket tests to verify the payload and accepted replies in both request review and destination-only modes.\n\nGitOrigin-RevId: 96f6d171ecaf35efcb19292dbc7aeaad93f38f2f",
+            "url": "https://github.com/openai/codex/commit/e59e0d153159d7954ebf87e88f600a83b4b89b86"
+          },
+          {
+            "sha": "d6c8ee3f938340be14f55e7025cee82903cdce74",
+            "title": "Update the managed background server with `codex update` (#68357)",
+            "message": "Update the managed background server with `codex update` (#68357)\n\n## Why\n\n`codex update` could leave the background server on an older version after updating the CLI.\n\n## What changed\n\nCheck server eligibility before the CLI update can overwrite a legacy installation's pin marker. After the CLI update succeeds, update eligible stable servers with automatic updates enabled. Respect version pins and managed policy.\n\nSkip the server update when a replacement server could inherit shell-specific credentials or executor settings. Warn in the command help that restarting the server may interrupt active or queued work.\n\nIf the server update fails, confirm that the CLI is up to date and show how to retry or restart the server.\n\nGitOrigin-RevId: d4fc45bc10c46ae286bec7b59784be33321573a1",
+            "url": "https://github.com/openai/codex/commit/d6c8ee3f938340be14f55e7025cee82903cdce74"
+          },
+          {
+            "sha": "0b87506e8cf9936530a265f34bb202ddfbc6b67e",
+            "title": "Pass prepared image metadata to attachment stores (#68359)",
+            "message": "Pass prepared image metadata to attachment stores (#68359)\n\n## Why\n\nImage preparation already knows the final dimensions. Passing them along lets attachment stores avoid decoding the image again to recover them.\n\n## What changed\n\nAdd `AttachmentStore::upload_prepared_image` and pass it the dimensions of the encoded bytes. Include the final pixel format only when the image sanitizer produced those bytes. The default implementation delegates to `upload` so existing stores keep their current behavior.\n\n## Testing\n\nExtend tests to check that the reported dimensions match the uploaded bytes and that only the sanitized image in the cache test carries a pixel format.\n\nGitOrigin-RevId: 68940419e2ef6eeb6bbae9f3fd9961c4ebe49e1c",
+            "url": "https://github.com/openai/codex/commit/0b87506e8cf9936530a265f34bb202ddfbc6b67e"
+          },
+          {
+            "sha": "809ed3d5e4d4a83158cde1f4383e173df01fb9bd",
+            "title": "Add subagent flags for new local `codex exec` threads (#68365)",
+            "message": "Add subagent flags for new local `codex exec` threads (#68365)\n\nUse `--subagents` or `--no-subagents` to set the default for subagent\ntools on a fresh local prompt. The last flag wins. Reject both flags\nfor `review`, `resume`, `fork`, remote runs, and cloud runs.\n\nKeep accepting `-c agents.enabled=…` and its `--config` equivalent.\nWarn once per invocation and suggest the new flags only where they\nare supported.\n\nGitOrigin-RevId: 863230d795d1159999528b92568dc252cdb1b579",
+            "url": "https://github.com/openai/codex/commit/809ed3d5e4d4a83158cde1f4383e173df01fb9bd"
+          },
+          {
+            "sha": "b12d1abd9c35de9e80cf9bfa0e33c2688691fb90",
+            "title": "Extract JSON equivalence checking into `codex-utils-json-equality` (#68367)",
+            "message": "Extract JSON equivalence checking into `codex-utils-json-equality` (#68367)\n\nMove `equivalent` and its tests out of the code mode runtime so other crates can reuse the comparison logic. Use the new crate to compare structured MCP results with their JSON fallbacks without changing how values are compared.\n\nGitOrigin-RevId: cc439409f93614e1c147bd831d9bb9b082b89dce",
+            "url": "https://github.com/openai/codex/commit/b12d1abd9c35de9e80cf9bfa0e33c2688691fb90"
+          },
+          {
+            "sha": "96954accd2810de0e115d0e2e14ad981800b5f9e",
+            "title": "Add `--effort` to `codex exec` and `codex review` (#68370)",
+            "message": "Add `--effort` to `codex exec` and `codex review` (#68370)\n\nCloud exec rejects `-c model_reasoning_effort=...`, leaving callers without a way to set reasoning effort. Pass `--effort` directly when starting a cloud turn so the thread saves the setting. Reject unsupported cloud levels before sending the request.\n\nFor local and remote execution, let `--effort` take precedence over `-c model_reasoning_effort` even when the overridden value is invalid.\n\nTests cover effort on resumed requests, remote override precedence, cloud level validation, and cloud turn requests with and without explicit effort.\n\nGitOrigin-RevId: 9897f08968f3a8db5fe7cc10657d8569ddce9e90",
+            "url": "https://github.com/openai/codex/commit/96954accd2810de0e115d0e2e14ad981800b5f9e"
+          },
+          {
+            "sha": "b2dc2010bb93944f34e71fba130861423eb08ebd",
+            "title": "Support MCP tool calls that return tasks (#68372)",
+            "message": "Support MCP tool calls that return tasks (#68372)\n\n## Why\n\nAn MCP server can accept a tool call and return a task ID before the result is ready. Codex needs to follow that task to completion without blocking other calls or repeating the original tool invocation.\n\n## What changed\n\n- When task support is negotiated, poll with `tasks/get`, answer input requests through `tasks/update`, and return the completed tool result.\n- Release the call slot once the server accepts the task. Retry transient poll failures within the call deadline and request cancellation when the caller drops a pending task.\n- Keep `mcp/www_authenticate` available for interactive sign-in while omitting it from history and diagnostic traces.\n\n## Testing\n\nAdd integration tests for repeated input requests, concurrent calls, cancellation, timeouts, and retries that never replay `tools/call`. Verify that history and traces omit authentication challenges.\n\nGitOrigin-RevId: fa6b7005cfe3ccd535eed6a242fe63adb6abf160",
+            "url": "https://github.com/openai/codex/commit/b2dc2010bb93944f34e71fba130861423eb08ebd"
+          },
+          {
+            "sha": "3450932d3b438ef23ca8e499598d288d3035da21",
+            "title": "Add `--verbosity` to local `codex exec` and `codex review` (#68374)",
+            "message": "Add `--verbosity` to local `codex exec` and `codex review` (#68374)\n\n## What changed\n\nLet users set response detail on supported models by passing `low`, `medium`, or `high` to `--verbosity`. The flag sets `model_verbosity` for the run.\n\nReject the flag in cloud and remote sessions. Require a prompt when using it with `fork` because a promptless fork starts no turn.\n\n## Testing\n\nExtend integration tests to verify that `resume --verbosity high` sends `text.verbosity` as `high` and that `fork` rejects `--verbosity` without a prompt.\n\nGitOrigin-RevId: 5d9b195d398adaf784973903f5a44590b5074ad8",
+            "url": "https://github.com/openai/codex/commit/3450932d3b438ef23ca8e499598d288d3035da21"
+          },
+          {
+            "sha": "356ba6fbca9d6324a9ca8dac54b5611e7db83afc",
+            "title": "Add `--reasoning-summary` to local `exec` and `review` (#68378)",
+            "message": "Add `--reasoning-summary` to local `exec` and `review` (#68378)\n\nResumed threads use their saved reasoning summary setting by default.\nPass `--reasoning-summary` to override it with `auto`, `concise`,\n`detailed`, or `none`.\n\nWarn users who set `model_reasoning_summary` through `-c` or `--config`\nthat this usage is deprecated and point them to the new flag.\n\nExtend the `exec resume` integration test to verify that passing\n`--reasoning-summary detailed` after the subcommand sets\n`reasoning.summary` to `detailed` in the model request.\n\nGitOrigin-RevId: c7fcea5f25a52eeee807d5345dd8c22cea2a3de3",
+            "url": "https://github.com/openai/codex/commit/356ba6fbca9d6324a9ca8dac54b5611e7db83afc"
+          },
+          {
+            "sha": "be8370cb92d3362564536450ac3d69f9168df0da",
+            "title": "Review HTTPS requests individually on intercepted CONNECT tunnels (#68384)",
+            "message": "Review HTTPS requests individually on intercepted CONNECT tunnels (#68384)\n\nA single `CONNECT` tunnel can carry multiple HTTPS requests. At tunnel setup, the proxy cannot inspect the method, headers, or body of those requests.\n\nWhen a policy miss requires review, accept `CONNECT` only for the local TLS handshake. Evaluate each decrypted request before resolving the host or forwarding traffic, even when the client repeats an identical request on the same tunnel.\n\nLimit pending review handshakes to 32 and give each 10 seconds to complete. Release the slot as soon as the handshake finishes so established tunnels are exempt from both limits.\n\nAdd a forwarding test that allows one `POST /submit` and denies its repeat on the same tunnel. It also verifies that the proxy rejects mismatched hosts and excess handshakes and times out stalled handshakes.\n\nGitOrigin-RevId: 23d02e5f74b66c9a04d16aa8328959a7abf88852",
+            "url": "https://github.com/openai/codex/commit/be8370cb92d3362564536450ac3d69f9168df0da"
+          },
+          {
+            "sha": "47deeeb15bb134bf1394be4a2964a23a5581622f",
+            "title": "Honor saved Daybreak preferences when model metadata is incomplete (#68387)",
+            "message": "Honor saved Daybreak preferences when model metadata is incomplete (#68387)\n\n## Why\n\nOmitting the access program can let the server enable Daybreak even when the user saved `Off`. A saved `On` choice also blocked turns on models that advertise only `Standard`.\n\n## What changed\n\n- Send `Standard` for saved `Off` when the model's cyber program list is missing or empty.\n- Fall back to `Standard` for saved `On` when the model advertises only `Standard`.\n- Keep explicit Daybreak overrides strict for child agents. Allow switching between Blue and Red, but reject the override if the child model advertises only `Standard`.\n\n## Testing\n\nExtend core and app-server tests to cover missing and empty program lists and Standard-only models.\n\nGitOrigin-RevId: 66d7c7c66c2bc8ba892c37aeb446c8fc48546976",
+            "url": "https://github.com/openai/codex/commit/47deeeb15bb134bf1394be4a2964a23a5581622f"
+          },
+          {
+            "sha": "d4e97f68690a874667eacfc6b514a08795a57ecc",
+            "title": "Split image detail budget and Top Chats tests into named cases (#68391)",
+            "message": "Split image detail budget and Top Chats tests into named cases (#68391)\n\nRun separate tests for the high-detail budget and the original-detail\nedge and patch limits. Reuse one PNG for `High`, `Auto`, and omitted\ndetail, and use two Tokio worker threads per case.\n\nGroup Top Chats tests by supported workspace plans, education plans,\nand other unsupported plans. Share the assertions that unsupported\nplans hide Top Chats and skip loading it.\n\nGitOrigin-RevId: c58e2eb84a38182f33700f0c3ddefa06089bdeb5",
+            "url": "https://github.com/openai/codex/commit/d4e97f68690a874667eacfc6b514a08795a57ecc"
+          },
+          {
+            "sha": "cdb45df75f134ba8e68cb114bb24ee66a7aca684",
+            "title": "Add opt-in support for mixed output from direct MCP tool calls (#68392)",
+            "message": "Add opt-in support for mixed output from direct MCP tool calls (#68392)\n\n## Why\n\nWhen an MCP tool returns both structured JSON and content blocks, preferring the JSON can hide useful text or images from the model.\n\n## What changed\n\nEnable `features.mcp_direct_call_mixed_output` to send structured JSON first, followed by the content blocks in their original order. The flag is off by default.\n\nFor successful calls, omit plain text fallbacks that repeat the same JSON. Keep annotated text and error explanations. Encrypted content still takes precedence.\n\n## Testing\n\nAdd snapshots for direct MCP calls with the flag on and off, plus tests for duplicate JSON, error explanations, and truncation.\n\nGitOrigin-RevId: a1da187b36a54ef2a05903fe564f0608ec26ffb3",
+            "url": "https://github.com/openai/codex/commit/cdb45df75f134ba8e68cb114bb24ee66a7aca684"
+          },
+          {
+            "sha": "626b8c0979ce2340fc72d8da9fbf2ef5b950a279",
+            "title": "Use structured warnings for analytics delivery failures and queue drops (#68393)",
+            "message": "Use structured warnings for analytics delivery failures and queue drops (#68393)\n\n## Why\n\nResponse bodies and request errors can contain private data. Queue warnings also reported a full queue even when the queue was closed.\n\n## What changed\n\n- Emit `codex.analytics.delivery_failed` with the event count and a reason (`4xx`, `5xx`, `other_status`, or `request`). Omit response bodies and raw request errors.\n- Emit `codex.analytics.queue_drop` with the dropped item kind (`fact` or `thread_product`) and queue state (`full` or `closed`).\n\nGitOrigin-RevId: c90e73cbc93359b27913f36432eeabedd05cf9df",
+            "url": "https://github.com/openai/codex/commit/626b8c0979ce2340fc72d8da9fbf2ef5b950a279"
+          },
+          {
+            "sha": "58af4e35e97fe921146cf382d38fa0157bec7154",
+            "title": "Count image edit calls by reference source (#68396)",
+            "message": "Count image edit calls by reference source (#68396)\n\nRecord the model's choice of reference source before resolving images so\nthe count includes requests whose images cannot be found.\n\nWhen step metrics are available, increment `codex.image_gen.edit.call`\nwith `reference_source` set to `referenced_image_paths` or\n`num_last_images_to_include`. Count only calls that select exactly one\nsource, treating an empty path list as absent.\n\nGitOrigin-RevId: a6c96e1c3e55b18ea6f43ecd4fe9a1114ed226d4",
+            "url": "https://github.com/openai/codex/commit/58af4e35e97fe921146cf382d38fa0157bec7154"
+          },
+          {
+            "sha": "ff3e811ce13dde4bde497c60014bd83809e02346",
+            "title": "Honor saved Daybreak choices for goal turns after an account switch (#68399)",
+            "message": "Honor saved Daybreak choices for goal turns after an account switch (#68399)\n\n## Why\n\nComparing the current account and user IDs with the thread creator's IDs could block a resumed goal turn even when the thread had Daybreak turned off.\n\n## What changed\n\nRead the thread's saved choice without checking who created the thread. Keep the credential check that invalidates a prepared turn if the account changes after admission.\n\n## Testing\n\nAdd a resume test that verifies the goal request uses the new account and the `Standard` access program when Daybreak is saved as off. Update the core test to verify that switching accounts invalidates an already prepared goal turn.\n\nGitOrigin-RevId: 2f7c93f15dc86e9c88e9719706008fe9f49e004f",
+            "url": "https://github.com/openai/codex/commit/ff3e811ce13dde4bde497c60014bd83809e02346"
+          },
+          {
+            "sha": "63adc3541c8d8a04362414d52944b79547e1ac40",
+            "title": "Separate host permissions from feature release stages (#68404)",
+            "message": "Separate host permissions from feature release stages (#68404)\n\nAdd an `Audience` to each feature spec and a `FeaturePolicy` API so hosts can check individual features or find the first disallowed feature in a resolved set.\n\nOnly features marked `default_enabled` for `Audience::General` are enabled by default. All existing features have that audience, which `FeaturePolicy::Production` allows, so current defaults remain unchanged.\n\nGitOrigin-RevId: b243d6152a59ae2e1c36427d916dad81013104c2",
+            "url": "https://github.com/openai/codex/commit/63adc3541c8d8a04362414d52944b79547e1ac40"
+          },
+          {
+            "sha": "19289abaa5400adab738410b2df2488adc894fd1",
+            "title": "Release 0.180.0-alpha.2",
+            "message": "Release 0.180.0-alpha.2",
+            "url": "https://github.com/openai/codex/commit/19289abaa5400adab738410b2df2488adc894fd1"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.180.0-alpha.1",
+          "head": "rust-v0.180.0-alpha.2",
+          "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.1...rust-v0.180.0-alpha.2",
+          "status": "diverged",
+          "total": 117,
+          "behind": 1,
+          "complete": true,
+          "fetched": 117
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/perfectted:2026-12-17T15:45:11.626Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-17T15:45:11.626Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/perfectted",
+        "at": "2026-12-17T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/perfectted",
+        "text": "PerfectTed is making AI everyone’s advantage. Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.2:2026-12-17T15:45:11.626Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-17T15:45:11.626Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.180.0-alpha.2",
+        "title": "0.180.0-alpha.2",
+        "body": "Release 0.180.0-alpha.2\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-17T15:45:11.630Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.2",
         "publishedAt": "2026-12-16T04:53:59Z",
         "commits": [
