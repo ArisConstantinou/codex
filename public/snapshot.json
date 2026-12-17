@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T15:45:11.626Z",
+  "generatedAt": "2026-12-17T20:02:53.930Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -29711,6 +29711,67 @@
       ],
       "origin": "direct-official",
       "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/global-post-election-report",
+      "at": "2026-12-17T17:00:00.000Z",
+      "url": "https://openai.com/index/global-post-election-report",
+      "text": "Global post-election report. OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.3",
+      "at": "2026-12-17T17:53:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
+      "text": "rust-v0.180.0-alpha.3. Release 0.180.0-alpha.3",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.179.0-alpha.5.2",
+      "at": "2026-12-17T19:47:51.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.2",
+      "text": "0.179.0-alpha.5.2. Release 0.179.0-alpha.5.2",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01MA2FKGW2GF5JCKBP5WPB5PNC",
+      "at": "2026-12-17T18:25:41.000Z",
+      "url": "https://status.openai.com/incidents/01MA2FKGW2GF5JCKBP5WPB5PNC",
+      "text": "Elevated errors with ChatGPT conversations. All affected services are operating normally again.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-17T17:08:10.000Z"
     }
   ],
   "sources": {
@@ -29719,7 +29780,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
+      "lastSuccessAt": "2026-12-17T20:02:53.305Z",
       "error": null,
       "count": 150
     },
@@ -29728,7 +29789,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
+      "lastSuccessAt": "2026-12-17T20:02:53.305Z",
       "error": null,
       "count": 10
     },
@@ -29737,7 +29798,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-17T15:45:10.716Z",
+      "lastSuccessAt": "2026-12-17T20:02:53.305Z",
       "error": null,
       "count": 25
     }
@@ -115678,6 +115739,87 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/global-post-election-report:2026-12-17T20:02:53.930Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-17T20:02:53.930Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/global-post-election-report",
+        "at": "2026-12-17T17:00:00.000Z",
+        "url": "https://openai.com/index/global-post-election-report",
+        "text": "Global post-election report. OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.3:2026-12-17T20:02:53.930Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-17T20:02:53.930Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.3",
+        "at": "2026-12-17T17:53:51.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
+        "text": "rust-v0.180.0-alpha.3. Release 0.180.0-alpha.3",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.179.0-alpha.5.2:2026-12-17T20:02:53.930Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-17T20:02:53.930Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.179.0-alpha.5.2",
+        "at": "2026-12-17T19:47:51.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.5.2",
+        "text": "0.179.0-alpha.5.2. Release 0.179.0-alpha.5.2",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01MA2FKGW2GF5JCKBP5WPB5PNC:2026-12-17T20:02:53.930Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-17T20:02:53.930Z",
+      "item": {
+        "id": "openai-status:01MA2FKGW2GF5JCKBP5WPB5PNC",
+        "at": "2026-12-17T18:25:41.000Z",
+        "url": "https://status.openai.com/incidents/01MA2FKGW2GF5JCKBP5WPB5PNC",
+        "text": "Elevated errors with ChatGPT conversations. All affected services are operating normally again.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-17T17:08:10.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -115729,7 +115871,8 @@
       "rust-v0.177.0-alpha.2": 1796818249036,
       "rust-v0.177.3": 1797043205000,
       "rust-v0.178.0-alpha.4": 1797097258061,
-      "rust-v0.179.0-alpha.5": 1797393061000
+      "rust-v0.179.0-alpha.5": 1797393061000,
+      "rust-v0.180.0-alpha.3": 1797538673936
     }
   }
 }
