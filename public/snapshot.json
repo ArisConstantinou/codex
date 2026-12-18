@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T08:53:59.788Z",
+  "generatedAt": "2026-12-18T15:42:34.854Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -29818,9 +29818,9 @@
     },
     {
       "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
-      "at": "2026-12-18T04:06:59.000Z",
+      "at": "2026-12-18T11:08:05.000Z",
       "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
-      "text": "Issue creating new support requests. New support requests continue to be processed. We are working to identify and recover requests affected by the earlier disruption. Some customers may experience longer response times than usual. We will provide further updates as our recovery efforts progress.",
+      "text": "Issue creating new support requests. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
       "kind": "signal",
       "status": "post",
       "author": "OpenAI Status",
@@ -29829,7 +29829,7 @@
         "status"
       ],
       "origin": "direct-official",
-      "serviceStatus": "monitoring",
+      "serviceStatus": "resolved",
       "publishedAt": "2026-12-18T00:02:26.000Z"
     },
     {
@@ -29945,6 +29945,36 @@
       "origin": "direct-official",
       "serviceStatus": "resolved",
       "publishedAt": "2026-12-18T03:17:25.000Z"
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7",
+      "at": "2026-12-18T12:30:19.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
+      "text": "rust-v0.180.0-alpha.7. Release 0.180.0-alpha.7",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.6",
+      "at": "2026-12-18T11:00:59.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.6",
+      "text": "rust-v0.180.0-alpha.6. Release 0.180.0-alpha.6",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -29953,7 +29983,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
+      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
       "error": null,
       "count": 150
     },
@@ -29962,7 +29992,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
+      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
       "error": null,
       "count": 10
     },
@@ -29971,7 +30001,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
+      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
       "error": null,
       "count": 25
     }
@@ -116358,6 +116388,67 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7:2026-12-18T15:42:34.854Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T15:42:34.854Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7",
+        "at": "2026-12-18T12:30:19.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
+        "text": "rust-v0.180.0-alpha.7. Release 0.180.0-alpha.7",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.6:2026-12-18T15:42:34.854Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T15:42:34.854Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.6",
+        "at": "2026-12-18T11:00:59.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.6",
+        "text": "rust-v0.180.0-alpha.6. Release 0.180.0-alpha.6",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP:2026-12-18T15:42:34.854Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T15:42:34.854Z",
+      "item": {
+        "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
+        "at": "2026-12-18T11:08:05.000Z",
+        "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
+        "text": "Issue creating new support requests. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-18T00:02:26.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -116411,7 +116502,8 @@
       "rust-v0.178.0-alpha.4": 1797097258061,
       "rust-v0.179.0-alpha.5": 1797393061000,
       "rust-v0.180.0-alpha.3": 1797538673936,
-      "rust-v0.180.0-alpha.4": 1797562608214
+      "rust-v0.180.0-alpha.4": 1797562608214,
+      "rust-v0.180.0-alpha.7": 1797609454860
     }
   }
 }
