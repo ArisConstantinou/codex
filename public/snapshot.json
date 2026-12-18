@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T02:41:48.209Z",
+  "generatedAt": "2026-12-18T08:53:59.788Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -29803,9 +29803,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4",
-      "at": "2026-12-18T01:19:48.000Z",
+      "at": "2026-12-18T04:12:45.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
-      "text": "rust-v0.180.0-alpha.4. Release 0.180.0-alpha.4",
+      "text": "0.180.0-alpha.4. Release 0.180.0-alpha.4",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -29818,9 +29818,9 @@
     },
     {
       "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
-      "at": "2026-12-18T02:16:33.000Z",
+      "at": "2026-12-18T04:06:59.000Z",
       "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
-      "text": "Issue creating new support requests. New support requests are being processed again. We continue to monitor service stability and investigate the impact on requests submitted during the disruption.\nResponse times may be longer than usual. We will provide further updates as more information becomes available.",
+      "text": "Issue creating new support requests. New support requests continue to be processed. We are working to identify and recover requests affected by the earlier disruption. Some customers may experience longer response times than usual. We will provide further updates as our recovery efforts progress.",
       "kind": "signal",
       "status": "post",
       "author": "OpenAI Status",
@@ -29831,6 +29831,120 @@
       "origin": "direct-official",
       "serviceStatus": "monitoring",
       "publishedAt": "2026-12-18T00:02:26.000Z"
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.5",
+      "at": "2026-12-18T04:24:19.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+      "text": "0.180.0-alpha.5. Release 0.180.0-alpha.5",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.180.0-alpha.5",
+        "title": "0.180.0-alpha.5",
+        "body": "Release 0.180.0-alpha.5\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-18T08:53:59.792Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+        "publishedAt": "2026-12-18T04:19:12Z",
+        "commits": [
+          {
+            "sha": "a49a5704439a39827e7f85607e0c499aa3b36c0b",
+            "title": "Make `/usage` follow the active account and provider in the TUI (#69005)",
+            "message": "Make `/usage` follow the active account and provider in the TUI (#69005)\n\n## Why\n\nA gateway can use ChatGPT sign-in, but ChatGPT account analytics don't show gateway spend, and account resets don't apply to it.\n\n## What changed\n\nUpdate the open command picker when the account or provider changes. Hide `/usage` when account analytics are unavailable and direct users who type it to sign in with ChatGPT or check `/status`, depending on the provider.\n\nOn gateways that use ChatGPT sign-in, keep `/usage` available for account analytics, point users to `/status` for gateway spend, and omit reset actions and hints.\n\n## Testing\n\nAdd TUI tests for account and provider changes with the picker or usage menu open, direct commands such as `/usage daily`, and gateway analytics without reset credit refreshes.\n\nGitOrigin-RevId: 80e0e5ddeb8d67cce152087af2f1ed6b50df8044",
+            "url": "https://github.com/openai/codex/commit/a49a5704439a39827e7f85607e0c499aa3b36c0b"
+          },
+          {
+            "sha": "dd903e6e6dda366c9d1c2346b0e0e3459146a4e0",
+            "title": "Stage remote plugin bundles and receipts together before activation (#69008)",
+            "message": "Stage remote plugin bundles and receipts together before activation (#69008)\n\n## Why\n\nWriting the install receipt after activating a remote plugin could leave a new bundle active without the remote ID needed to establish ownership.\n\n## What changed\n\nPrepare the bundle and receipt outside the plugin cache, then replace the plugin directory as a unit. If publication fails, restore the previous directory. If a concurrent install blocks restoration, preserve both the new install and the backup.\n\nCheck the manifest name before backfilling a missing receipt for a cached release. Treat a concurrent install of the same remote release as a successful update.\n\n## Testing\n\nAdd regression tests for receipt write failures, concurrent installs, rollback failures, and cleanup of symlinked cache entries.\n\nGitOrigin-RevId: fcffe05b69431dd6a9a922818fc1a388592c8957",
+            "url": "https://github.com/openai/codex/commit/dd903e6e6dda366c9d1c2346b0e0e3459146a4e0"
+          },
+          {
+            "sha": "df8bea042f372c600550eeb2bb1485c6f5cc5c4a",
+            "title": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)",
+            "message": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)\n\nRetrying `fs/createUniqueDirectory` can create a second directory if the\nfirst request already claimed a name.\n\nSet `data.directoryClaimAttempted` to `false` on preparation errors so\nclients know they can retry while preserving the required path checks.\nThe server may already have created ancestor directories. A missing\nfield gives no assurance that the server skipped the claim.\n\nOn Windows, treat a junction at the candidate name as a collision even\nif its target is gone. Continue to reject junctions in the parent path.\n\nExtend app-server tests to check the error field and Windows tests to\nverify that junctions return `AlreadyExists` at the candidate name and\nblock directory creation beneath them.\n\nGitOrigin-RevId: da7b35b620f1dde1796fd7b0db49516b34d2875d",
+            "url": "https://github.com/openai/codex/commit/df8bea042f372c600550eeb2bb1485c6f5cc5c4a"
+          },
+          {
+            "sha": "4bb55581a0dacdef1b5d05fbc4bb72b434586f80",
+            "title": "Gate history notes on each step’s captured configuration (#69017)",
+            "message": "Gate history notes on each step’s captured configuration (#69017)\n\nA thread configuration change could disable history notes for a step that\nhad already captured an enabled configuration.\n\nKeep the backend on eligible threads and use the turn configuration stored\nwith each step to decide whether to expose history notes tools and prompt\ncontext. Share the same `Config::history_notes_enabled` check with history\ningestion and bridge fallback.\n\nExtend the integration test to verify that disabled and unconfigured steps\nreceive neither tools nor context, and that an enabled step retains its\ntools after history notes are disabled on the thread.\n\nGitOrigin-RevId: 02dd837119bc6bd25d129d5d6a15a65332336d44",
+            "url": "https://github.com/openai/codex/commit/4bb55581a0dacdef1b5d05fbc4bb72b434586f80"
+          },
+          {
+            "sha": "25266f76485caa7bfdf36d4f73677d29c3a70dc6",
+            "title": "Let models opt in to history and notes tools in Code Mode (#69018)",
+            "message": "Let models opt in to history and notes tools in Code Mode (#69018)\n\n## Why\n\nCode Mode cells need readable results so they can process history and notes without echoing the full contents back to the model.\n\n## What changed\n\nWhen the model's token budget sets `history_notes_tools_in_code_mode` to `true`, expose these tools only in Code Mode. Otherwise, keep them available only through direct calls. Check the current mode on each call because a cell can outlive the step that advertised the tools.\n\nReturn structured results and image attachments to JavaScript while keeping the raw results out of tool logs and model-facing tool output. Surface backend errors and reject encrypted results in Code Mode.\n\n## Testing\n\nAdd tests for image attachments, result logging, and a Code Mode cell that uses history without echoing it.\n\nGitOrigin-RevId: 301c4ef458f6405c915c0c13177b950e7a835c59",
+            "url": "https://github.com/openai/codex/commit/25266f76485caa7bfdf36d4f73677d29c3a70dc6"
+          },
+          {
+            "sha": "620ab2a40ca9baac497111ff63fa095df252420c",
+            "title": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)",
+            "message": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)\n\n## Why\n\nA stream can receive malformed trailers after another RPC has replaced the connection pool. Diagnosing failures across RPCs requires identifying the original connection without logging socket addresses or sensitive response data.\n\n## What changed\n\nWarn when the Cloud client detects a malformed status in headers or trailers. Record the RPC method, failure reason, and the status value's shape, byte length, and count. Include validated request and Cloudflare Ray IDs when available.\n\nCapture a client-local hash of the socket addresses when the response arrives so late trailers retain the original connection ID.\n\n## Testing\n\nAdd a regression test that captures warnings across a pool replacement and checks connection IDs, failure details, and exclusion of sensitive values.\n\nGitOrigin-RevId: b45a5438e9e4563f2d597c5858e9769958ddd4e9",
+            "url": "https://github.com/openai/codex/commit/620ab2a40ca9baac497111ff63fa095df252420c"
+          },
+          {
+            "sha": "907d4898685f403ba78714ebbb82626a968c9a0f",
+            "title": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)",
+            "message": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)\n\n## Why\n\nA rendezvous URL can expire during reconnect backoff. Repeating an executor registration after an ambiguous failure is also risky because a timed-out request can still replace a newer registration.\n\n## What changed\n\nCheck for expiry after backoff and refresh the URL if it has expired or the relay rejected the registration. Reuse the executor registration ID for refreshes.\n\nRetry registration only when the request was never sent or the registry confirmed a transient rejection before writing. Retry concurrency limits and `environment_conflict` only when refreshing an existing registration.\n\n## Testing\n\nAdd tests for expired URLs, relay rejection, and retry decisions when the executor loses ownership or the registration outcome is uncertain.\n\nGitOrigin-RevId: e13668895c8ea8881bb84026bb517c03c14998c5",
+            "url": "https://github.com/openai/codex/commit/907d4898685f403ba78714ebbb82626a968c9a0f"
+          },
+          {
+            "sha": "a82c807c9c27b20309ad3426289f588524e08c48",
+            "title": "Add two-phase reconciliation for cached remote plugins (#69031)",
+            "message": "Add two-phase reconciliation for cached remote plugins (#69031)\n\n## Why\n\nA failed inventory page can make installed plugins appear to be missing.\nAnother writer can also replace a cached plugin while a bundle downloads.\n\n## What changed\n\nAdd `PreparedReconcile` to fetch the full inventory and stage bundles before\ncallers pause plugin discovery. Callers can select all releases or skip those\nthat explicitly declare they don't require an executor.\n\nCommit without network I/O, rechecking cache ownership before replacing or\nremoving entries. Backfill missing receipts for matching installations and\nreport concurrent installs separately so callers can refresh runtimes\nwithout granting hook trust.\n\n## Testing\n\nAdd tests that verify a failed final page leaves the cache untouched, cover\nownership changes between preparation and commit, and exercise upgrades\nand pruning through symlinks.\n\nGitOrigin-RevId: c06a08277f629e6959e2821bbba339deb05aa892",
+            "url": "https://github.com/openai/codex/commit/a82c807c9c27b20309ad3426289f588524e08c48"
+          },
+          {
+            "sha": "2e60c87ce2f7faf9ad518854ca40fd1d9882b067",
+            "title": "Support `harness_v1` for hosted history and notes (#69032)",
+            "message": "Support `harness_v1` for hosted history and notes (#69032)\n\n## Why\n\nHosted note bodies can exceed the thread hint limit, and older tool schemas can omit pagination parameters. Plaintext tool results also exposed note content to logs and hooks.\n\n## What changed\n\nWhen the active model sets `history_notes_api_version` to `harness_v1`, send the API version and model slug with hosted requests. Allow an extra 16,000 bytes for notes in `agent.thread_hint` and deliver it as tool output even with custom token budget prompts.\n\nExpose `cursor` for list and search tools and `offset_chars` for `read_file` under `harness_v1`. Omitting the version keeps the original API contract.\n\nFor all versions, give logs and hooks only the encrypted output or `null`. The model still receives text and images.\n\n## Testing\n\nExtend integration tests to check request headers, verify that a long note reaches the model intact, and confirm that plaintext results yield `null` in logs and post-tool hooks.\n\nGitOrigin-RevId: ddfea0704029f5f6acf44a75f875bd61a6e18fb5",
+            "url": "https://github.com/openai/codex/commit/2e60c87ce2f7faf9ad518854ca40fd1d9882b067"
+          },
+          {
+            "sha": "58db1030a834c38de5405f51aea4202bf8c7a221",
+            "title": "Release 0.180.0-alpha.5",
+            "message": "Release 0.180.0-alpha.5",
+            "url": "https://github.com/openai/codex/commit/58db1030a834c38de5405f51aea4202bf8c7a221"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.180.0-alpha.4",
+          "head": "rust-v0.180.0-alpha.5",
+          "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.4...rust-v0.180.0-alpha.5",
+          "status": "diverged",
+          "total": 10,
+          "behind": 1,
+          "complete": true,
+          "fetched": 10
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "openai-status:01MA3JF2R6SXKN7GE5E1319J6Q",
+      "at": "2026-12-18T03:28:23.000Z",
+      "url": "https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q",
+      "text": "Elevated errors with ChatGPT Work conversations. On December 17, between 6:02 PM and 7:01 PM PST, some users experienced errors or timeouts during ChatGPT Work conversations.\n\nThe issue has been resolved, and error rates have returned to normal. We apologize for the disruption.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-18T03:17:25.000Z"
     }
   ],
   "sources": {
@@ -29839,7 +29953,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
+      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
       "error": null,
       "count": 150
     },
@@ -29848,7 +29962,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
+      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
       "error": null,
       "count": 10
     },
@@ -29857,7 +29971,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
+      "lastSuccessAt": "2026-12-18T08:53:58.992Z",
       "error": null,
       "count": 25
     }
@@ -115990,6 +116104,259 @@
         "origin": "direct-official",
         "serviceStatus": "monitoring",
         "publishedAt": "2026-12-18T00:02:26.000Z"
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.5:2026-12-18T08:53:59.788Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T08:53:59.788Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.5",
+        "at": "2026-12-18T04:24:19.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+        "text": "0.180.0-alpha.5. Release 0.180.0-alpha.5",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.180.0-alpha.5",
+          "title": "0.180.0-alpha.5",
+          "body": "Release 0.180.0-alpha.5\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-18T08:53:59.792Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+          "publishedAt": "2026-12-18T04:19:12Z",
+          "commits": [
+            {
+              "sha": "a49a5704439a39827e7f85607e0c499aa3b36c0b",
+              "title": "Make `/usage` follow the active account and provider in the TUI (#69005)",
+              "message": "Make `/usage` follow the active account and provider in the TUI (#69005)\n\n## Why\n\nA gateway can use ChatGPT sign-in, but ChatGPT account analytics don't show gateway spend, and account resets don't apply to it.\n\n## What changed\n\nUpdate the open command picker when the account or provider changes. Hide `/usage` when account analytics are unavailable and direct users who type it to sign in with ChatGPT or check `/status`, depending on the provider.\n\nOn gateways that use ChatGPT sign-in, keep `/usage` available for account analytics, point users to `/status` for gateway spend, and omit reset actions and hints.\n\n## Testing\n\nAdd TUI tests for account and provider changes with the picker or usage menu open, direct commands such as `/usage daily`, and gateway analytics without reset credit refreshes.\n\nGitOrigin-RevId: 80e0e5ddeb8d67cce152087af2f1ed6b50df8044",
+              "url": "https://github.com/openai/codex/commit/a49a5704439a39827e7f85607e0c499aa3b36c0b"
+            },
+            {
+              "sha": "dd903e6e6dda366c9d1c2346b0e0e3459146a4e0",
+              "title": "Stage remote plugin bundles and receipts together before activation (#69008)",
+              "message": "Stage remote plugin bundles and receipts together before activation (#69008)\n\n## Why\n\nWriting the install receipt after activating a remote plugin could leave a new bundle active without the remote ID needed to establish ownership.\n\n## What changed\n\nPrepare the bundle and receipt outside the plugin cache, then replace the plugin directory as a unit. If publication fails, restore the previous directory. If a concurrent install blocks restoration, preserve both the new install and the backup.\n\nCheck the manifest name before backfilling a missing receipt for a cached release. Treat a concurrent install of the same remote release as a successful update.\n\n## Testing\n\nAdd regression tests for receipt write failures, concurrent installs, rollback failures, and cleanup of symlinked cache entries.\n\nGitOrigin-RevId: fcffe05b69431dd6a9a922818fc1a388592c8957",
+              "url": "https://github.com/openai/codex/commit/dd903e6e6dda366c9d1c2346b0e0e3459146a4e0"
+            },
+            {
+              "sha": "df8bea042f372c600550eeb2bb1485c6f5cc5c4a",
+              "title": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)",
+              "message": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)\n\nRetrying `fs/createUniqueDirectory` can create a second directory if the\nfirst request already claimed a name.\n\nSet `data.directoryClaimAttempted` to `false` on preparation errors so\nclients know they can retry while preserving the required path checks.\nThe server may already have created ancestor directories. A missing\nfield gives no assurance that the server skipped the claim.\n\nOn Windows, treat a junction at the candidate name as a collision even\nif its target is gone. Continue to reject junctions in the parent path.\n\nExtend app-server tests to check the error field and Windows tests to\nverify that junctions return `AlreadyExists` at the candidate name and\nblock directory creation beneath them.\n\nGitOrigin-RevId: da7b35b620f1dde1796fd7b0db49516b34d2875d",
+              "url": "https://github.com/openai/codex/commit/df8bea042f372c600550eeb2bb1485c6f5cc5c4a"
+            },
+            {
+              "sha": "4bb55581a0dacdef1b5d05fbc4bb72b434586f80",
+              "title": "Gate history notes on each step’s captured configuration (#69017)",
+              "message": "Gate history notes on each step’s captured configuration (#69017)\n\nA thread configuration change could disable history notes for a step that\nhad already captured an enabled configuration.\n\nKeep the backend on eligible threads and use the turn configuration stored\nwith each step to decide whether to expose history notes tools and prompt\ncontext. Share the same `Config::history_notes_enabled` check with history\ningestion and bridge fallback.\n\nExtend the integration test to verify that disabled and unconfigured steps\nreceive neither tools nor context, and that an enabled step retains its\ntools after history notes are disabled on the thread.\n\nGitOrigin-RevId: 02dd837119bc6bd25d129d5d6a15a65332336d44",
+              "url": "https://github.com/openai/codex/commit/4bb55581a0dacdef1b5d05fbc4bb72b434586f80"
+            },
+            {
+              "sha": "25266f76485caa7bfdf36d4f73677d29c3a70dc6",
+              "title": "Let models opt in to history and notes tools in Code Mode (#69018)",
+              "message": "Let models opt in to history and notes tools in Code Mode (#69018)\n\n## Why\n\nCode Mode cells need readable results so they can process history and notes without echoing the full contents back to the model.\n\n## What changed\n\nWhen the model's token budget sets `history_notes_tools_in_code_mode` to `true`, expose these tools only in Code Mode. Otherwise, keep them available only through direct calls. Check the current mode on each call because a cell can outlive the step that advertised the tools.\n\nReturn structured results and image attachments to JavaScript while keeping the raw results out of tool logs and model-facing tool output. Surface backend errors and reject encrypted results in Code Mode.\n\n## Testing\n\nAdd tests for image attachments, result logging, and a Code Mode cell that uses history without echoing it.\n\nGitOrigin-RevId: 301c4ef458f6405c915c0c13177b950e7a835c59",
+              "url": "https://github.com/openai/codex/commit/25266f76485caa7bfdf36d4f73677d29c3a70dc6"
+            },
+            {
+              "sha": "620ab2a40ca9baac497111ff63fa095df252420c",
+              "title": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)",
+              "message": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)\n\n## Why\n\nA stream can receive malformed trailers after another RPC has replaced the connection pool. Diagnosing failures across RPCs requires identifying the original connection without logging socket addresses or sensitive response data.\n\n## What changed\n\nWarn when the Cloud client detects a malformed status in headers or trailers. Record the RPC method, failure reason, and the status value's shape, byte length, and count. Include validated request and Cloudflare Ray IDs when available.\n\nCapture a client-local hash of the socket addresses when the response arrives so late trailers retain the original connection ID.\n\n## Testing\n\nAdd a regression test that captures warnings across a pool replacement and checks connection IDs, failure details, and exclusion of sensitive values.\n\nGitOrigin-RevId: b45a5438e9e4563f2d597c5858e9769958ddd4e9",
+              "url": "https://github.com/openai/codex/commit/620ab2a40ca9baac497111ff63fa095df252420c"
+            },
+            {
+              "sha": "907d4898685f403ba78714ebbb82626a968c9a0f",
+              "title": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)",
+              "message": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)\n\n## Why\n\nA rendezvous URL can expire during reconnect backoff. Repeating an executor registration after an ambiguous failure is also risky because a timed-out request can still replace a newer registration.\n\n## What changed\n\nCheck for expiry after backoff and refresh the URL if it has expired or the relay rejected the registration. Reuse the executor registration ID for refreshes.\n\nRetry registration only when the request was never sent or the registry confirmed a transient rejection before writing. Retry concurrency limits and `environment_conflict` only when refreshing an existing registration.\n\n## Testing\n\nAdd tests for expired URLs, relay rejection, and retry decisions when the executor loses ownership or the registration outcome is uncertain.\n\nGitOrigin-RevId: e13668895c8ea8881bb84026bb517c03c14998c5",
+              "url": "https://github.com/openai/codex/commit/907d4898685f403ba78714ebbb82626a968c9a0f"
+            },
+            {
+              "sha": "a82c807c9c27b20309ad3426289f588524e08c48",
+              "title": "Add two-phase reconciliation for cached remote plugins (#69031)",
+              "message": "Add two-phase reconciliation for cached remote plugins (#69031)\n\n## Why\n\nA failed inventory page can make installed plugins appear to be missing.\nAnother writer can also replace a cached plugin while a bundle downloads.\n\n## What changed\n\nAdd `PreparedReconcile` to fetch the full inventory and stage bundles before\ncallers pause plugin discovery. Callers can select all releases or skip those\nthat explicitly declare they don't require an executor.\n\nCommit without network I/O, rechecking cache ownership before replacing or\nremoving entries. Backfill missing receipts for matching installations and\nreport concurrent installs separately so callers can refresh runtimes\nwithout granting hook trust.\n\n## Testing\n\nAdd tests that verify a failed final page leaves the cache untouched, cover\nownership changes between preparation and commit, and exercise upgrades\nand pruning through symlinks.\n\nGitOrigin-RevId: c06a08277f629e6959e2821bbba339deb05aa892",
+              "url": "https://github.com/openai/codex/commit/a82c807c9c27b20309ad3426289f588524e08c48"
+            },
+            {
+              "sha": "2e60c87ce2f7faf9ad518854ca40fd1d9882b067",
+              "title": "Support `harness_v1` for hosted history and notes (#69032)",
+              "message": "Support `harness_v1` for hosted history and notes (#69032)\n\n## Why\n\nHosted note bodies can exceed the thread hint limit, and older tool schemas can omit pagination parameters. Plaintext tool results also exposed note content to logs and hooks.\n\n## What changed\n\nWhen the active model sets `history_notes_api_version` to `harness_v1`, send the API version and model slug with hosted requests. Allow an extra 16,000 bytes for notes in `agent.thread_hint` and deliver it as tool output even with custom token budget prompts.\n\nExpose `cursor` for list and search tools and `offset_chars` for `read_file` under `harness_v1`. Omitting the version keeps the original API contract.\n\nFor all versions, give logs and hooks only the encrypted output or `null`. The model still receives text and images.\n\n## Testing\n\nExtend integration tests to check request headers, verify that a long note reaches the model intact, and confirm that plaintext results yield `null` in logs and post-tool hooks.\n\nGitOrigin-RevId: ddfea0704029f5f6acf44a75f875bd61a6e18fb5",
+              "url": "https://github.com/openai/codex/commit/2e60c87ce2f7faf9ad518854ca40fd1d9882b067"
+            },
+            {
+              "sha": "58db1030a834c38de5405f51aea4202bf8c7a221",
+              "title": "Release 0.180.0-alpha.5",
+              "message": "Release 0.180.0-alpha.5",
+              "url": "https://github.com/openai/codex/commit/58db1030a834c38de5405f51aea4202bf8c7a221"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.180.0-alpha.4",
+            "head": "rust-v0.180.0-alpha.5",
+            "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.4...rust-v0.180.0-alpha.5",
+            "status": "diverged",
+            "total": 10,
+            "behind": 1,
+            "complete": true,
+            "fetched": 10
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4:2026-12-18T08:53:59.788Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T08:53:59.788Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4",
+        "at": "2026-12-18T04:12:45.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
+        "text": "0.180.0-alpha.4. Release 0.180.0-alpha.4",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP:2026-12-18T08:53:59.788Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T08:53:59.788Z",
+      "item": {
+        "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
+        "at": "2026-12-18T04:06:59.000Z",
+        "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
+        "text": "Issue creating new support requests. New support requests continue to be processed. We are working to identify and recover requests affected by the earlier disruption. Some customers may experience longer response times than usual. We will provide further updates as our recovery efforts progress.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-18T00:02:26.000Z"
+      }
+    },
+    {
+      "id": "openai-status:01MA3JF2R6SXKN7GE5E1319J6Q:2026-12-18T08:53:59.788Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T08:53:59.788Z",
+      "item": {
+        "id": "openai-status:01MA3JF2R6SXKN7GE5E1319J6Q",
+        "at": "2026-12-18T03:28:23.000Z",
+        "url": "https://status.openai.com/incidents/01MA3JF2R6SXKN7GE5E1319J6Q",
+        "text": "Elevated errors with ChatGPT Work conversations. On December 17, between 6:02 PM and 7:01 PM PST, some users experienced errors or timeouts during ChatGPT Work conversations.\n\nThe issue has been resolved, and error rates have returned to normal. We apologize for the disruption.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-18T03:17:25.000Z"
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.5:2026-12-18T08:53:59.788Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-18T08:53:59.788Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.180.0-alpha.5",
+        "title": "0.180.0-alpha.5",
+        "body": "Release 0.180.0-alpha.5\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-18T08:53:59.792Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5",
+        "publishedAt": "2026-12-18T04:19:12Z",
+        "commits": [
+          {
+            "sha": "a49a5704439a39827e7f85607e0c499aa3b36c0b",
+            "title": "Make `/usage` follow the active account and provider in the TUI (#69005)",
+            "message": "Make `/usage` follow the active account and provider in the TUI (#69005)\n\n## Why\n\nA gateway can use ChatGPT sign-in, but ChatGPT account analytics don't show gateway spend, and account resets don't apply to it.\n\n## What changed\n\nUpdate the open command picker when the account or provider changes. Hide `/usage` when account analytics are unavailable and direct users who type it to sign in with ChatGPT or check `/status`, depending on the provider.\n\nOn gateways that use ChatGPT sign-in, keep `/usage` available for account analytics, point users to `/status` for gateway spend, and omit reset actions and hints.\n\n## Testing\n\nAdd TUI tests for account and provider changes with the picker or usage menu open, direct commands such as `/usage daily`, and gateway analytics without reset credit refreshes.\n\nGitOrigin-RevId: 80e0e5ddeb8d67cce152087af2f1ed6b50df8044",
+            "url": "https://github.com/openai/codex/commit/a49a5704439a39827e7f85607e0c499aa3b36c0b"
+          },
+          {
+            "sha": "dd903e6e6dda366c9d1c2346b0e0e3459146a4e0",
+            "title": "Stage remote plugin bundles and receipts together before activation (#69008)",
+            "message": "Stage remote plugin bundles and receipts together before activation (#69008)\n\n## Why\n\nWriting the install receipt after activating a remote plugin could leave a new bundle active without the remote ID needed to establish ownership.\n\n## What changed\n\nPrepare the bundle and receipt outside the plugin cache, then replace the plugin directory as a unit. If publication fails, restore the previous directory. If a concurrent install blocks restoration, preserve both the new install and the backup.\n\nCheck the manifest name before backfilling a missing receipt for a cached release. Treat a concurrent install of the same remote release as a successful update.\n\n## Testing\n\nAdd regression tests for receipt write failures, concurrent installs, rollback failures, and cleanup of symlinked cache entries.\n\nGitOrigin-RevId: fcffe05b69431dd6a9a922818fc1a388592c8957",
+            "url": "https://github.com/openai/codex/commit/dd903e6e6dda366c9d1c2346b0e0e3459146a4e0"
+          },
+          {
+            "sha": "df8bea042f372c600550eeb2bb1485c6f5cc5c4a",
+            "title": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)",
+            "message": "Report when `fs/createUniqueDirectory` fails before claiming a name (#69012)\n\nRetrying `fs/createUniqueDirectory` can create a second directory if the\nfirst request already claimed a name.\n\nSet `data.directoryClaimAttempted` to `false` on preparation errors so\nclients know they can retry while preserving the required path checks.\nThe server may already have created ancestor directories. A missing\nfield gives no assurance that the server skipped the claim.\n\nOn Windows, treat a junction at the candidate name as a collision even\nif its target is gone. Continue to reject junctions in the parent path.\n\nExtend app-server tests to check the error field and Windows tests to\nverify that junctions return `AlreadyExists` at the candidate name and\nblock directory creation beneath them.\n\nGitOrigin-RevId: da7b35b620f1dde1796fd7b0db49516b34d2875d",
+            "url": "https://github.com/openai/codex/commit/df8bea042f372c600550eeb2bb1485c6f5cc5c4a"
+          },
+          {
+            "sha": "4bb55581a0dacdef1b5d05fbc4bb72b434586f80",
+            "title": "Gate history notes on each step’s captured configuration (#69017)",
+            "message": "Gate history notes on each step’s captured configuration (#69017)\n\nA thread configuration change could disable history notes for a step that\nhad already captured an enabled configuration.\n\nKeep the backend on eligible threads and use the turn configuration stored\nwith each step to decide whether to expose history notes tools and prompt\ncontext. Share the same `Config::history_notes_enabled` check with history\ningestion and bridge fallback.\n\nExtend the integration test to verify that disabled and unconfigured steps\nreceive neither tools nor context, and that an enabled step retains its\ntools after history notes are disabled on the thread.\n\nGitOrigin-RevId: 02dd837119bc6bd25d129d5d6a15a65332336d44",
+            "url": "https://github.com/openai/codex/commit/4bb55581a0dacdef1b5d05fbc4bb72b434586f80"
+          },
+          {
+            "sha": "25266f76485caa7bfdf36d4f73677d29c3a70dc6",
+            "title": "Let models opt in to history and notes tools in Code Mode (#69018)",
+            "message": "Let models opt in to history and notes tools in Code Mode (#69018)\n\n## Why\n\nCode Mode cells need readable results so they can process history and notes without echoing the full contents back to the model.\n\n## What changed\n\nWhen the model's token budget sets `history_notes_tools_in_code_mode` to `true`, expose these tools only in Code Mode. Otherwise, keep them available only through direct calls. Check the current mode on each call because a cell can outlive the step that advertised the tools.\n\nReturn structured results and image attachments to JavaScript while keeping the raw results out of tool logs and model-facing tool output. Surface backend errors and reject encrypted results in Code Mode.\n\n## Testing\n\nAdd tests for image attachments, result logging, and a Code Mode cell that uses history without echoing it.\n\nGitOrigin-RevId: 301c4ef458f6405c915c0c13177b950e7a835c59",
+            "url": "https://github.com/openai/codex/commit/25266f76485caa7bfdf36d4f73677d29c3a70dc6"
+          },
+          {
+            "sha": "620ab2a40ca9baac497111ff63fa095df252420c",
+            "title": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)",
+            "message": "Log malformed Cloud gRPC statuses without exposing raw values (#69025)\n\n## Why\n\nA stream can receive malformed trailers after another RPC has replaced the connection pool. Diagnosing failures across RPCs requires identifying the original connection without logging socket addresses or sensitive response data.\n\n## What changed\n\nWarn when the Cloud client detects a malformed status in headers or trailers. Record the RPC method, failure reason, and the status value's shape, byte length, and count. Include validated request and Cloudflare Ray IDs when available.\n\nCapture a client-local hash of the socket addresses when the response arrives so late trailers retain the original connection ID.\n\n## Testing\n\nAdd a regression test that captures warnings across a pool replacement and checks connection IDs, failure details, and exclusion of sensitive values.\n\nGitOrigin-RevId: b45a5438e9e4563f2d597c5858e9769958ddd4e9",
+            "url": "https://github.com/openai/codex/commit/620ab2a40ca9baac497111ff63fa095df252420c"
+          },
+          {
+            "sha": "907d4898685f403ba78714ebbb82626a968c9a0f",
+            "title": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)",
+            "message": "Refresh expired or rejected executor rendezvous URLs on reconnect (#69026)\n\n## Why\n\nA rendezvous URL can expire during reconnect backoff. Repeating an executor registration after an ambiguous failure is also risky because a timed-out request can still replace a newer registration.\n\n## What changed\n\nCheck for expiry after backoff and refresh the URL if it has expired or the relay rejected the registration. Reuse the executor registration ID for refreshes.\n\nRetry registration only when the request was never sent or the registry confirmed a transient rejection before writing. Retry concurrency limits and `environment_conflict` only when refreshing an existing registration.\n\n## Testing\n\nAdd tests for expired URLs, relay rejection, and retry decisions when the executor loses ownership or the registration outcome is uncertain.\n\nGitOrigin-RevId: e13668895c8ea8881bb84026bb517c03c14998c5",
+            "url": "https://github.com/openai/codex/commit/907d4898685f403ba78714ebbb82626a968c9a0f"
+          },
+          {
+            "sha": "a82c807c9c27b20309ad3426289f588524e08c48",
+            "title": "Add two-phase reconciliation for cached remote plugins (#69031)",
+            "message": "Add two-phase reconciliation for cached remote plugins (#69031)\n\n## Why\n\nA failed inventory page can make installed plugins appear to be missing.\nAnother writer can also replace a cached plugin while a bundle downloads.\n\n## What changed\n\nAdd `PreparedReconcile` to fetch the full inventory and stage bundles before\ncallers pause plugin discovery. Callers can select all releases or skip those\nthat explicitly declare they don't require an executor.\n\nCommit without network I/O, rechecking cache ownership before replacing or\nremoving entries. Backfill missing receipts for matching installations and\nreport concurrent installs separately so callers can refresh runtimes\nwithout granting hook trust.\n\n## Testing\n\nAdd tests that verify a failed final page leaves the cache untouched, cover\nownership changes between preparation and commit, and exercise upgrades\nand pruning through symlinks.\n\nGitOrigin-RevId: c06a08277f629e6959e2821bbba339deb05aa892",
+            "url": "https://github.com/openai/codex/commit/a82c807c9c27b20309ad3426289f588524e08c48"
+          },
+          {
+            "sha": "2e60c87ce2f7faf9ad518854ca40fd1d9882b067",
+            "title": "Support `harness_v1` for hosted history and notes (#69032)",
+            "message": "Support `harness_v1` for hosted history and notes (#69032)\n\n## Why\n\nHosted note bodies can exceed the thread hint limit, and older tool schemas can omit pagination parameters. Plaintext tool results also exposed note content to logs and hooks.\n\n## What changed\n\nWhen the active model sets `history_notes_api_version` to `harness_v1`, send the API version and model slug with hosted requests. Allow an extra 16,000 bytes for notes in `agent.thread_hint` and deliver it as tool output even with custom token budget prompts.\n\nExpose `cursor` for list and search tools and `offset_chars` for `read_file` under `harness_v1`. Omitting the version keeps the original API contract.\n\nFor all versions, give logs and hooks only the encrypted output or `null`. The model still receives text and images.\n\n## Testing\n\nExtend integration tests to check request headers, verify that a long note reaches the model intact, and confirm that plaintext results yield `null` in logs and post-tool hooks.\n\nGitOrigin-RevId: ddfea0704029f5f6acf44a75f875bd61a6e18fb5",
+            "url": "https://github.com/openai/codex/commit/2e60c87ce2f7faf9ad518854ca40fd1d9882b067"
+          },
+          {
+            "sha": "58db1030a834c38de5405f51aea4202bf8c7a221",
+            "title": "Release 0.180.0-alpha.5",
+            "message": "Release 0.180.0-alpha.5",
+            "url": "https://github.com/openai/codex/commit/58db1030a834c38de5405f51aea4202bf8c7a221"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.180.0-alpha.4",
+          "head": "rust-v0.180.0-alpha.5",
+          "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.4...rust-v0.180.0-alpha.5",
+          "status": "diverged",
+          "total": 10,
+          "behind": 1,
+          "complete": true,
+          "fetched": 10
+        },
+        "comparisonError": null
       }
     }
   ],
