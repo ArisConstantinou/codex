@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T15:42:34.854Z",
+  "generatedAt": "2026-12-18T23:45:25.154Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -29948,9 +29948,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7",
-      "at": "2026-12-18T12:30:19.000Z",
+      "at": "2026-12-18T17:40:55.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
-      "text": "rust-v0.180.0-alpha.7. Release 0.180.0-alpha.7",
+      "text": "0.180.0-alpha.7. Release 0.180.0-alpha.7",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -29975,6 +29975,143 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/human-oversight-of-ai-research",
+      "at": "2026-12-18T11:30:00.000Z",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "text": "Staying in the loop: Measuring human oversight of agent-mediated AI research. OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/how-we-built-intelligent-ui",
+      "at": "2026-12-18T08:00:00.000Z",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "text": "How we built Intelligent UI in ChatGPT. Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-live-1-2",
+      "at": "2026-12-18T08:00:00.000Z",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "text": "Introducing GPT-Live-1.2 with full-duplex video. GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/faster-inference-with-etched",
+      "at": "2026-12-18T00:00:00.000Z",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "text": "From better models to faster inference with Etched. OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/market-beyond-your-means",
+      "at": "2026-12-18T00:00:00.000Z",
+      "url": "https://openai.com/index/market-beyond-your-means",
+      "text": "Market beyond your means. Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.9",
+      "at": "2026-12-18T22:34:06.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9",
+      "text": "rust-v0.180.0-alpha.9. Release 0.180.0-alpha.9",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.8",
+      "at": "2026-12-18T22:23:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.8",
+      "text": "0.180.0-alpha.8. Release 0.180.0-alpha.8",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01MA5BNV2RZZF6BR4WXDGV5ECD",
+      "at": "2026-12-18T20:47:26.000Z",
+      "url": "https://status.openai.com/incidents/01MA5BNV2RZZF6BR4WXDGV5ECD",
+      "text": "Issues with Codex reviews, ChatGPT Automations, and API webhooks. We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the Compliance API. Thank you for your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-18T19:57:15.000Z"
+    },
+    {
+      "id": "openai-status:01MA4ZBEKATQ731FN6HPE08YQ9",
+      "at": "2026-12-18T20:38:12.000Z",
+      "url": "https://status.openai.com/incidents/01MA4ZBEKATQ731FN6HPE08YQ9",
+      "text": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team). ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-18T16:21:52.000Z"
     }
   ],
   "sources": {
@@ -29983,7 +30120,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
+      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
       "error": null,
       "count": 150
     },
@@ -29992,7 +30129,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
+      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
       "error": null,
       "count": 10
     },
@@ -30001,7 +30138,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-18T15:42:33.887Z",
+      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
       "error": null,
       "count": 25
     }
@@ -116449,6 +116586,208 @@
         "serviceStatus": "resolved",
         "publishedAt": "2026-12-18T00:02:26.000Z"
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/human-oversight-of-ai-research:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/human-oversight-of-ai-research",
+        "at": "2026-12-18T11:30:00.000Z",
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "text": "Staying in the loop: Measuring human oversight of agent-mediated AI research. OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/how-we-built-intelligent-ui:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/how-we-built-intelligent-ui",
+        "at": "2026-12-18T08:00:00.000Z",
+        "url": "https://openai.com/index/how-we-built-intelligent-ui",
+        "text": "How we built Intelligent UI in ChatGPT. Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-live-1-2:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/introducing-gpt-live-1-2",
+        "at": "2026-12-18T08:00:00.000Z",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2",
+        "text": "Introducing GPT-Live-1.2 with full-duplex video. GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/faster-inference-with-etched:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/faster-inference-with-etched",
+        "at": "2026-12-18T00:00:00.000Z",
+        "url": "https://openai.com/index/faster-inference-with-etched",
+        "text": "From better models to faster inference with Etched. OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/market-beyond-your-means:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/market-beyond-your-means",
+        "at": "2026-12-18T00:00:00.000Z",
+        "url": "https://openai.com/index/market-beyond-your-means",
+        "text": "Market beyond your means. Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.9:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.9",
+        "at": "2026-12-18T22:34:06.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.9",
+        "text": "rust-v0.180.0-alpha.9. Release 0.180.0-alpha.9",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.8:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.8",
+        "at": "2026-12-18T22:23:08.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.8",
+        "text": "0.180.0-alpha.8. Release 0.180.0-alpha.8",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.7",
+        "at": "2026-12-18T17:40:55.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.7",
+        "text": "0.180.0-alpha.7. Release 0.180.0-alpha.7",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01MA5BNV2RZZF6BR4WXDGV5ECD:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-status:01MA5BNV2RZZF6BR4WXDGV5ECD",
+        "at": "2026-12-18T20:47:26.000Z",
+        "url": "https://status.openai.com/incidents/01MA5BNV2RZZF6BR4WXDGV5ECD",
+        "text": "Issues with Codex reviews, ChatGPT Automations, and API webhooks. We’ve resolved the service disruption affecting Codex pull request reviews on GitHub, event-triggered ChatGPT Automations, API webhooks, Dots, mobile subscription updates, and the Compliance API. Thank you for your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-18T19:57:15.000Z"
+      }
+    },
+    {
+      "id": "openai-status:01MA4ZBEKATQ731FN6HPE08YQ9:2026-12-18T23:45:25.154Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T23:45:25.154Z",
+      "item": {
+        "id": "openai-status:01MA4ZBEKATQ731FN6HPE08YQ9",
+        "at": "2026-12-18T20:38:12.000Z",
+        "url": "https://status.openai.com/incidents/01MA4ZBEKATQ731FN6HPE08YQ9",
+        "text": "Elevated errors across ChatGPT plans (Plus, Pro, Business, Team). ChatGPT conversations are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-18T16:21:52.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -116503,7 +116842,8 @@
       "rust-v0.179.0-alpha.5": 1797393061000,
       "rust-v0.180.0-alpha.3": 1797538673936,
       "rust-v0.180.0-alpha.4": 1797562608214,
-      "rust-v0.180.0-alpha.7": 1797609454860
+      "rust-v0.180.0-alpha.7": 1797609454860,
+      "rust-v0.180.0-alpha.9": 1797638425160
     }
   }
 }
