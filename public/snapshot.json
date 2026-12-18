@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T23:34:11.721Z",
+  "generatedAt": "2026-12-18T02:41:48.209Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -29800,6 +29800,37 @@
         "comparison": null,
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4",
+      "at": "2026-12-18T01:19:48.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
+      "text": "rust-v0.180.0-alpha.4. Release 0.180.0-alpha.4",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
+      "at": "2026-12-18T02:16:33.000Z",
+      "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
+      "text": "Issue creating new support requests. New support requests are being processed again. We continue to monitor service stability and investigate the impact on requests submitted during the disruption.\nResponse times may be longer than usual. We will provide further updates as more information becomes available.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "monitoring",
+      "publishedAt": "2026-12-18T00:02:26.000Z"
     }
   ],
   "sources": {
@@ -29808,7 +29839,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-17T23:34:10.574Z",
+      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
       "error": null,
       "count": 150
     },
@@ -29817,7 +29848,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-17T23:34:10.574Z",
+      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
       "error": null,
       "count": 10
     },
@@ -29826,7 +29857,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-17T23:34:10.574Z",
+      "lastSuccessAt": "2026-12-18T02:41:47.291Z",
       "error": null,
       "count": 25
     }
@@ -115919,6 +115950,47 @@
         "comparison": null,
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4:2026-12-18T02:41:48.209Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T02:41:48.209Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.4",
+        "at": "2026-12-18T01:19:48.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.4",
+        "text": "rust-v0.180.0-alpha.4. Release 0.180.0-alpha.4",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP:2026-12-18T02:41:48.209Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-18T02:41:48.209Z",
+      "item": {
+        "id": "openai-status:01MA37A2APHTRAC9CNQQN6MNJP",
+        "at": "2026-12-18T02:16:33.000Z",
+        "url": "https://status.openai.com/incidents/01MA37A2APHTRAC9CNQQN6MNJP",
+        "text": "Issue creating new support requests. New support requests are being processed again. We continue to monitor service stability and investigate the impact on requests submitted during the disruption.\nResponse times may be longer than usual. We will provide further updates as more information becomes available.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "monitoring",
+        "publishedAt": "2026-12-18T00:02:26.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -115971,7 +116043,8 @@
       "rust-v0.177.3": 1797043205000,
       "rust-v0.178.0-alpha.4": 1797097258061,
       "rust-v0.179.0-alpha.5": 1797393061000,
-      "rust-v0.180.0-alpha.3": 1797538673936
+      "rust-v0.180.0-alpha.3": 1797538673936,
+      "rust-v0.180.0-alpha.4": 1797562608214
     }
   }
 }
