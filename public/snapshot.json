@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T23:45:25.154Z",
+  "generatedAt": "2026-12-19T02:44:43.593Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30112,6 +30112,36 @@
       "origin": "direct-official",
       "serviceStatus": "resolved",
       "publishedAt": "2026-12-18T16:21:52.000Z"
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "at": "2026-12-18T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "text": "How a small wealth firm puts ChatGPT, Codex, and dots to work. Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/qodo",
+      "at": "2026-12-18T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "text": "Qodo reviews code 1.5x as fast with 50% fewer tokens. GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
     }
   ],
   "sources": {
@@ -30120,7 +30150,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
+      "lastSuccessAt": "2026-12-19T02:44:43.068Z",
       "error": null,
       "count": 150
     },
@@ -30129,7 +30159,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
+      "lastSuccessAt": "2026-12-19T02:44:43.068Z",
       "error": null,
       "count": 10
     },
@@ -30138,7 +30168,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-18T23:45:24.260Z",
+      "lastSuccessAt": "2026-12-19T02:44:43.068Z",
       "error": null,
       "count": 25
     }
@@ -116788,6 +116818,46 @@
         "serviceStatus": "resolved",
         "publishedAt": "2026-12-18T16:21:52.000Z"
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/abundance-wealth-counselors:2026-12-19T02:44:43.593Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-19T02:44:43.593Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/abundance-wealth-counselors",
+        "at": "2026-12-18T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+        "text": "How a small wealth firm puts ChatGPT, Codex, and dots to work. Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/qodo:2026-12-19T02:44:43.593Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-19T02:44:43.593Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/qodo",
+        "at": "2026-12-18T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/qodo",
+        "text": "Qodo reviews code 1.5x as fast with 50% fewer tokens. GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
     }
   ],
   "releaseRequests": {
@@ -116843,7 +116913,7 @@
       "rust-v0.180.0-alpha.3": 1797538673936,
       "rust-v0.180.0-alpha.4": 1797562608214,
       "rust-v0.180.0-alpha.7": 1797609454860,
-      "rust-v0.180.0-alpha.9": 1797638425160
+      "rust-v0.180.0-alpha.9": 1797649183597
     }
   }
 }
