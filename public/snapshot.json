@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T00:50:48.040Z",
+  "generatedAt": "2026-12-20T05:46:18.588Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30157,6 +30157,22 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-status:01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "at": "2026-12-20T03:45:50.000Z",
+      "url": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "text": "Elevated errors and latency across several APIs. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+      "kind": "signal",
+      "status": "post",
+      "author": "OpenAI Status",
+      "hasAnnouncement": true,
+      "tags": [
+        "status"
+      ],
+      "origin": "direct-official",
+      "serviceStatus": "resolved",
+      "publishedAt": "2026-12-20T01:03:17.000Z"
     }
   ],
   "sources": {
@@ -30165,7 +30181,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-20T00:50:47.571Z",
+      "lastSuccessAt": "2026-12-20T05:46:17.961Z",
       "error": null,
       "count": 150
     },
@@ -30174,7 +30190,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-20T00:50:47.571Z",
+      "lastSuccessAt": "2026-12-20T05:46:17.961Z",
       "error": null,
       "count": 10
     },
@@ -30183,7 +30199,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-20T00:50:47.571Z",
+      "lastSuccessAt": "2026-12-20T05:46:17.961Z",
       "error": null,
       "count": 25
     }
@@ -116893,6 +116909,27 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-status:01MA8FJX2WRMQ34T4AB3ATABZZ:2026-12-20T05:46:18.588Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-20T05:46:18.588Z",
+      "item": {
+        "id": "openai-status:01MA8FJX2WRMQ34T4AB3ATABZZ",
+        "at": "2026-12-20T03:45:50.000Z",
+        "url": "https://status.openai.com/incidents/01MA8FJX2WRMQ34T4AB3ATABZZ",
+        "text": "Elevated errors and latency across several APIs. All affected services are operating normally again. We’re sorry for the disruption, and we appreciate your patience.",
+        "kind": "signal",
+        "status": "post",
+        "author": "OpenAI Status",
+        "hasAnnouncement": true,
+        "tags": [
+          "status"
+        ],
+        "origin": "direct-official",
+        "serviceStatus": "resolved",
+        "publishedAt": "2026-12-20T01:03:17.000Z"
+      }
     }
   ],
   "releaseRequests": {
@@ -116949,7 +116986,7 @@
       "rust-v0.180.0-alpha.4": 1797562608214,
       "rust-v0.180.0-alpha.7": 1797609454860,
       "rust-v0.180.0-alpha.9": 1797649183597,
-      "rust-v0.180.0-alpha.10": 1797730042000
+      "rust-v0.180.0-alpha.10": 1797746478591
     }
   }
 }
