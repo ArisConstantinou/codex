@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T09:47:30.435Z",
+  "generatedAt": "2026-12-21T19:32:33.763Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30236,9 +30236,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.16",
-      "at": "2026-12-21T09:15:21.000Z",
+      "at": "2026-12-21T10:31:48.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
-      "text": "rust-v0.180.0-alpha.16. Release 0.180.0-alpha.16",
+      "text": "0.180.0-alpha.16. Release 0.180.0-alpha.16",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30263,6 +30263,170 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/voyager",
+      "at": "2026-12-21T14:00:00.000Z",
+      "url": "https://openai.com/index/voyager",
+      "text": "Introducing OpenAI Voyager. OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/gpt-ada-physics",
+      "at": "2026-12-21T06:00:00.000Z",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "text": "GPT-Ada helps physicists make progress on decades-old problems. In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/next-generation-game-development",
+      "at": "2026-12-21T05:44:00.000Z",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "text": "The next generation of game development. OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.18",
+      "at": "2026-12-21T18:08:57.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+      "text": "0.180.0-alpha.18. Release 0.180.0-alpha.18",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.180.0-alpha.18",
+        "title": "0.180.0-alpha.18",
+        "body": "Release 0.180.0-alpha.18\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-21T19:32:33.768Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+        "publishedAt": "2026-12-21T18:02:07Z",
+        "commits": [
+          {
+            "sha": "24031ede1f0fd4ba164d9e653d4dc13cace3068e",
+            "title": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)",
+            "message": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)\n\n## Why\n\nBlocking Guardian reviews can wait through two WebSocket connection attempts before falling back to HTTP. With the provider default of 15 seconds per attempt, that can add 30 seconds to a review.\n\n## What changed\n\nUse a 5-second timeout per attempt for Guardian reviewers when the provider supports WebSockets and leaves `websocket_connect_timeout_ms` unset. Ignore timeout differences when deciding whether to reuse the thread’s model catalog.\n\n## Testing\n\nExtend the prewarm test across all three retrieval modes to verify the 5-second default and confirm that reviewers inherit the parent session’s temporary HTTP fallback.\n\nGitOrigin-RevId: 16db9b4ec0371e89d2d70f1a13ce8c290fd06c22",
+            "url": "https://github.com/openai/codex/commit/24031ede1f0fd4ba164d9e653d4dc13cace3068e"
+          },
+          {
+            "sha": "6d5485746bb95778e985fd7045971805cf0fa73e",
+            "title": "Fix the rollout image replay test on Windows (#69817)",
+            "message": "Fix the rollout image replay test on Windows (#69817)\n\nWindows prevents the test from renaming the image database while SQLite\nhas it open. Keep a reader open and simulate an unavailable image store\nby creating a directory at SQLite's journal path.\n\nVerify that replay leaves the rollout file unchanged both when the image\nis unavailable and after removing the directory restores image access.\n\nGitOrigin-RevId: f04317773ada6370437132a5c40a234a9094e5e9",
+            "url": "https://github.com/openai/codex/commit/6d5485746bb95778e985fd7045971805cf0fa73e"
+          },
+          {
+            "sha": "2e4282a37de6ef1857af8109d929c70062d5e9f1",
+            "title": "Discard `stderr` from provider auth commands (#69830)",
+            "message": "Discard `stderr` from provider auth commands (#69830)\n\nProvider auth commands can write credentials to `stderr`. When a command\nfailed, Codex included that output in the token refresh error.\n\nRedirect `stderr` to `Stdio::null()` and use `spawn()` with\n`wait_with_output()` so Tokio only captures `stdout`. Keep the command\nname and exit status in the error.\n\nExtend the failure test on Unix and Windows to verify that the refresh\nerror omits a secret written to `stderr`.\n\nGitOrigin-RevId: 51e56669369fc20460402ab18d3ee599e8dd04e7",
+            "url": "https://github.com/openai/codex/commit/2e4282a37de6ef1857af8109d929c70062d5e9f1"
+          },
+          {
+            "sha": "9ab32babc564b3668b48f2dfbdc79e6c6315d8bf",
+            "title": "Keep reading MCP server stderr after invalid UTF-8 (#69833)",
+            "message": "Keep reading MCP server stderr after invalid UTF-8 (#69833)\n\nA single non-UTF-8 diagnostic caused the stdio launcher to close the\nserver's stderr pipe, losing subsequent diagnostics.\n\nRead newline-delimited bytes, strip a trailing carriage return, and use\n`String::from_utf8_lossy` to replace invalid sequences when logging.\n\nExtend the stderr cleanup test to verify that the log contains both the\nreplacement character and the next diagnostic.\n\nGitOrigin-RevId: ccc5181adc1de18281dd9720ad7f45fcc9eb717a",
+            "url": "https://github.com/openai/codex/commit/9ab32babc564b3668b48f2dfbdc79e6c6315d8bf"
+          },
+          {
+            "sha": "37c4a209808a03963c1d4384cd1c64c4d2bac26f",
+            "title": "Expose the browser network sandbox bypass policy in config requirements (#69839)",
+            "message": "Expose the browser network sandbox bypass policy in config requirements (#69839)\n\nRead `browser_use.bypass_network_sandbox_policy` from managed requirements\nand return it as `browserUse.bypassNetworkSandboxPolicy` in\n`configRequirements/read`. Preserve explicit `true` and `false` values even\nwhen this is the only browser policy set.\n\nAdd tests for both values in the API response and verify that a higher\npriority layer overrides the setting only when it specifies a value.\n\nGitOrigin-RevId: 1f42a2a103e695c18c7ebf4d983f36f09ecde9ee",
+            "url": "https://github.com/openai/codex/commit/37c4a209808a03963c1d4384cd1c64c4d2bac26f"
+          },
+          {
+            "sha": "898b522778c3348d16f29866eed135e38ba14708",
+            "title": "Avoid launching PowerShell twice in Windows parser tests (#69862)",
+            "message": "Avoid launching PowerShell twice in Windows parser tests (#69862)\n\nThe separate availability probe doubles startup time on slow Windows runners. The first parser request already verifies that PowerShell can run.\n\nUse a shared `spawn_parser` helper to locate `powershell.exe` on `PATH` and start the parser directly. Skip the test if the executable cannot be found.\n\nGitOrigin-RevId: be96905d46e900760953ac27e463a2d3c32ce9d4",
+            "url": "https://github.com/openai/codex/commit/898b522778c3348d16f29866eed135e38ba14708"
+          },
+          {
+            "sha": "674d569258a408e600be3fa58e4e6e84ab57fdee",
+            "title": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)",
+            "message": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)\n\n## Why\n\nA background ACL helper can keep the setup executable mapped after a test releases the sandbox account lock. Windows can then deny the next test's attempt to overwrite it. Ignoring that error risks running a stale build.\n\n## What changed\n\nStage helpers under the shared account lock and hold it through Tokio runtime cleanup. Compare staged executables byte for byte and leave identical copies untouched. For missing or changed helpers, rename a completed temporary copy into place and report any replacement failure.\n\n## Testing\n\nAdd a regression test that replaces a stale setup executable of the same size, maps the new image, and stages it again while it remains mapped.\n\nGitOrigin-RevId: 77182478fd8702923916f81fd3ff21515bb11730",
+            "url": "https://github.com/openai/codex/commit/674d569258a408e600be3fa58e4e6e84ab57fdee"
+          },
+          {
+            "sha": "fe2bac1d7f005a5ca9b7cf30498d08764c7911b6",
+            "title": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)",
+            "message": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)\n\nA permitted command can still be running when `exec_command` first yields.\nChecking only that response can fail the test before the command produces\nthe expected output or reports its exit code.\n\nRun each script as a separate test case. For permitted commands, poll the\nsession with `write_stdin` for up to 45 seconds, collect output across\nall chunks, and require both the expected URL and a zero exit code.\nKeep checking for immediate policy rejection in blocked cases.\n\nGitOrigin-RevId: fe0e7907f95cbdfd719205693c9facf25924814a",
+            "url": "https://github.com/openai/codex/commit/fe2bac1d7f005a5ca9b7cf30498d08764c7911b6"
+          },
+          {
+            "sha": "99a7f861ceaaee6a99556f06452afe9788095be0",
+            "title": "Decouple PowerShell and exec-server tests from process startup timing (#69865)",
+            "message": "Decouple PowerShell and exec-server tests from process startup timing (#69865)\n\n## Why\n\nA cold start of Windows PowerShell can exceed the version probe's two-second deadline. Shell startup also consumed part of the time allowed for the sandbox helper to respond.\n\n## What changed\n\n- Use a batch script to check the probe arguments and verify that the model sees `7.42` for `7.42.1` only when version reporting is enabled. Test the installed PowerShell separately without the production deadline.\n- Run the Windows stdio test server with `cmd.exe` and read until the client closes stdin instead of sleeping for 60 seconds.\n- Wait for a readiness byte before timing the noisy helper's response. In the failure test, verify exit code `7` before cleanup can kill the helper.\n\nGitOrigin-RevId: 5bfc0bfabfe37d1a693a478ea160fe8f8446a460",
+            "url": "https://github.com/openai/codex/commit/99a7f861ceaaee6a99556f06452afe9788095be0"
+          },
+          {
+            "sha": "afce0bf442ee956119b0511c5a2b0e78b1567ab6",
+            "title": "Prevent in-flight scans from repopulating cleared skills caches (#69866)",
+            "message": "Prevent in-flight scans from repopulating cleared skills caches (#69866)\n\n## Why\n\nA scan that finished after `clear_cache()` could put stale snapshots back\ninto the cache. A request spanning multiple working directories could\nalso reuse an earlier scan for a second directory, causing later requests\nto miss newly added skills.\n\n## What changed\n\nGroup the working directory and configuration caches in a single\n`SkillsCache`. Each request keeps a reference to the cache it started\nwith. Clearing the cache swaps in a fresh instance, so older requests\ncan only write to the previous one.\n\n## Testing\n\nAdd regression tests that clear the cache during a blocked scan and\nbetween directory lookups in one request. Both verify that fresh\nlookups discover newly added skills.\n\nGitOrigin-RevId: 8b8fcb1d84ba02a5cf9cc458a5dc9b908440562a",
+            "url": "https://github.com/openai/codex/commit/afce0bf442ee956119b0511c5a2b0e78b1567ab6"
+          },
+          {
+            "sha": "49416190e45ed96de477f252c16d5455509eeecc",
+            "title": "Release 0.180.0-alpha.18",
+            "message": "Release 0.180.0-alpha.18",
+            "url": "https://github.com/openai/codex/commit/49416190e45ed96de477f252c16d5455509eeecc"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.180.0-alpha.17",
+          "head": "rust-v0.180.0-alpha.18",
+          "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.17...rust-v0.180.0-alpha.18",
+          "status": "diverged",
+          "total": 11,
+          "behind": 1,
+          "complete": true,
+          "fetched": 11
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.17",
+      "at": "2026-12-21T11:25:26.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.17",
+      "text": "rust-v0.180.0-alpha.17. Release 0.180.0-alpha.17",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -30271,7 +30435,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-21T09:47:29.755Z",
+      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
       "error": null,
       "count": 150
     },
@@ -30280,7 +30444,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-21T09:47:29.755Z",
+      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
       "error": null,
       "count": 10
     },
@@ -30289,7 +30453,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-21T09:47:29.755Z",
+      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
       "error": null,
       "count": 25
     }
@@ -117179,6 +117343,309 @@
         ],
         "origin": "direct-official",
         "prerelease": true
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/voyager:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/voyager",
+        "at": "2026-12-21T14:00:00.000Z",
+        "url": "https://openai.com/index/voyager",
+        "text": "Introducing OpenAI Voyager. OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/gpt-ada-physics:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/gpt-ada-physics",
+        "at": "2026-12-21T06:00:00.000Z",
+        "url": "https://openai.com/index/gpt-ada-physics",
+        "text": "GPT-Ada helps physicists make progress on decades-old problems. In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/next-generation-game-development:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/next-generation-game-development",
+        "at": "2026-12-21T05:44:00.000Z",
+        "url": "https://openai.com/index/next-generation-game-development",
+        "text": "The next generation of game development. OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.18:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.18",
+        "at": "2026-12-21T18:08:57.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+        "text": "0.180.0-alpha.18. Release 0.180.0-alpha.18",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.180.0-alpha.18",
+          "title": "0.180.0-alpha.18",
+          "body": "Release 0.180.0-alpha.18\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-21T19:32:33.768Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+          "publishedAt": "2026-12-21T18:02:07Z",
+          "commits": [
+            {
+              "sha": "24031ede1f0fd4ba164d9e653d4dc13cace3068e",
+              "title": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)",
+              "message": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)\n\n## Why\n\nBlocking Guardian reviews can wait through two WebSocket connection attempts before falling back to HTTP. With the provider default of 15 seconds per attempt, that can add 30 seconds to a review.\n\n## What changed\n\nUse a 5-second timeout per attempt for Guardian reviewers when the provider supports WebSockets and leaves `websocket_connect_timeout_ms` unset. Ignore timeout differences when deciding whether to reuse the thread’s model catalog.\n\n## Testing\n\nExtend the prewarm test across all three retrieval modes to verify the 5-second default and confirm that reviewers inherit the parent session’s temporary HTTP fallback.\n\nGitOrigin-RevId: 16db9b4ec0371e89d2d70f1a13ce8c290fd06c22",
+              "url": "https://github.com/openai/codex/commit/24031ede1f0fd4ba164d9e653d4dc13cace3068e"
+            },
+            {
+              "sha": "6d5485746bb95778e985fd7045971805cf0fa73e",
+              "title": "Fix the rollout image replay test on Windows (#69817)",
+              "message": "Fix the rollout image replay test on Windows (#69817)\n\nWindows prevents the test from renaming the image database while SQLite\nhas it open. Keep a reader open and simulate an unavailable image store\nby creating a directory at SQLite's journal path.\n\nVerify that replay leaves the rollout file unchanged both when the image\nis unavailable and after removing the directory restores image access.\n\nGitOrigin-RevId: f04317773ada6370437132a5c40a234a9094e5e9",
+              "url": "https://github.com/openai/codex/commit/6d5485746bb95778e985fd7045971805cf0fa73e"
+            },
+            {
+              "sha": "2e4282a37de6ef1857af8109d929c70062d5e9f1",
+              "title": "Discard `stderr` from provider auth commands (#69830)",
+              "message": "Discard `stderr` from provider auth commands (#69830)\n\nProvider auth commands can write credentials to `stderr`. When a command\nfailed, Codex included that output in the token refresh error.\n\nRedirect `stderr` to `Stdio::null()` and use `spawn()` with\n`wait_with_output()` so Tokio only captures `stdout`. Keep the command\nname and exit status in the error.\n\nExtend the failure test on Unix and Windows to verify that the refresh\nerror omits a secret written to `stderr`.\n\nGitOrigin-RevId: 51e56669369fc20460402ab18d3ee599e8dd04e7",
+              "url": "https://github.com/openai/codex/commit/2e4282a37de6ef1857af8109d929c70062d5e9f1"
+            },
+            {
+              "sha": "9ab32babc564b3668b48f2dfbdc79e6c6315d8bf",
+              "title": "Keep reading MCP server stderr after invalid UTF-8 (#69833)",
+              "message": "Keep reading MCP server stderr after invalid UTF-8 (#69833)\n\nA single non-UTF-8 diagnostic caused the stdio launcher to close the\nserver's stderr pipe, losing subsequent diagnostics.\n\nRead newline-delimited bytes, strip a trailing carriage return, and use\n`String::from_utf8_lossy` to replace invalid sequences when logging.\n\nExtend the stderr cleanup test to verify that the log contains both the\nreplacement character and the next diagnostic.\n\nGitOrigin-RevId: ccc5181adc1de18281dd9720ad7f45fcc9eb717a",
+              "url": "https://github.com/openai/codex/commit/9ab32babc564b3668b48f2dfbdc79e6c6315d8bf"
+            },
+            {
+              "sha": "37c4a209808a03963c1d4384cd1c64c4d2bac26f",
+              "title": "Expose the browser network sandbox bypass policy in config requirements (#69839)",
+              "message": "Expose the browser network sandbox bypass policy in config requirements (#69839)\n\nRead `browser_use.bypass_network_sandbox_policy` from managed requirements\nand return it as `browserUse.bypassNetworkSandboxPolicy` in\n`configRequirements/read`. Preserve explicit `true` and `false` values even\nwhen this is the only browser policy set.\n\nAdd tests for both values in the API response and verify that a higher\npriority layer overrides the setting only when it specifies a value.\n\nGitOrigin-RevId: 1f42a2a103e695c18c7ebf4d983f36f09ecde9ee",
+              "url": "https://github.com/openai/codex/commit/37c4a209808a03963c1d4384cd1c64c4d2bac26f"
+            },
+            {
+              "sha": "898b522778c3348d16f29866eed135e38ba14708",
+              "title": "Avoid launching PowerShell twice in Windows parser tests (#69862)",
+              "message": "Avoid launching PowerShell twice in Windows parser tests (#69862)\n\nThe separate availability probe doubles startup time on slow Windows runners. The first parser request already verifies that PowerShell can run.\n\nUse a shared `spawn_parser` helper to locate `powershell.exe` on `PATH` and start the parser directly. Skip the test if the executable cannot be found.\n\nGitOrigin-RevId: be96905d46e900760953ac27e463a2d3c32ce9d4",
+              "url": "https://github.com/openai/codex/commit/898b522778c3348d16f29866eed135e38ba14708"
+            },
+            {
+              "sha": "674d569258a408e600be3fa58e4e6e84ab57fdee",
+              "title": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)",
+              "message": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)\n\n## Why\n\nA background ACL helper can keep the setup executable mapped after a test releases the sandbox account lock. Windows can then deny the next test's attempt to overwrite it. Ignoring that error risks running a stale build.\n\n## What changed\n\nStage helpers under the shared account lock and hold it through Tokio runtime cleanup. Compare staged executables byte for byte and leave identical copies untouched. For missing or changed helpers, rename a completed temporary copy into place and report any replacement failure.\n\n## Testing\n\nAdd a regression test that replaces a stale setup executable of the same size, maps the new image, and stages it again while it remains mapped.\n\nGitOrigin-RevId: 77182478fd8702923916f81fd3ff21515bb11730",
+              "url": "https://github.com/openai/codex/commit/674d569258a408e600be3fa58e4e6e84ab57fdee"
+            },
+            {
+              "sha": "fe2bac1d7f005a5ca9b7cf30498d08764c7911b6",
+              "title": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)",
+              "message": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)\n\nA permitted command can still be running when `exec_command` first yields.\nChecking only that response can fail the test before the command produces\nthe expected output or reports its exit code.\n\nRun each script as a separate test case. For permitted commands, poll the\nsession with `write_stdin` for up to 45 seconds, collect output across\nall chunks, and require both the expected URL and a zero exit code.\nKeep checking for immediate policy rejection in blocked cases.\n\nGitOrigin-RevId: fe0e7907f95cbdfd719205693c9facf25924814a",
+              "url": "https://github.com/openai/codex/commit/fe2bac1d7f005a5ca9b7cf30498d08764c7911b6"
+            },
+            {
+              "sha": "99a7f861ceaaee6a99556f06452afe9788095be0",
+              "title": "Decouple PowerShell and exec-server tests from process startup timing (#69865)",
+              "message": "Decouple PowerShell and exec-server tests from process startup timing (#69865)\n\n## Why\n\nA cold start of Windows PowerShell can exceed the version probe's two-second deadline. Shell startup also consumed part of the time allowed for the sandbox helper to respond.\n\n## What changed\n\n- Use a batch script to check the probe arguments and verify that the model sees `7.42` for `7.42.1` only when version reporting is enabled. Test the installed PowerShell separately without the production deadline.\n- Run the Windows stdio test server with `cmd.exe` and read until the client closes stdin instead of sleeping for 60 seconds.\n- Wait for a readiness byte before timing the noisy helper's response. In the failure test, verify exit code `7` before cleanup can kill the helper.\n\nGitOrigin-RevId: 5bfc0bfabfe37d1a693a478ea160fe8f8446a460",
+              "url": "https://github.com/openai/codex/commit/99a7f861ceaaee6a99556f06452afe9788095be0"
+            },
+            {
+              "sha": "afce0bf442ee956119b0511c5a2b0e78b1567ab6",
+              "title": "Prevent in-flight scans from repopulating cleared skills caches (#69866)",
+              "message": "Prevent in-flight scans from repopulating cleared skills caches (#69866)\n\n## Why\n\nA scan that finished after `clear_cache()` could put stale snapshots back\ninto the cache. A request spanning multiple working directories could\nalso reuse an earlier scan for a second directory, causing later requests\nto miss newly added skills.\n\n## What changed\n\nGroup the working directory and configuration caches in a single\n`SkillsCache`. Each request keeps a reference to the cache it started\nwith. Clearing the cache swaps in a fresh instance, so older requests\ncan only write to the previous one.\n\n## Testing\n\nAdd regression tests that clear the cache during a blocked scan and\nbetween directory lookups in one request. Both verify that fresh\nlookups discover newly added skills.\n\nGitOrigin-RevId: 8b8fcb1d84ba02a5cf9cc458a5dc9b908440562a",
+              "url": "https://github.com/openai/codex/commit/afce0bf442ee956119b0511c5a2b0e78b1567ab6"
+            },
+            {
+              "sha": "49416190e45ed96de477f252c16d5455509eeecc",
+              "title": "Release 0.180.0-alpha.18",
+              "message": "Release 0.180.0-alpha.18",
+              "url": "https://github.com/openai/codex/commit/49416190e45ed96de477f252c16d5455509eeecc"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.180.0-alpha.17",
+            "head": "rust-v0.180.0-alpha.18",
+            "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.17...rust-v0.180.0-alpha.18",
+            "status": "diverged",
+            "total": 11,
+            "behind": 1,
+            "complete": true,
+            "fetched": 11
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.17:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.17",
+        "at": "2026-12-21T11:25:26.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.17",
+        "text": "rust-v0.180.0-alpha.17. Release 0.180.0-alpha.17",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.16:2026-12-21T19:32:33.763Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-21T19:32:33.763Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.16",
+        "at": "2026-12-21T10:31:48.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
+        "text": "0.180.0-alpha.16. Release 0.180.0-alpha.16",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.18:2026-12-21T19:32:33.763Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-21T19:32:33.763Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.180.0-alpha.18",
+        "title": "0.180.0-alpha.18",
+        "body": "Release 0.180.0-alpha.18\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-21T19:32:33.768Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.18",
+        "publishedAt": "2026-12-21T18:02:07Z",
+        "commits": [
+          {
+            "sha": "24031ede1f0fd4ba164d9e653d4dc13cace3068e",
+            "title": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)",
+            "message": "Default Guardian’s WebSocket connection timeout to 5 seconds (#69811)\n\n## Why\n\nBlocking Guardian reviews can wait through two WebSocket connection attempts before falling back to HTTP. With the provider default of 15 seconds per attempt, that can add 30 seconds to a review.\n\n## What changed\n\nUse a 5-second timeout per attempt for Guardian reviewers when the provider supports WebSockets and leaves `websocket_connect_timeout_ms` unset. Ignore timeout differences when deciding whether to reuse the thread’s model catalog.\n\n## Testing\n\nExtend the prewarm test across all three retrieval modes to verify the 5-second default and confirm that reviewers inherit the parent session’s temporary HTTP fallback.\n\nGitOrigin-RevId: 16db9b4ec0371e89d2d70f1a13ce8c290fd06c22",
+            "url": "https://github.com/openai/codex/commit/24031ede1f0fd4ba164d9e653d4dc13cace3068e"
+          },
+          {
+            "sha": "6d5485746bb95778e985fd7045971805cf0fa73e",
+            "title": "Fix the rollout image replay test on Windows (#69817)",
+            "message": "Fix the rollout image replay test on Windows (#69817)\n\nWindows prevents the test from renaming the image database while SQLite\nhas it open. Keep a reader open and simulate an unavailable image store\nby creating a directory at SQLite's journal path.\n\nVerify that replay leaves the rollout file unchanged both when the image\nis unavailable and after removing the directory restores image access.\n\nGitOrigin-RevId: f04317773ada6370437132a5c40a234a9094e5e9",
+            "url": "https://github.com/openai/codex/commit/6d5485746bb95778e985fd7045971805cf0fa73e"
+          },
+          {
+            "sha": "2e4282a37de6ef1857af8109d929c70062d5e9f1",
+            "title": "Discard `stderr` from provider auth commands (#69830)",
+            "message": "Discard `stderr` from provider auth commands (#69830)\n\nProvider auth commands can write credentials to `stderr`. When a command\nfailed, Codex included that output in the token refresh error.\n\nRedirect `stderr` to `Stdio::null()` and use `spawn()` with\n`wait_with_output()` so Tokio only captures `stdout`. Keep the command\nname and exit status in the error.\n\nExtend the failure test on Unix and Windows to verify that the refresh\nerror omits a secret written to `stderr`.\n\nGitOrigin-RevId: 51e56669369fc20460402ab18d3ee599e8dd04e7",
+            "url": "https://github.com/openai/codex/commit/2e4282a37de6ef1857af8109d929c70062d5e9f1"
+          },
+          {
+            "sha": "9ab32babc564b3668b48f2dfbdc79e6c6315d8bf",
+            "title": "Keep reading MCP server stderr after invalid UTF-8 (#69833)",
+            "message": "Keep reading MCP server stderr after invalid UTF-8 (#69833)\n\nA single non-UTF-8 diagnostic caused the stdio launcher to close the\nserver's stderr pipe, losing subsequent diagnostics.\n\nRead newline-delimited bytes, strip a trailing carriage return, and use\n`String::from_utf8_lossy` to replace invalid sequences when logging.\n\nExtend the stderr cleanup test to verify that the log contains both the\nreplacement character and the next diagnostic.\n\nGitOrigin-RevId: ccc5181adc1de18281dd9720ad7f45fcc9eb717a",
+            "url": "https://github.com/openai/codex/commit/9ab32babc564b3668b48f2dfbdc79e6c6315d8bf"
+          },
+          {
+            "sha": "37c4a209808a03963c1d4384cd1c64c4d2bac26f",
+            "title": "Expose the browser network sandbox bypass policy in config requirements (#69839)",
+            "message": "Expose the browser network sandbox bypass policy in config requirements (#69839)\n\nRead `browser_use.bypass_network_sandbox_policy` from managed requirements\nand return it as `browserUse.bypassNetworkSandboxPolicy` in\n`configRequirements/read`. Preserve explicit `true` and `false` values even\nwhen this is the only browser policy set.\n\nAdd tests for both values in the API response and verify that a higher\npriority layer overrides the setting only when it specifies a value.\n\nGitOrigin-RevId: 1f42a2a103e695c18c7ebf4d983f36f09ecde9ee",
+            "url": "https://github.com/openai/codex/commit/37c4a209808a03963c1d4384cd1c64c4d2bac26f"
+          },
+          {
+            "sha": "898b522778c3348d16f29866eed135e38ba14708",
+            "title": "Avoid launching PowerShell twice in Windows parser tests (#69862)",
+            "message": "Avoid launching PowerShell twice in Windows parser tests (#69862)\n\nThe separate availability probe doubles startup time on slow Windows runners. The first parser request already verifies that PowerShell can run.\n\nUse a shared `spawn_parser` helper to locate `powershell.exe` on `PATH` and start the parser directly. Skip the test if the executable cannot be found.\n\nGitOrigin-RevId: be96905d46e900760953ac27e463a2d3c32ce9d4",
+            "url": "https://github.com/openai/codex/commit/898b522778c3348d16f29866eed135e38ba14708"
+          },
+          {
+            "sha": "674d569258a408e600be3fa58e4e6e84ab57fdee",
+            "title": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)",
+            "message": "Reuse unchanged Windows sandbox helpers in elevated tests (#69863)\n\n## Why\n\nA background ACL helper can keep the setup executable mapped after a test releases the sandbox account lock. Windows can then deny the next test's attempt to overwrite it. Ignoring that error risks running a stale build.\n\n## What changed\n\nStage helpers under the shared account lock and hold it through Tokio runtime cleanup. Compare staged executables byte for byte and leave identical copies untouched. For missing or changed helpers, rename a completed temporary copy into place and report any replacement failure.\n\n## Testing\n\nAdd a regression test that replaces a stale setup executable of the same size, maps the new image, and stages it again while it remains mapped.\n\nGitOrigin-RevId: 77182478fd8702923916f81fd3ff21515bb11730",
+            "url": "https://github.com/openai/codex/commit/674d569258a408e600be3fa58e4e6e84ab57fdee"
+          },
+          {
+            "sha": "fe2bac1d7f005a5ca9b7cf30498d08764c7911b6",
+            "title": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)",
+            "message": "Wait for PowerShell commands to finish in URL launch policy tests (#69864)\n\nA permitted command can still be running when `exec_command` first yields.\nChecking only that response can fail the test before the command produces\nthe expected output or reports its exit code.\n\nRun each script as a separate test case. For permitted commands, poll the\nsession with `write_stdin` for up to 45 seconds, collect output across\nall chunks, and require both the expected URL and a zero exit code.\nKeep checking for immediate policy rejection in blocked cases.\n\nGitOrigin-RevId: fe0e7907f95cbdfd719205693c9facf25924814a",
+            "url": "https://github.com/openai/codex/commit/fe2bac1d7f005a5ca9b7cf30498d08764c7911b6"
+          },
+          {
+            "sha": "99a7f861ceaaee6a99556f06452afe9788095be0",
+            "title": "Decouple PowerShell and exec-server tests from process startup timing (#69865)",
+            "message": "Decouple PowerShell and exec-server tests from process startup timing (#69865)\n\n## Why\n\nA cold start of Windows PowerShell can exceed the version probe's two-second deadline. Shell startup also consumed part of the time allowed for the sandbox helper to respond.\n\n## What changed\n\n- Use a batch script to check the probe arguments and verify that the model sees `7.42` for `7.42.1` only when version reporting is enabled. Test the installed PowerShell separately without the production deadline.\n- Run the Windows stdio test server with `cmd.exe` and read until the client closes stdin instead of sleeping for 60 seconds.\n- Wait for a readiness byte before timing the noisy helper's response. In the failure test, verify exit code `7` before cleanup can kill the helper.\n\nGitOrigin-RevId: 5bfc0bfabfe37d1a693a478ea160fe8f8446a460",
+            "url": "https://github.com/openai/codex/commit/99a7f861ceaaee6a99556f06452afe9788095be0"
+          },
+          {
+            "sha": "afce0bf442ee956119b0511c5a2b0e78b1567ab6",
+            "title": "Prevent in-flight scans from repopulating cleared skills caches (#69866)",
+            "message": "Prevent in-flight scans from repopulating cleared skills caches (#69866)\n\n## Why\n\nA scan that finished after `clear_cache()` could put stale snapshots back\ninto the cache. A request spanning multiple working directories could\nalso reuse an earlier scan for a second directory, causing later requests\nto miss newly added skills.\n\n## What changed\n\nGroup the working directory and configuration caches in a single\n`SkillsCache`. Each request keeps a reference to the cache it started\nwith. Clearing the cache swaps in a fresh instance, so older requests\ncan only write to the previous one.\n\n## Testing\n\nAdd regression tests that clear the cache during a blocked scan and\nbetween directory lookups in one request. Both verify that fresh\nlookups discover newly added skills.\n\nGitOrigin-RevId: 8b8fcb1d84ba02a5cf9cc458a5dc9b908440562a",
+            "url": "https://github.com/openai/codex/commit/afce0bf442ee956119b0511c5a2b0e78b1567ab6"
+          },
+          {
+            "sha": "49416190e45ed96de477f252c16d5455509eeecc",
+            "title": "Release 0.180.0-alpha.18",
+            "message": "Release 0.180.0-alpha.18",
+            "url": "https://github.com/openai/codex/commit/49416190e45ed96de477f252c16d5455509eeecc"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.180.0-alpha.17",
+          "head": "rust-v0.180.0-alpha.18",
+          "url": "https://github.com/openai/codex/compare/rust-v0.180.0-alpha.17...rust-v0.180.0-alpha.18",
+          "status": "diverged",
+          "total": 11,
+          "behind": 1,
+          "complete": true,
+          "fetched": 11
+        },
+        "comparisonError": null
       }
     }
   ],
