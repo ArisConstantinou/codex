@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T15:58:02.907Z",
+  "generatedAt": "2026-12-22T21:24:16.653Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30580,9 +30580,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.28",
-      "at": "2026-12-22T15:30:20.000Z",
+      "at": "2026-12-22T17:54:17.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.28",
-      "text": "rust-v0.180.0-alpha.28. Release 0.180.0-alpha.28",
+      "text": "0.180.0-alpha.28. Release 0.180.0-alpha.28",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30637,6 +30637,81 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/chatgpt-financial-services-updates",
+      "at": "2026-12-22T19:00:00.000Z",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "text": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra. Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/index/openai-safety-cases-update",
+      "at": "2026-12-22T12:00:00.000Z",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "text": "An update on OpenAI’s approach to safety cases. OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2",
+      "at": "2026-12-22T21:16:53.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
+      "text": "rust-v0.181.0-alpha.2. Release 0.181.0-alpha.2",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.1",
+      "at": "2026-12-22T20:55:56.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
+      "text": "0.181.0-alpha.1. Release 0.181.0-alpha.1",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.29",
+      "at": "2026-12-22T19:37:52.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.29",
+      "text": "0.180.0-alpha.29. Release 0.180.0-alpha.29",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -30645,7 +30720,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-22T15:58:02.406Z",
+      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
       "error": null,
       "count": 150
     },
@@ -30654,7 +30729,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-22T15:58:02.406Z",
+      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
       "error": null,
       "count": 10
     },
@@ -30663,7 +30738,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-22T15:58:02.406Z",
+      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
       "error": null,
       "count": 25
     }
@@ -118177,6 +118252,126 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/chatgpt-financial-services-updates:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/chatgpt-financial-services-updates",
+        "at": "2026-12-22T19:00:00.000Z",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates",
+        "text": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra. Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/openai-safety-cases-update:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/openai-safety-cases-update",
+        "at": "2026-12-22T12:00:00.000Z",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "text": "An update on OpenAI’s approach to safety cases. OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2",
+        "at": "2026-12-22T21:16:53.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
+        "text": "rust-v0.181.0-alpha.2. Release 0.181.0-alpha.2",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.1:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.1",
+        "at": "2026-12-22T20:55:56.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
+        "text": "0.181.0-alpha.1. Release 0.181.0-alpha.1",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.29:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.29",
+        "at": "2026-12-22T19:37:52.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.29",
+        "text": "0.180.0-alpha.29. Release 0.180.0-alpha.29",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.28:2026-12-22T21:24:16.653Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T21:24:16.653Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.28",
+        "at": "2026-12-22T17:54:17.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.28",
+        "text": "0.180.0-alpha.28. Release 0.180.0-alpha.28",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -118240,7 +118435,8 @@
       "rust-v0.180.0-alpha.16": 1797847350439,
       "rust-v0.180.0-alpha.21": 1797905117875,
       "rust-v0.180.0-alpha.24": 1797927760251,
-      "rust-v0.180.0-alpha.28": 1797955982911
+      "rust-v0.180.0-alpha.28": 1797955982911,
+      "rust-v0.181.0-alpha.2": 1797975556659
     }
   }
 }
