@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T19:32:33.763Z",
+  "generatedAt": "2026-12-22T01:50:17.870Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30427,6 +30427,96 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-6-2-cyber",
+      "at": "2026-12-21T00:00:00.000Z",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "text": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak. Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "at": "2026-12-21T00:00:00.000Z",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3. With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "openai-news:https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+      "at": "2026-12-10T00:00:00.000Z",
+      "url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+      "text": "Firmware Vulnerability Research With Codex. Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.21",
+      "at": "2026-12-22T01:48:26.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.21",
+      "text": "rust-v0.180.0-alpha.21. Release 0.180.0-alpha.21",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.20",
+      "at": "2026-12-22T01:34:50.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
+      "text": "0.180.0-alpha.20. Release 0.180.0-alpha.20",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.19",
+      "at": "2026-12-21T21:06:42.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
+      "text": "0.180.0-alpha.19. Release 0.180.0-alpha.19",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -30435,7 +30525,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
+      "lastSuccessAt": "2026-12-22T01:50:17.461Z",
       "error": null,
       "count": 150
     },
@@ -30444,7 +30534,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
+      "lastSuccessAt": "2026-12-22T01:50:17.461Z",
       "error": null,
       "count": 10
     },
@@ -30453,7 +30543,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-21T19:32:33.345Z",
+      "lastSuccessAt": "2026-12-22T01:50:17.461Z",
       "error": null,
       "count": 25
     }
@@ -117647,6 +117737,126 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/introducing-gpt-6-2-cyber:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/introducing-gpt-6-2-cyber",
+        "at": "2026-12-21T00:00:00.000Z",
+        "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+        "text": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak. Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+        "at": "2026-12-21T00:00:00.000Z",
+        "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+        "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3. With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/business/learn/firmware-vulnerability-research-with-codex:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "openai-news:https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+        "at": "2026-12-10T00:00:00.000Z",
+        "url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+        "text": "Firmware Vulnerability Research With Codex. Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.21:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.21",
+        "at": "2026-12-22T01:48:26.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.21",
+        "text": "rust-v0.180.0-alpha.21. Release 0.180.0-alpha.21",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.20:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.20",
+        "at": "2026-12-22T01:34:50.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
+        "text": "0.180.0-alpha.20. Release 0.180.0-alpha.20",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.19:2026-12-22T01:50:17.870Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-22T01:50:17.870Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0-alpha.19",
+        "at": "2026-12-21T21:06:42.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.19",
+        "text": "0.180.0-alpha.19. Release 0.180.0-alpha.19",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -117707,7 +117917,8 @@
       "rust-v0.180.0-alpha.11": 1797798362870,
       "rust-v0.180.0-alpha.13": 1797811051939,
       "rust-v0.180.0-alpha.14": 1797821984725,
-      "rust-v0.180.0-alpha.16": 1797847350439
+      "rust-v0.180.0-alpha.16": 1797847350439,
+      "rust-v0.180.0-alpha.21": 1797905117875
     }
   }
 }
