@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T21:24:16.653Z",
+  "generatedAt": "2026-12-23T01:42:43.846Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30670,9 +30670,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2",
-      "at": "2026-12-22T21:16:53.000Z",
+      "at": "2026-12-22T22:36:25.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
-      "text": "rust-v0.181.0-alpha.2. Release 0.181.0-alpha.2",
+      "text": "0.181.0-alpha.2. Release 0.181.0-alpha.2",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30712,6 +30712,71 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0",
+      "at": "2026-12-23T00:05:39.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "text": "rust-v0.180.0. Release 0.180.0",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.3",
+      "at": "2026-12-23T00:09:55.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+      "text": "0.181.0-alpha.3. Release 0.181.0-alpha.3",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.3",
+        "title": "0.181.0-alpha.3",
+        "body": "Release 0.181.0-alpha.3\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-23T01:42:43.849Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+        "publishedAt": "2026-12-23T00:04:02Z",
+        "commits": [
+          {
+            "sha": "acf9ff28142316165befbe97536e1493bc263056",
+            "title": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)",
+            "message": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)\n\n## Why\n\nThe 256-byte identifier limit rejected long provider-issued tool call IDs.\nTruncating them could make distinct calls with the same prefix indistinguishable.\n\n## What changed\n\nApply a separate 16 KiB limit to tool call IDs in execution requests and\nnotifications. Preserve the full ID and keep the 256-byte limit for other\nidentifiers.\n\n## Testing\n\nAdd coverage for empty and oversized IDs, a 16 KiB ID echoed unchanged in a\nnotification, and two calls that share a 256-byte prefix and receive the\ncorrect results under their original IDs.\n\nGitOrigin-RevId: 443b1bf21d1998d6a35a01516415c9b2512e3465",
+            "url": "https://github.com/openai/codex/commit/acf9ff28142316165befbe97536e1493bc263056"
+          },
+          {
+            "sha": "a1b1b55d72ee88dff76d531a357d041e04ea1162",
+            "title": "Release 0.181.0-alpha.3",
+            "message": "Release 0.181.0-alpha.3",
+            "url": "https://github.com/openai/codex/commit/a1b1b55d72ee88dff76d531a357d041e04ea1162"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.2",
+          "head": "rust-v0.181.0-alpha.3",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.2...rust-v0.181.0-alpha.3",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -30720,7 +30785,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
+      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
       "error": null,
       "count": 150
     },
@@ -30729,7 +30794,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
+      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
       "error": null,
       "count": 10
     },
@@ -30738,7 +30803,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-22T21:24:16.271Z",
+      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
       "error": null,
       "count": 25
     }
@@ -118371,6 +118436,141 @@
         ],
         "origin": "direct-official",
         "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0:2026-12-23T01:42:43.846Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T01:42:43.846Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0",
+        "at": "2026-12-23T00:05:39.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "text": "rust-v0.180.0. Release 0.180.0",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.3:2026-12-23T01:42:43.846Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T01:42:43.846Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.3",
+        "at": "2026-12-23T00:09:55.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+        "text": "0.181.0-alpha.3. Release 0.181.0-alpha.3",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.3",
+          "title": "0.181.0-alpha.3",
+          "body": "Release 0.181.0-alpha.3\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-23T01:42:43.849Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+          "publishedAt": "2026-12-23T00:04:02Z",
+          "commits": [
+            {
+              "sha": "acf9ff28142316165befbe97536e1493bc263056",
+              "title": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)",
+              "message": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)\n\n## Why\n\nThe 256-byte identifier limit rejected long provider-issued tool call IDs.\nTruncating them could make distinct calls with the same prefix indistinguishable.\n\n## What changed\n\nApply a separate 16 KiB limit to tool call IDs in execution requests and\nnotifications. Preserve the full ID and keep the 256-byte limit for other\nidentifiers.\n\n## Testing\n\nAdd coverage for empty and oversized IDs, a 16 KiB ID echoed unchanged in a\nnotification, and two calls that share a 256-byte prefix and receive the\ncorrect results under their original IDs.\n\nGitOrigin-RevId: 443b1bf21d1998d6a35a01516415c9b2512e3465",
+              "url": "https://github.com/openai/codex/commit/acf9ff28142316165befbe97536e1493bc263056"
+            },
+            {
+              "sha": "a1b1b55d72ee88dff76d531a357d041e04ea1162",
+              "title": "Release 0.181.0-alpha.3",
+              "message": "Release 0.181.0-alpha.3",
+              "url": "https://github.com/openai/codex/commit/a1b1b55d72ee88dff76d531a357d041e04ea1162"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.2",
+            "head": "rust-v0.181.0-alpha.3",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.2...rust-v0.181.0-alpha.3",
+            "status": "diverged",
+            "total": 2,
+            "behind": 1,
+            "complete": true,
+            "fetched": 2
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2:2026-12-23T01:42:43.846Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T01:42:43.846Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.2",
+        "at": "2026-12-22T22:36:25.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
+        "text": "0.181.0-alpha.2. Release 0.181.0-alpha.2",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.3:2026-12-23T01:42:43.846Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-23T01:42:43.846Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.3",
+        "title": "0.181.0-alpha.3",
+        "body": "Release 0.181.0-alpha.3\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-23T01:42:43.849Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
+        "publishedAt": "2026-12-23T00:04:02Z",
+        "commits": [
+          {
+            "sha": "acf9ff28142316165befbe97536e1493bc263056",
+            "title": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)",
+            "message": "Allow tool call IDs up to 16 KiB in code mode over gRPC (#70179)\n\n## Why\n\nThe 256-byte identifier limit rejected long provider-issued tool call IDs.\nTruncating them could make distinct calls with the same prefix indistinguishable.\n\n## What changed\n\nApply a separate 16 KiB limit to tool call IDs in execution requests and\nnotifications. Preserve the full ID and keep the 256-byte limit for other\nidentifiers.\n\n## Testing\n\nAdd coverage for empty and oversized IDs, a 16 KiB ID echoed unchanged in a\nnotification, and two calls that share a 256-byte prefix and receive the\ncorrect results under their original IDs.\n\nGitOrigin-RevId: 443b1bf21d1998d6a35a01516415c9b2512e3465",
+            "url": "https://github.com/openai/codex/commit/acf9ff28142316165befbe97536e1493bc263056"
+          },
+          {
+            "sha": "a1b1b55d72ee88dff76d531a357d041e04ea1162",
+            "title": "Release 0.181.0-alpha.3",
+            "message": "Release 0.181.0-alpha.3",
+            "url": "https://github.com/openai/codex/commit/a1b1b55d72ee88dff76d531a357d041e04ea1162"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.2",
+          "head": "rust-v0.181.0-alpha.3",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.2...rust-v0.181.0-alpha.3",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
       }
     }
   ],
