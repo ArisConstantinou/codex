@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T01:42:43.846Z",
+  "generatedAt": "2026-12-23T07:55:53.943Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30715,9 +30715,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0",
-      "at": "2026-12-23T00:05:39.000Z",
+      "at": "2026-12-23T01:49:09.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "text": "rust-v0.180.0. Release 0.180.0",
+      "text": "0.180.0. New Features Set reasoning effort with --effort in codex exec and codex review . Local runs also support --verbosity and --reasoning-summary . ( #68370 , #68374 , #68378 ) Control service tier, approval reviewer, web search, and memory reads directly from local codex exec commands. ( #68914 , #68935 , #68944 , #68947 ) Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. ( #68884 ) Codex can follow long-running MCP tasks to completion and display live progress in the TUI and codex exec . ( #68372 , #68972 ) Start a new session, resume a thread by name or ID, or open settings while a turn is running. ( #68939 ) Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. ( #68566 , #68986 , #68987 ) Bug Fixes Fixed /export silently omitting messages when conversation history was only partially loaded. ( #68976 ) Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. ( #68767 ) Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. ( #68618 ) Fixed Enter and Backspace not working correctly in external editors on Windows. ( #68642 ) Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. ( #68760 , #68908 ) Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. ( #68890 , #68907 ) Documentation Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics. ( #68881 ) Documented how app-server clients receive progress updates for long-running MCP tasks. ( #68972 ) Chores Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. ( #68969 , #68970 ) Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. ( #68619 , #68620 ) Changelog Full Changelog: rust-v0.179.0...rust-v0.180.0 #68367 Extract JSON equivalence checking into codex-utils-json-equality @shaqayeq-openai #68370 Add --effort to codex exec and codex review @bc-openai #68372 Support MCP tool calls that return tasks @callie-openai #68374 Add --verbosity to local codex exec and codex review @bc-openai #68378 Add --reasoning-summary to local exec and review @bc-openai #68384 Review HTTPS requests individually on intercepted CONNECT tunnels @viyatb-oai #68387 Honor saved Daybreak preferences when model metadata is incomplete @sayan-oai #68391 Split image detail budget and Top Chats tests into named cases @dylan-hurd-oai #68392 Add opt-in support for mixed output from direct MCP tool calls @shaqayeq-openai #68393 Use structured warnings for analytics delivery failures and queue drops @anorth-oai #68396 Count image edit calls by reference source @verma-oai #68399 Honor saved Daybreak choices for goal turns after an account switch @sayan-oai #68404 Separate host permissions from feature release stages @celia-oai #68422 Enforce host feature policy in managed settings and feature lists @celia-oai #68425 Fix background terminal checks for /cd and managed worktree creation @etraut-openai #68431 Enforce host feature policy before merging config layers @celia-oai #68436 Respect feature policy in the CLI and in-process app server @celia-oai #68439 Avoid sharing violations during Windows sandbox profile ACL updates @zm-oai #68448 Gate Windows sandbox profile listing on read access @zm-oai #68460 Let config/read clients opt out of origin metadata @btraut-openai #68467 Add name filtering and compact responses to experimentalFeature/list @btraut-openai #68499 Attribute local image and audio wrappers to the harness @jif-oai #68501 Wake the root agent for hosted replies deferred during a final answer @jif-oai #68505 Run TUI startup_idle_escape tests in isolation under nextest @jif-oai #68507 Upgrade SQLx to 0.9.1 and drop the Git patches @zm-oai #68510 Attribute local image and audio preparation errors to the harness @jif-oai #68515 Generate Seatbelt rules and path bindings together @ioanbudea-OAI #68521 Distinguish built-in review prompts from custom instructions @jif-oai #68553 Use the turn context for resolved config analytics @jif-oai #68557 Release initial turn input before model sampling @jif-oai #68559 Borrow response items when building tool calls @jif-oai #68566 Open file previews from either chat in the split TUI @fcoury-oai #68567 Scrub terminal resume tokens in place on Linux @fcoury-oai #68585 Avoid unnecessary conversation history reads in image generation @jif-oai #68594 Track sampling steps and their direct dependencies for inference replay @jif-oai #68595 Prepare Linux sandbox launches for credential file masking @viyatb-oai #68597 Prevent premature process ID reuse in unified exec @jif-oai #68616 Clarify that Codex Recap uses sessions saved on this device @etraut-openai #68618 Account for pending user text in pre-turn auto-compaction @jif-oai #68619 Write rotating diagnostic logs for each TUI launch by default @etraut-openai #68620 Attach recent TUI session logs to diagnostic reports @etraut-openai #68621 Add reusable SQLite storage for embedded app servers @etraut-openai #68629 Let the embedded app server own SQLite startup and recovery @etraut-openai #68630 Remove the redundant Sandboxable trait from tool runtimes @ioanbudea-OAI #68635 Apply Daybreak program propagation to resumed threads @sayan-oai #68636 Recheck host policy for each MITM request after CONNECT @viyatb-oai #68637 Treat workload_grants as a single managed requirement @nicksteele-oai #68641 Use bundled settings for models omitted from the OpenAI catalog @sayan-oai #68642 Fix Enter and Backspace in external editors on Windows @etraut-openai #68643 Scope resum",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30777,6 +30777,86 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.6",
+      "at": "2026-12-23T06:32:16.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+      "text": "0.181.0-alpha.6. Release 0.181.0-alpha.6",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.6",
+        "title": "0.181.0-alpha.6",
+        "body": "Release 0.181.0-alpha.6\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-23T07:55:53.948Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+        "publishedAt": "2026-12-23T06:26:44Z",
+        "commits": [
+          {
+            "sha": "254fb6369c0ee81c68cdcf0c996116e7156410a4",
+            "title": "Gate local thread deletion on optional backend acknowledgment (#70230)",
+            "message": "Gate local thread deletion on optional backend acknowledgment (#70230)\n\nAdd `features.backend_first_thread_delete`, disabled by default. When enabled for non-FedRAMP ChatGPT accounts on the default backend, batch deletion events for threads in the subtree whose creator matches the signed-in user and account. Skip the request if no threads match.\n\nFor each batch, require `204 No Content` before deleting anything locally. If the request fails or the five-second deadline expires, leave the entire subtree intact so the user can retry.\n\nTests cover the feature flag, ownership filtering, the shared deadline, and rejection of other HTTP responses, including `200 OK`.\n\nGitOrigin-RevId: 0f3081466466bbc8fd4179045eaad923845a9db9",
+            "url": "https://github.com/openai/codex/commit/254fb6369c0ee81c68cdcf0c996116e7156410a4"
+          },
+          {
+            "sha": "b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908",
+            "title": "Release 0.181.0-alpha.6",
+            "message": "Release 0.181.0-alpha.6",
+            "url": "https://github.com/openai/codex/commit/b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.5",
+          "head": "rust-v0.181.0-alpha.6",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.5...rust-v0.181.0-alpha.6",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.5",
+      "at": "2026-12-23T04:54:00.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.5",
+      "text": "0.181.0-alpha.5. Release 0.181.0-alpha.5",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.4",
+      "at": "2026-12-23T03:14:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.4",
+      "text": "0.181.0-alpha.4. Release 0.181.0-alpha.4",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -30785,7 +30865,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
+      "lastSuccessAt": "2026-12-23T07:55:53.432Z",
       "error": null,
       "count": 150
     },
@@ -30794,7 +30874,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
+      "lastSuccessAt": "2026-12-23T07:55:53.432Z",
       "error": null,
       "count": 10
     },
@@ -30803,7 +30883,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-23T01:42:43.461Z",
+      "lastSuccessAt": "2026-12-23T07:55:53.432Z",
       "error": null,
       "count": 25
     }
@@ -118564,6 +118644,161 @@
           "base": "rust-v0.181.0-alpha.2",
           "head": "rust-v0.181.0-alpha.3",
           "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.2...rust-v0.181.0-alpha.3",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.6:2026-12-23T07:55:53.943Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T07:55:53.943Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.6",
+        "at": "2026-12-23T06:32:16.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+        "text": "0.181.0-alpha.6. Release 0.181.0-alpha.6",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.6",
+          "title": "0.181.0-alpha.6",
+          "body": "Release 0.181.0-alpha.6\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-23T07:55:53.948Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+          "publishedAt": "2026-12-23T06:26:44Z",
+          "commits": [
+            {
+              "sha": "254fb6369c0ee81c68cdcf0c996116e7156410a4",
+              "title": "Gate local thread deletion on optional backend acknowledgment (#70230)",
+              "message": "Gate local thread deletion on optional backend acknowledgment (#70230)\n\nAdd `features.backend_first_thread_delete`, disabled by default. When enabled for non-FedRAMP ChatGPT accounts on the default backend, batch deletion events for threads in the subtree whose creator matches the signed-in user and account. Skip the request if no threads match.\n\nFor each batch, require `204 No Content` before deleting anything locally. If the request fails or the five-second deadline expires, leave the entire subtree intact so the user can retry.\n\nTests cover the feature flag, ownership filtering, the shared deadline, and rejection of other HTTP responses, including `200 OK`.\n\nGitOrigin-RevId: 0f3081466466bbc8fd4179045eaad923845a9db9",
+              "url": "https://github.com/openai/codex/commit/254fb6369c0ee81c68cdcf0c996116e7156410a4"
+            },
+            {
+              "sha": "b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908",
+              "title": "Release 0.181.0-alpha.6",
+              "message": "Release 0.181.0-alpha.6",
+              "url": "https://github.com/openai/codex/commit/b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.5",
+            "head": "rust-v0.181.0-alpha.6",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.5...rust-v0.181.0-alpha.6",
+            "status": "diverged",
+            "total": 2,
+            "behind": 1,
+            "complete": true,
+            "fetched": 2
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.5:2026-12-23T07:55:53.943Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T07:55:53.943Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.5",
+        "at": "2026-12-23T04:54:00.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.5",
+        "text": "0.181.0-alpha.5. Release 0.181.0-alpha.5",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.4:2026-12-23T07:55:53.943Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T07:55:53.943Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.4",
+        "at": "2026-12-23T03:14:08.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.4",
+        "text": "0.181.0-alpha.4. Release 0.181.0-alpha.4",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0:2026-12-23T07:55:53.943Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-23T07:55:53.943Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.180.0",
+        "at": "2026-12-23T01:49:09.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "text": "0.180.0. New Features Set reasoning effort with --effort in codex exec and codex review . Local runs also support --verbosity and --reasoning-summary . ( #68370 , #68374 , #68378 ) Control service tier, approval reviewer, web search, and memory reads directly from local codex exec commands. ( #68914 , #68935 , #68944 , #68947 ) Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. ( #68884 ) Codex can follow long-running MCP tasks to completion and display live progress in the TUI and codex exec . ( #68372 , #68972 ) Start a new session, resume a thread by name or ID, or open settings while a turn is running. ( #68939 ) Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. ( #68566 , #68986 , #68987 ) Bug Fixes Fixed /export silently omitting messages when conversation history was only partially loaded. ( #68976 ) Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. ( #68767 ) Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. ( #68618 ) Fixed Enter and Backspace not working correctly in external editors on Windows. ( #68642 ) Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. ( #68760 , #68908 ) Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. ( #68890 , #68907 ) Documentation Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics. ( #68881 ) Documented how app-server clients receive progress updates for long-running MCP tasks. ( #68972 ) Chores Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. ( #68969 , #68970 ) Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. ( #68619 , #68620 ) Changelog Full Changelog: rust-v0.179.0...rust-v0.180.0 #68367 Extract JSON equivalence checking into codex-utils-json-equality @shaqayeq-openai #68370 Add --effort to codex exec and codex review @bc-openai #68372 Support MCP tool calls that return tasks @callie-openai #68374 Add --verbosity to local codex exec and codex review @bc-openai #68378 Add --reasoning-summary to local exec and review @bc-openai #68384 Review HTTPS requests individually on intercepted CONNECT tunnels @viyatb-oai #68387 Honor saved Daybreak preferences when model metadata is incomplete @sayan-oai #68391 Split image detail budget and Top Chats tests into named cases @dylan-hurd-oai #68392 Add opt-in support for mixed output from direct MCP tool calls @shaqayeq-openai #68393 Use structured warnings for analytics delivery failures and queue drops @anorth-oai #68396 Count image edit calls by reference source @verma-oai #68399 Honor saved Daybreak choices for goal turns after an account switch @sayan-oai #68404 Separate host permissions from feature release stages @celia-oai #68422 Enforce host feature policy in managed settings and feature lists @celia-oai #68425 Fix background terminal checks for /cd and managed worktree creation @etraut-openai #68431 Enforce host feature policy before merging config layers @celia-oai #68436 Respect feature policy in the CLI and in-process app server @celia-oai #68439 Avoid sharing violations during Windows sandbox profile ACL updates @zm-oai #68448 Gate Windows sandbox profile listing on read access @zm-oai #68460 Let config/read clients opt out of origin metadata @btraut-openai #68467 Add name filtering and compact responses to experimentalFeature/list @btraut-openai #68499 Attribute local image and audio wrappers to the harness @jif-oai #68501 Wake the root agent for hosted replies deferred during a final answer @jif-oai #68505 Run TUI startup_idle_escape tests in isolation under nextest @jif-oai #68507 Upgrade SQLx to 0.9.1 and drop the Git patches @zm-oai #68510 Attribute local image and audio preparation errors to the harness @jif-oai #68515 Generate Seatbelt rules and path bindings together @ioanbudea-OAI #68521 Distinguish built-in review prompts from custom instructions @jif-oai #68553 Use the turn context for resolved config analytics @jif-oai #68557 Release initial turn input before model sampling @jif-oai #68559 Borrow response items when building tool calls @jif-oai #68566 Open file previews from either chat in the split TUI @fcoury-oai #68567 Scrub terminal resume tokens in place on Linux @fcoury-oai #68585 Avoid unnecessary conversation history reads in image generation @jif-oai #68594 Track sampling steps and their direct dependencies for inference replay @jif-oai #68595 Prepare Linux sandbox launches for credential file masking @viyatb-oai #68597 Prevent premature process ID reuse in unified exec @jif-oai #68616 Clarify that Codex Recap uses sessions saved on this device @etraut-openai #68618 Account for pending user text in pre-turn auto-compaction @jif-oai #68619 Write rotating diagnostic logs for each TUI launch by default @etraut-openai #68620 Attach recent TUI session logs to diagnostic reports @etraut-openai #68621 Add reusable SQLite storage for embedded app servers @etraut-openai #68629 Let the embedded app server own SQLite startup and recovery @etraut-openai #68630 Remove the redundant Sandboxable trait from tool runtimes @ioanbudea-OAI #68635 Apply Daybreak program propagation to resumed threads @sayan-oai #68636 Recheck host policy for each MITM request after CONNECT @viyatb-oai #68637 Treat workload_grants as a single managed requirement @nicksteele-oai #68641 Use bundled settings for models omitted from the OpenAI catalog @sayan-oai #68642 Fix Enter and Backspace in external editors on Windows @etraut-openai #68643 Scope resum",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.6:2026-12-23T07:55:53.943Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-23T07:55:53.943Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.6",
+        "title": "0.181.0-alpha.6",
+        "body": "Release 0.181.0-alpha.6\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-23T07:55:53.948Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.6",
+        "publishedAt": "2026-12-23T06:26:44Z",
+        "commits": [
+          {
+            "sha": "254fb6369c0ee81c68cdcf0c996116e7156410a4",
+            "title": "Gate local thread deletion on optional backend acknowledgment (#70230)",
+            "message": "Gate local thread deletion on optional backend acknowledgment (#70230)\n\nAdd `features.backend_first_thread_delete`, disabled by default. When enabled for non-FedRAMP ChatGPT accounts on the default backend, batch deletion events for threads in the subtree whose creator matches the signed-in user and account. Skip the request if no threads match.\n\nFor each batch, require `204 No Content` before deleting anything locally. If the request fails or the five-second deadline expires, leave the entire subtree intact so the user can retry.\n\nTests cover the feature flag, ownership filtering, the shared deadline, and rejection of other HTTP responses, including `200 OK`.\n\nGitOrigin-RevId: 0f3081466466bbc8fd4179045eaad923845a9db9",
+            "url": "https://github.com/openai/codex/commit/254fb6369c0ee81c68cdcf0c996116e7156410a4"
+          },
+          {
+            "sha": "b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908",
+            "title": "Release 0.181.0-alpha.6",
+            "message": "Release 0.181.0-alpha.6",
+            "url": "https://github.com/openai/codex/commit/b2e0d7b7f5b1b5f6a7ba5932671c1e725dd86908"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.5",
+          "head": "rust-v0.181.0-alpha.6",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.5...rust-v0.181.0-alpha.6",
           "status": "diverged",
           "total": 2,
           "behind": 1,
