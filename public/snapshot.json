@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T07:38:35.741Z",
+  "generatedAt": "2026-12-24T15:08:51.057Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31063,6 +31063,56 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.16",
+      "at": "2026-12-24T14:59:09.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
+      "text": "0.181.0-alpha.16. Release 0.181.0-alpha.16",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.16",
+        "title": "0.181.0-alpha.16",
+        "body": "Release 0.181.0-alpha.16\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T15:08:51.063Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
+        "publishedAt": "2026-12-24T14:46:33Z",
+        "commits": [
+          {
+            "sha": "95318026c5530d58db114495d3f0ea81bc01c248",
+            "title": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)",
+            "message": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)\n\n## Why\n\nIf an environment ID is re-registered after root selection, MCP can read a plugin manifest from a different executor than the one running the server. Selecting the replacement executor at the same root path can also reuse stale plugin metadata and ownership information.\n\n## What changed\n\nUse the filesystem captured for each selected root when resolving MCP plugins. Replace both cached results when the root binds to a different filesystem.\n\n## Testing\n\nExtend the app-server integration test to verify that MCP reload uses the captured executor after re-registration. Then switch executors at the same root path and verify that the old `echo` tool disappears and the replacement's `js` tool becomes available.\n\nGitOrigin-RevId: 9acfc12ad262e5cfe8973686ca481897aaa1d728",
+            "url": "https://github.com/openai/codex/commit/95318026c5530d58db114495d3f0ea81bc01c248"
+          },
+          {
+            "sha": "5499f5d5410b0b7442156cc4e8d283e3897f22d7",
+            "title": "Release 0.181.0-alpha.16",
+            "message": "Release 0.181.0-alpha.16",
+            "url": "https://github.com/openai/codex/commit/5499f5d5410b0b7442156cc4e8d283e3897f22d7"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.15",
+          "head": "rust-v0.181.0-alpha.16",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.15...rust-v0.181.0-alpha.16",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -31071,7 +31121,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
+      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
       "error": null,
       "count": 150
     },
@@ -31080,7 +31130,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
+      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
       "error": null,
       "count": 10
     },
@@ -31089,7 +31139,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
+      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
       "error": null,
       "count": 25
     }
@@ -119377,6 +119427,101 @@
           "behind": 1,
           "complete": true,
           "fetched": 3
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.16:2026-12-24T15:08:51.057Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T15:08:51.057Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.16",
+        "at": "2026-12-24T14:59:09.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
+        "text": "0.181.0-alpha.16. Release 0.181.0-alpha.16",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.16",
+          "title": "0.181.0-alpha.16",
+          "body": "Release 0.181.0-alpha.16\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-24T15:08:51.063Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
+          "publishedAt": "2026-12-24T14:46:33Z",
+          "commits": [
+            {
+              "sha": "95318026c5530d58db114495d3f0ea81bc01c248",
+              "title": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)",
+              "message": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)\n\n## Why\n\nIf an environment ID is re-registered after root selection, MCP can read a plugin manifest from a different executor than the one running the server. Selecting the replacement executor at the same root path can also reuse stale plugin metadata and ownership information.\n\n## What changed\n\nUse the filesystem captured for each selected root when resolving MCP plugins. Replace both cached results when the root binds to a different filesystem.\n\n## Testing\n\nExtend the app-server integration test to verify that MCP reload uses the captured executor after re-registration. Then switch executors at the same root path and verify that the old `echo` tool disappears and the replacement's `js` tool becomes available.\n\nGitOrigin-RevId: 9acfc12ad262e5cfe8973686ca481897aaa1d728",
+              "url": "https://github.com/openai/codex/commit/95318026c5530d58db114495d3f0ea81bc01c248"
+            },
+            {
+              "sha": "5499f5d5410b0b7442156cc4e8d283e3897f22d7",
+              "title": "Release 0.181.0-alpha.16",
+              "message": "Release 0.181.0-alpha.16",
+              "url": "https://github.com/openai/codex/commit/5499f5d5410b0b7442156cc4e8d283e3897f22d7"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.15",
+            "head": "rust-v0.181.0-alpha.16",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.15...rust-v0.181.0-alpha.16",
+            "status": "diverged",
+            "total": 2,
+            "behind": 1,
+            "complete": true,
+            "fetched": 2
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.16:2026-12-24T15:08:51.057Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-24T15:08:51.057Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.16",
+        "title": "0.181.0-alpha.16",
+        "body": "Release 0.181.0-alpha.16\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T15:08:51.063Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.16",
+        "publishedAt": "2026-12-24T14:46:33Z",
+        "commits": [
+          {
+            "sha": "95318026c5530d58db114495d3f0ea81bc01c248",
+            "title": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)",
+            "message": "Bind MCP plugin reads and cache entries to the selected filesystem (#70539)\n\n## Why\n\nIf an environment ID is re-registered after root selection, MCP can read a plugin manifest from a different executor than the one running the server. Selecting the replacement executor at the same root path can also reuse stale plugin metadata and ownership information.\n\n## What changed\n\nUse the filesystem captured for each selected root when resolving MCP plugins. Replace both cached results when the root binds to a different filesystem.\n\n## Testing\n\nExtend the app-server integration test to verify that MCP reload uses the captured executor after re-registration. Then switch executors at the same root path and verify that the old `echo` tool disappears and the replacement's `js` tool becomes available.\n\nGitOrigin-RevId: 9acfc12ad262e5cfe8973686ca481897aaa1d728",
+            "url": "https://github.com/openai/codex/commit/95318026c5530d58db114495d3f0ea81bc01c248"
+          },
+          {
+            "sha": "5499f5d5410b0b7442156cc4e8d283e3897f22d7",
+            "title": "Release 0.181.0-alpha.16",
+            "message": "Release 0.181.0-alpha.16",
+            "url": "https://github.com/openai/codex/commit/5499f5d5410b0b7442156cc4e8d283e3897f22d7"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.15",
+          "head": "rust-v0.181.0-alpha.16",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.15...rust-v0.181.0-alpha.16",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
         },
         "comparisonError": null
       }
