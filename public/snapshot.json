@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T01:22:17.534Z",
+  "generatedAt": "2026-12-24T07:38:35.741Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30965,9 +30965,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14",
-      "at": "2026-12-24T00:29:09.000Z",
+      "at": "2026-12-24T01:44:05.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
-      "text": "rust-v0.181.0-alpha.14. Release 0.181.0-alpha.14",
+      "text": "0.181.0-alpha.14. Release 0.181.0-alpha.14",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30992,6 +30992,77 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "openai-news:https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "at": "2026-12-23T00:00:00.000Z",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "text": "A Sonnet for Another Machine. OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "kind": "release",
+      "status": "post",
+      "author": "OpenAI News",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": false
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.15",
+      "at": "2026-12-24T03:38:00.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+      "text": "0.181.0-alpha.15. Release 0.181.0-alpha.15",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.15",
+        "title": "0.181.0-alpha.15",
+        "body": "Release 0.181.0-alpha.15\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T07:38:35.745Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+        "publishedAt": "2026-12-24T03:31:42Z",
+        "commits": [
+          {
+            "sha": "968b7400427309832ef8574308d3b51673a34d49",
+            "title": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)",
+            "message": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)\n\nThe TUI skips `appendSpeech` in Cloud mode because the request targets a\nthread and cannot address a specific call. With client-managed handoffs\nenabled, the TUI had no way to deliver the final answer to that call.\n\nSet `client_managed_handoffs` to `false` for Cloud sessions so Core forwards\nprogress and the final answer over the call's sideband. Keep client-managed\nhandoffs enabled for local and remote app servers.\n\nExtend the Cloud voice startup test to check that the request explicitly\ndisables client-managed handoffs.\n\nGitOrigin-RevId: 55ad94a2cb15e9479840ac751333814cf8131fdf",
+            "url": "https://github.com/openai/codex/commit/968b7400427309832ef8574308d3b51673a34d49"
+          },
+          {
+            "sha": "c38deaad741577294d6fc4769532ec6c3d07dc79",
+            "title": "Report environment readiness on demand behind a feature flag (#70444)",
+            "message": "Report environment readiness on demand behind a feature flag (#70444)\n\n## Why\n\nEnvironment readiness can change between prompt construction and tool use. Including it in the prompt can leave the model with stale information and trigger context updates when only connection status changes.\n\n## What changed\n\nEnable `truthful_environment_status` to omit readiness from the prompt and report it through environment lookups and tool calls. Tool calls distinguish environments that are still starting from those that failed to start and include a bounded failure reason. Show guidance for `wait_for_environment` only when the tool is available.\n\nNewly discovered shells still trigger context updates. The flag defaults to off, preserving inline status reporting.\n\n## Testing\n\nAdd coverage for repeated connection changes, recovery from startup failures and disconnects, and subagents inheriting a pending environment.\n\nGitOrigin-RevId: 02401fdf980c1cbd619137910f79223f6c738f19",
+            "url": "https://github.com/openai/codex/commit/c38deaad741577294d6fc4769532ec6c3d07dc79"
+          },
+          {
+            "sha": "62279012702d49d41e4328aea02c0404ed4af7a8",
+            "title": "Release 0.181.0-alpha.15",
+            "message": "Release 0.181.0-alpha.15",
+            "url": "https://github.com/openai/codex/commit/62279012702d49d41e4328aea02c0404ed4af7a8"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.14",
+          "head": "rust-v0.181.0-alpha.15",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.14...rust-v0.181.0-alpha.15",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -31000,7 +31071,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
+      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
       "error": null,
       "count": 150
     },
@@ -31009,7 +31080,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
+      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
       "error": null,
       "count": 10
     },
@@ -31018,7 +31089,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
+      "lastSuccessAt": "2026-12-24T07:38:35.347Z",
       "error": null,
       "count": 25
     }
@@ -119161,6 +119232,153 @@
         ],
         "origin": "direct-official",
         "prerelease": true
+      }
+    },
+    {
+      "id": "openai-news:https://openai.com/index/surprising-agent-behavior-in-eim1:2026-12-24T07:38:35.741Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T07:38:35.741Z",
+      "item": {
+        "id": "openai-news:https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "at": "2026-12-23T00:00:00.000Z",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+        "text": "A Sonnet for Another Machine. OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+        "kind": "release",
+        "status": "post",
+        "author": "OpenAI News",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": false
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.15:2026-12-24T07:38:35.741Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T07:38:35.741Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.15",
+        "at": "2026-12-24T03:38:00.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+        "text": "0.181.0-alpha.15. Release 0.181.0-alpha.15",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.15",
+          "title": "0.181.0-alpha.15",
+          "body": "Release 0.181.0-alpha.15\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-24T07:38:35.745Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+          "publishedAt": "2026-12-24T03:31:42Z",
+          "commits": [
+            {
+              "sha": "968b7400427309832ef8574308d3b51673a34d49",
+              "title": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)",
+              "message": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)\n\nThe TUI skips `appendSpeech` in Cloud mode because the request targets a\nthread and cannot address a specific call. With client-managed handoffs\nenabled, the TUI had no way to deliver the final answer to that call.\n\nSet `client_managed_handoffs` to `false` for Cloud sessions so Core forwards\nprogress and the final answer over the call's sideband. Keep client-managed\nhandoffs enabled for local and remote app servers.\n\nExtend the Cloud voice startup test to check that the request explicitly\ndisables client-managed handoffs.\n\nGitOrigin-RevId: 55ad94a2cb15e9479840ac751333814cf8131fdf",
+              "url": "https://github.com/openai/codex/commit/968b7400427309832ef8574308d3b51673a34d49"
+            },
+            {
+              "sha": "c38deaad741577294d6fc4769532ec6c3d07dc79",
+              "title": "Report environment readiness on demand behind a feature flag (#70444)",
+              "message": "Report environment readiness on demand behind a feature flag (#70444)\n\n## Why\n\nEnvironment readiness can change between prompt construction and tool use. Including it in the prompt can leave the model with stale information and trigger context updates when only connection status changes.\n\n## What changed\n\nEnable `truthful_environment_status` to omit readiness from the prompt and report it through environment lookups and tool calls. Tool calls distinguish environments that are still starting from those that failed to start and include a bounded failure reason. Show guidance for `wait_for_environment` only when the tool is available.\n\nNewly discovered shells still trigger context updates. The flag defaults to off, preserving inline status reporting.\n\n## Testing\n\nAdd coverage for repeated connection changes, recovery from startup failures and disconnects, and subagents inheriting a pending environment.\n\nGitOrigin-RevId: 02401fdf980c1cbd619137910f79223f6c738f19",
+              "url": "https://github.com/openai/codex/commit/c38deaad741577294d6fc4769532ec6c3d07dc79"
+            },
+            {
+              "sha": "62279012702d49d41e4328aea02c0404ed4af7a8",
+              "title": "Release 0.181.0-alpha.15",
+              "message": "Release 0.181.0-alpha.15",
+              "url": "https://github.com/openai/codex/commit/62279012702d49d41e4328aea02c0404ed4af7a8"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.14",
+            "head": "rust-v0.181.0-alpha.15",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.14...rust-v0.181.0-alpha.15",
+            "status": "diverged",
+            "total": 3,
+            "behind": 1,
+            "complete": true,
+            "fetched": 3
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14:2026-12-24T07:38:35.741Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T07:38:35.741Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14",
+        "at": "2026-12-24T01:44:05.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
+        "text": "0.181.0-alpha.14. Release 0.181.0-alpha.14",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.15:2026-12-24T07:38:35.741Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-24T07:38:35.741Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.15",
+        "title": "0.181.0-alpha.15",
+        "body": "Release 0.181.0-alpha.15\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T07:38:35.745Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15",
+        "publishedAt": "2026-12-24T03:31:42Z",
+        "commits": [
+          {
+            "sha": "968b7400427309832ef8574308d3b51673a34d49",
+            "title": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)",
+            "message": "Let Core manage realtime handoffs for Cloud voice calls in the TUI (#70431)\n\nThe TUI skips `appendSpeech` in Cloud mode because the request targets a\nthread and cannot address a specific call. With client-managed handoffs\nenabled, the TUI had no way to deliver the final answer to that call.\n\nSet `client_managed_handoffs` to `false` for Cloud sessions so Core forwards\nprogress and the final answer over the call's sideband. Keep client-managed\nhandoffs enabled for local and remote app servers.\n\nExtend the Cloud voice startup test to check that the request explicitly\ndisables client-managed handoffs.\n\nGitOrigin-RevId: 55ad94a2cb15e9479840ac751333814cf8131fdf",
+            "url": "https://github.com/openai/codex/commit/968b7400427309832ef8574308d3b51673a34d49"
+          },
+          {
+            "sha": "c38deaad741577294d6fc4769532ec6c3d07dc79",
+            "title": "Report environment readiness on demand behind a feature flag (#70444)",
+            "message": "Report environment readiness on demand behind a feature flag (#70444)\n\n## Why\n\nEnvironment readiness can change between prompt construction and tool use. Including it in the prompt can leave the model with stale information and trigger context updates when only connection status changes.\n\n## What changed\n\nEnable `truthful_environment_status` to omit readiness from the prompt and report it through environment lookups and tool calls. Tool calls distinguish environments that are still starting from those that failed to start and include a bounded failure reason. Show guidance for `wait_for_environment` only when the tool is available.\n\nNewly discovered shells still trigger context updates. The flag defaults to off, preserving inline status reporting.\n\n## Testing\n\nAdd coverage for repeated connection changes, recovery from startup failures and disconnects, and subagents inheriting a pending environment.\n\nGitOrigin-RevId: 02401fdf980c1cbd619137910f79223f6c738f19",
+            "url": "https://github.com/openai/codex/commit/c38deaad741577294d6fc4769532ec6c3d07dc79"
+          },
+          {
+            "sha": "62279012702d49d41e4328aea02c0404ed4af7a8",
+            "title": "Release 0.181.0-alpha.15",
+            "message": "Release 0.181.0-alpha.15",
+            "url": "https://github.com/openai/codex/commit/62279012702d49d41e4328aea02c0404ed4af7a8"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.14",
+          "head": "rust-v0.181.0-alpha.15",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.14...rust-v0.181.0-alpha.15",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
+        },
+        "comparisonError": null
       }
     }
   ],
