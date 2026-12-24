@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T15:08:51.057Z",
+  "generatedAt": "2026-12-24T20:43:22.854Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31113,6 +31113,77 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.18",
+      "at": "2026-12-24T18:17:22.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
+      "text": "0.181.0-alpha.18. Release 0.181.0-alpha.18",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.18",
+        "title": "0.181.0-alpha.18",
+        "body": "Release 0.181.0-alpha.18\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T20:43:22.858Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
+        "publishedAt": "2026-12-24T18:09:07Z",
+        "commits": [
+          {
+            "sha": "6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2",
+            "title": "Omit extension metrics when the session has no active exporter (#70565)",
+            "message": "Omit extension metrics when the session has no active exporter (#70565)\n\nStep contexts exposed `ExtensionMetrics` even when the session could\nnot record metrics. Check `SessionTelemetry::metrics_enabled()` when\ncapturing each step so extensions receive the interface only while\nthe metrics client is active.\n\nAdd a test for sessions without a metrics client and verify that a\ncached client becomes inactive when global recording is disabled and\nactive again when a new global client is installed.\n\nGitOrigin-RevId: 40743c146ef8429e6f37b4a2cb81ccc1504d6500",
+            "url": "https://github.com/openai/codex/commit/6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2"
+          },
+          {
+            "sha": "1c48bf80c58773e3fd012667fa450b66cd5092c0",
+            "title": "Stabilize the MCP catalog prewarm cancellation test (#70568)",
+            "message": "Stabilize the MCP catalog prewarm cancellation test (#70568)\n\nOn slow runners, polling prewarm concurrently with turn admission could\nlet the lookup time out before the turn had a chance to cancel it.\n\nKeep the lookup paused until the turn is admitted, then poll prewarm\nonce and assert that it completes successfully and the lookup was\ncancelled. Wait for the turn to finish before continuing.\n\nGitOrigin-RevId: a658a9d17a8e46cfddda8c50b1822fa43b2befcb",
+            "url": "https://github.com/openai/codex/commit/1c48bf80c58773e3fd012667fa450b66cd5092c0"
+          },
+          {
+            "sha": "aab3da88ebb3613d1d5fd8773f804ae0be57f668",
+            "title": "Release 0.181.0-alpha.18",
+            "message": "Release 0.181.0-alpha.18",
+            "url": "https://github.com/openai/codex/commit/aab3da88ebb3613d1d5fd8773f804ae0be57f668"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.17",
+          "head": "rust-v0.181.0-alpha.18",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.17...rust-v0.181.0-alpha.18",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.17",
+      "at": "2026-12-24T16:38:21.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.17",
+      "text": "0.181.0-alpha.17. Release 0.181.0-alpha.17",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -31121,7 +31192,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
+      "lastSuccessAt": "2026-12-24T20:43:22.280Z",
       "error": null,
       "count": 150
     },
@@ -31130,7 +31201,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
+      "lastSuccessAt": "2026-12-24T20:43:22.280Z",
       "error": null,
       "count": 10
     },
@@ -31139,7 +31210,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-24T15:08:50.673Z",
+      "lastSuccessAt": "2026-12-24T20:43:22.280Z",
       "error": null,
       "count": 25
     }
@@ -119522,6 +119593,133 @@
           "behind": 1,
           "complete": true,
           "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.18:2026-12-24T20:43:22.854Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T20:43:22.854Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.18",
+        "at": "2026-12-24T18:17:22.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
+        "text": "0.181.0-alpha.18. Release 0.181.0-alpha.18",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.18",
+          "title": "0.181.0-alpha.18",
+          "body": "Release 0.181.0-alpha.18\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-24T20:43:22.858Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
+          "publishedAt": "2026-12-24T18:09:07Z",
+          "commits": [
+            {
+              "sha": "6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2",
+              "title": "Omit extension metrics when the session has no active exporter (#70565)",
+              "message": "Omit extension metrics when the session has no active exporter (#70565)\n\nStep contexts exposed `ExtensionMetrics` even when the session could\nnot record metrics. Check `SessionTelemetry::metrics_enabled()` when\ncapturing each step so extensions receive the interface only while\nthe metrics client is active.\n\nAdd a test for sessions without a metrics client and verify that a\ncached client becomes inactive when global recording is disabled and\nactive again when a new global client is installed.\n\nGitOrigin-RevId: 40743c146ef8429e6f37b4a2cb81ccc1504d6500",
+              "url": "https://github.com/openai/codex/commit/6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2"
+            },
+            {
+              "sha": "1c48bf80c58773e3fd012667fa450b66cd5092c0",
+              "title": "Stabilize the MCP catalog prewarm cancellation test (#70568)",
+              "message": "Stabilize the MCP catalog prewarm cancellation test (#70568)\n\nOn slow runners, polling prewarm concurrently with turn admission could\nlet the lookup time out before the turn had a chance to cancel it.\n\nKeep the lookup paused until the turn is admitted, then poll prewarm\nonce and assert that it completes successfully and the lookup was\ncancelled. Wait for the turn to finish before continuing.\n\nGitOrigin-RevId: a658a9d17a8e46cfddda8c50b1822fa43b2befcb",
+              "url": "https://github.com/openai/codex/commit/1c48bf80c58773e3fd012667fa450b66cd5092c0"
+            },
+            {
+              "sha": "aab3da88ebb3613d1d5fd8773f804ae0be57f668",
+              "title": "Release 0.181.0-alpha.18",
+              "message": "Release 0.181.0-alpha.18",
+              "url": "https://github.com/openai/codex/commit/aab3da88ebb3613d1d5fd8773f804ae0be57f668"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.17",
+            "head": "rust-v0.181.0-alpha.18",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.17...rust-v0.181.0-alpha.18",
+            "status": "diverged",
+            "total": 3,
+            "behind": 1,
+            "complete": true,
+            "fetched": 3
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.17:2026-12-24T20:43:22.854Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T20:43:22.854Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.17",
+        "at": "2026-12-24T16:38:21.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.17",
+        "text": "0.181.0-alpha.17. Release 0.181.0-alpha.17",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.18:2026-12-24T20:43:22.854Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-24T20:43:22.854Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.18",
+        "title": "0.181.0-alpha.18",
+        "body": "Release 0.181.0-alpha.18\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-24T20:43:22.858Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
+        "publishedAt": "2026-12-24T18:09:07Z",
+        "commits": [
+          {
+            "sha": "6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2",
+            "title": "Omit extension metrics when the session has no active exporter (#70565)",
+            "message": "Omit extension metrics when the session has no active exporter (#70565)\n\nStep contexts exposed `ExtensionMetrics` even when the session could\nnot record metrics. Check `SessionTelemetry::metrics_enabled()` when\ncapturing each step so extensions receive the interface only while\nthe metrics client is active.\n\nAdd a test for sessions without a metrics client and verify that a\ncached client becomes inactive when global recording is disabled and\nactive again when a new global client is installed.\n\nGitOrigin-RevId: 40743c146ef8429e6f37b4a2cb81ccc1504d6500",
+            "url": "https://github.com/openai/codex/commit/6d81c1ff938eb52a6984cbe0e7f5de7938a2c6c2"
+          },
+          {
+            "sha": "1c48bf80c58773e3fd012667fa450b66cd5092c0",
+            "title": "Stabilize the MCP catalog prewarm cancellation test (#70568)",
+            "message": "Stabilize the MCP catalog prewarm cancellation test (#70568)\n\nOn slow runners, polling prewarm concurrently with turn admission could\nlet the lookup time out before the turn had a chance to cancel it.\n\nKeep the lookup paused until the turn is admitted, then poll prewarm\nonce and assert that it completes successfully and the lookup was\ncancelled. Wait for the turn to finish before continuing.\n\nGitOrigin-RevId: a658a9d17a8e46cfddda8c50b1822fa43b2befcb",
+            "url": "https://github.com/openai/codex/commit/1c48bf80c58773e3fd012667fa450b66cd5092c0"
+          },
+          {
+            "sha": "aab3da88ebb3613d1d5fd8773f804ae0be57f668",
+            "title": "Release 0.181.0-alpha.18",
+            "message": "Release 0.181.0-alpha.18",
+            "url": "https://github.com/openai/codex/commit/aab3da88ebb3613d1d5fd8773f804ae0be57f668"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.17",
+          "head": "rust-v0.181.0-alpha.18",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.17...rust-v0.181.0-alpha.18",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
         },
         "comparisonError": null
       }
