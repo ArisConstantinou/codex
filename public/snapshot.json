@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T20:56:16.231Z",
+  "generatedAt": "2026-12-24T01:22:17.534Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -30935,9 +30935,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.12",
-      "at": "2026-12-23T20:00:54.000Z",
+      "at": "2026-12-23T21:22:12.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.12",
-      "text": "rust-v0.181.0-alpha.12. Release 0.181.0-alpha.12",
+      "text": "0.181.0-alpha.12. Release 0.181.0-alpha.12",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -30962,6 +30962,36 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14",
+      "at": "2026-12-24T00:29:09.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
+      "text": "rust-v0.181.0-alpha.14. Release 0.181.0-alpha.14",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.13",
+      "at": "2026-12-23T23:48:49.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.13",
+      "text": "0.181.0-alpha.13. Release 0.181.0-alpha.13",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -30970,7 +31000,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-23T20:56:15.414Z",
+      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
       "error": null,
       "count": 150
     },
@@ -30979,7 +31009,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-23T20:56:15.414Z",
+      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
       "error": null,
       "count": 10
     },
@@ -30988,7 +31018,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-23T20:56:15.414Z",
+      "lastSuccessAt": "2026-12-24T01:22:17.006Z",
       "error": null,
       "count": 25
     }
@@ -119072,6 +119102,66 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14:2026-12-24T01:22:17.534Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T01:22:17.534Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.14",
+        "at": "2026-12-24T00:29:09.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.14",
+        "text": "rust-v0.181.0-alpha.14. Release 0.181.0-alpha.14",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.13:2026-12-24T01:22:17.534Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T01:22:17.534Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.13",
+        "at": "2026-12-23T23:48:49.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.13",
+        "text": "0.181.0-alpha.13. Release 0.181.0-alpha.13",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.12:2026-12-24T01:22:17.534Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-24T01:22:17.534Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.12",
+        "at": "2026-12-23T21:22:12.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.12",
+        "text": "0.181.0-alpha.12. Release 0.181.0-alpha.12",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -119138,7 +119228,8 @@
       "rust-v0.180.0-alpha.28": 1797955982911,
       "rust-v0.181.0-alpha.2": 1797975556659,
       "rust-v0.181.0-alpha.10": 1798041489715,
-      "rust-v0.181.0-alpha.12": 1798060276236
+      "rust-v0.181.0-alpha.12": 1798060276236,
+      "rust-v0.181.0-alpha.14": 1798076237540
     }
   }
 }
