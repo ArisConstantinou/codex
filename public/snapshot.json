@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T00:40:30.363Z",
+  "generatedAt": "2026-12-26T06:47:33.238Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31250,7 +31250,7 @@
         "title": "0.181.0-alpha.22",
         "body": "Release 0.181.0-alpha.22\n\n",
         "authored": false,
-        "fetchedAt": "2026-12-26T00:40:30.367Z",
+        "fetchedAt": "2026-12-26T06:47:33.242Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
         "publishedAt": "2026-12-25T04:29:15Z",
         "commits": [
@@ -31287,7 +31287,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-26T00:40:29.865Z",
+      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
       "error": null,
       "count": 150
     },
@@ -31296,7 +31296,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-26T00:40:29.865Z",
+      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
       "error": null,
       "count": 10
     },
@@ -31305,7 +31305,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-26T00:40:29.865Z",
+      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
       "error": null,
       "count": 25
     }
@@ -120085,6 +120085,46 @@
         "body": "Release 0.181.0-alpha.22\n\n",
         "authored": false,
         "fetchedAt": "2026-12-26T00:40:30.367Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+        "publishedAt": "2026-12-25T04:29:15Z",
+        "commits": [
+          {
+            "sha": "f8cc658d4616a071489aa0d2d67a04b57cb20412",
+            "title": "Restrict new rollout logs and the session index to their owner on Unix (#70646)",
+            "message": "Restrict new rollout logs and the session index to their owner on Unix (#70646)\n\n## Why\n\nWith `umask 022`, default creation modes could let other local users read\nrollout logs and session names if they could access the parent directories.\n\n## What changed\n\nOn Unix, create rollout logs and `session_index.jsonl` with mode `0600`\nand new rollout directories with mode `0700`. Leave existing permissions\nunchanged.\n\n## Testing\n\nAdd a regression test that runs in a subprocess with `umask 022`. It\nchecks creation modes and verifies that reopening logs, appending entries,\nand removing session names preserve existing permissions.\n\nGitOrigin-RevId: 62b07e9e58eb0c6251f77376b058030323a3d1b3",
+            "url": "https://github.com/openai/codex/commit/f8cc658d4616a071489aa0d2d67a04b57cb20412"
+          },
+          {
+            "sha": "cacd49c86025a53056acde33fe921b6ec337e1ae",
+            "title": "Release 0.181.0-alpha.22",
+            "message": "Release 0.181.0-alpha.22",
+            "url": "https://github.com/openai/codex/commit/cacd49c86025a53056acde33fe921b6ec337e1ae"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.21",
+          "head": "rust-v0.181.0-alpha.22",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.21...rust-v0.181.0-alpha.22",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.22:2026-12-26T06:47:33.238Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-26T06:47:33.238Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.22",
+        "title": "0.181.0-alpha.22",
+        "body": "Release 0.181.0-alpha.22\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-26T06:47:33.242Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
         "publishedAt": "2026-12-25T04:29:15Z",
         "commits": [
