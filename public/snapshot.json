@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T06:47:33.238Z",
+  "generatedAt": "2026-12-26T13:49:09.818Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31279,6 +31279,62 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.23",
+      "at": "2026-12-26T11:32:45.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+      "text": "0.181.0-alpha.23. Release 0.181.0-alpha.23",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.23",
+        "title": "0.181.0-alpha.23",
+        "body": "Release 0.181.0-alpha.23\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-26T13:49:09.822Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+        "publishedAt": "2026-12-26T11:25:31Z",
+        "commits": [
+          {
+            "sha": "70d1be9b4471371b6db69585e3c2afef6d375e43",
+            "title": "Fix a race in the Sixel preview tests (#70849)",
+            "message": "Fix a race in the Sixel preview tests (#70849)\n\nAutomatic title generation could consume the mock image response before\nthe user turn. Match requests by `thread_source` so `thread_title` gets\na title and `user` gets the image regardless of request order.\n\nGitOrigin-RevId: dfab60dfc2ee49c240fde890a1e68215b03dc52d",
+            "url": "https://github.com/openai/codex/commit/70d1be9b4471371b6db69585e3c2afef6d375e43"
+          },
+          {
+            "sha": "2c3aa99b28a441c46d5ccff3deb0e794d7cef93b",
+            "title": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)",
+            "message": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)\n\nPass the optional metrics provider from the step store to `WebSearchTool`.\nRecord the serialized result size in bytes when the provider is available\nand remove the web search extension's direct dependency on `codex-otel`.\n\nGitOrigin-RevId: 51a1813bb45f74d7052fcf3a35390758470a9a38",
+            "url": "https://github.com/openai/codex/commit/2c3aa99b28a441c46d5ccff3deb0e794d7cef93b"
+          },
+          {
+            "sha": "73adfb04db67c661281955624a338d24e60dd09a",
+            "title": "Release 0.181.0-alpha.23",
+            "message": "Release 0.181.0-alpha.23",
+            "url": "https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.22",
+          "head": "rust-v0.181.0-alpha.23",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.22...rust-v0.181.0-alpha.23",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -31287,7 +31343,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
+      "lastSuccessAt": "2026-12-26T13:49:09.450Z",
       "error": null,
       "count": 150
     },
@@ -31296,7 +31352,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
+      "lastSuccessAt": "2026-12-26T13:49:09.450Z",
       "error": null,
       "count": 10
     },
@@ -31305,7 +31361,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-26T06:47:32.872Z",
+      "lastSuccessAt": "2026-12-26T13:49:09.450Z",
       "error": null,
       "count": 25
     }
@@ -120150,6 +120206,113 @@
           "behind": 1,
           "complete": true,
           "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.23:2026-12-26T13:49:09.818Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-26T13:49:09.818Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.23",
+        "at": "2026-12-26T11:32:45.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+        "text": "0.181.0-alpha.23. Release 0.181.0-alpha.23",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.23",
+          "title": "0.181.0-alpha.23",
+          "body": "Release 0.181.0-alpha.23\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-26T13:49:09.822Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+          "publishedAt": "2026-12-26T11:25:31Z",
+          "commits": [
+            {
+              "sha": "70d1be9b4471371b6db69585e3c2afef6d375e43",
+              "title": "Fix a race in the Sixel preview tests (#70849)",
+              "message": "Fix a race in the Sixel preview tests (#70849)\n\nAutomatic title generation could consume the mock image response before\nthe user turn. Match requests by `thread_source` so `thread_title` gets\na title and `user` gets the image regardless of request order.\n\nGitOrigin-RevId: dfab60dfc2ee49c240fde890a1e68215b03dc52d",
+              "url": "https://github.com/openai/codex/commit/70d1be9b4471371b6db69585e3c2afef6d375e43"
+            },
+            {
+              "sha": "2c3aa99b28a441c46d5ccff3deb0e794d7cef93b",
+              "title": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)",
+              "message": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)\n\nPass the optional metrics provider from the step store to `WebSearchTool`.\nRecord the serialized result size in bytes when the provider is available\nand remove the web search extension's direct dependency on `codex-otel`.\n\nGitOrigin-RevId: 51a1813bb45f74d7052fcf3a35390758470a9a38",
+              "url": "https://github.com/openai/codex/commit/2c3aa99b28a441c46d5ccff3deb0e794d7cef93b"
+            },
+            {
+              "sha": "73adfb04db67c661281955624a338d24e60dd09a",
+              "title": "Release 0.181.0-alpha.23",
+              "message": "Release 0.181.0-alpha.23",
+              "url": "https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.22",
+            "head": "rust-v0.181.0-alpha.23",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.22...rust-v0.181.0-alpha.23",
+            "status": "diverged",
+            "total": 3,
+            "behind": 1,
+            "complete": true,
+            "fetched": 3
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.23:2026-12-26T13:49:09.818Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-26T13:49:09.818Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.23",
+        "title": "0.181.0-alpha.23",
+        "body": "Release 0.181.0-alpha.23\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-26T13:49:09.822Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+        "publishedAt": "2026-12-26T11:25:31Z",
+        "commits": [
+          {
+            "sha": "70d1be9b4471371b6db69585e3c2afef6d375e43",
+            "title": "Fix a race in the Sixel preview tests (#70849)",
+            "message": "Fix a race in the Sixel preview tests (#70849)\n\nAutomatic title generation could consume the mock image response before\nthe user turn. Match requests by `thread_source` so `thread_title` gets\na title and `user` gets the image regardless of request order.\n\nGitOrigin-RevId: dfab60dfc2ee49c240fde890a1e68215b03dc52d",
+            "url": "https://github.com/openai/codex/commit/70d1be9b4471371b6db69585e3c2afef6d375e43"
+          },
+          {
+            "sha": "2c3aa99b28a441c46d5ccff3deb0e794d7cef93b",
+            "title": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)",
+            "message": "Use `ExtensionMetrics` for the web search payload size histogram (#70850)\n\nPass the optional metrics provider from the step store to `WebSearchTool`.\nRecord the serialized result size in bytes when the provider is available\nand remove the web search extension's direct dependency on `codex-otel`.\n\nGitOrigin-RevId: 51a1813bb45f74d7052fcf3a35390758470a9a38",
+            "url": "https://github.com/openai/codex/commit/2c3aa99b28a441c46d5ccff3deb0e794d7cef93b"
+          },
+          {
+            "sha": "73adfb04db67c661281955624a338d24e60dd09a",
+            "title": "Release 0.181.0-alpha.23",
+            "message": "Release 0.181.0-alpha.23",
+            "url": "https://github.com/openai/codex/commit/73adfb04db67c661281955624a338d24e60dd09a"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.22",
+          "head": "rust-v0.181.0-alpha.23",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.22...rust-v0.181.0-alpha.23",
+          "status": "diverged",
+          "total": 3,
+          "behind": 1,
+          "complete": true,
+          "fetched": 3
         },
         "comparisonError": null
       }
