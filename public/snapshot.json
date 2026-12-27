@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T01:52:24.879Z",
+  "generatedAt": "2026-12-27T08:41:51.468Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31338,9 +31338,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.25",
-      "at": "2026-12-27T01:41:38.000Z",
+      "at": "2026-12-27T03:01:15.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
-      "text": "rust-v0.181.0-alpha.25. Release 0.181.0-alpha.25",
+      "text": "0.181.0-alpha.25. Release 0.181.0-alpha.25",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -31365,6 +31365,182 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.28",
+      "at": "2026-12-27T08:26:00.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+      "text": "0.181.0-alpha.28. Release 0.181.0-alpha.28",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.28",
+        "title": "0.181.0-alpha.28",
+        "body": "Release 0.181.0-alpha.28\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-27T08:41:51.474Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+        "publishedAt": "2026-12-27T08:18:49Z",
+        "commits": [
+          {
+            "sha": "85ccb0169a4280f80d8ffa0b4db837a9f26c37cf",
+            "title": "Test Python SDK models against the v2 schema (#71064)",
+            "message": "Test Python SDK models against the v2 schema (#71064)\n\n## Why\n\nReproducible generation can still silently drop fields. Newer runtimes can also send plan types and error classifications that the SDK has never seen.\n\n## What changed\n\n- Check that generated models cover the wire fields declared by v2 object schemas, accounting for aliases and skipping tagged unions.\n- Verify that each server notification maps to its declared payload model and that the model appears in the `Notification.payload` type.\n- Test that account responses accept future plan types and that `TurnError` round-trips unknown string and object classifications.\n- Check that both thread start and resume responses preserve the `auto_review` reviewer and `priority` service tier.\n\nGitOrigin-RevId: 98e3e9d09afc5ebe6f989b9577b1ceb75922605e",
+            "url": "https://github.com/openai/codex/commit/85ccb0169a4280f80d8ffa0b4db837a9f26c37cf"
+          },
+          {
+            "sha": "2783eac088e1fd6f41eeebd7d624ece443da87fc",
+            "title": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)",
+            "message": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)\n\n## Why\n\nStrict TypeScript callers use `!== undefined` to narrow optional item fields. When those fields can also be `null`, the check alone leaves callers unable to use the value safely.\n\n## What changed\n\nOmit `exit_code` on command items and `result` and `error` on MCP calls when unavailable. Remove `null` from their optional types. Raw App Server notifications still carry `null` values.\n\n## Testing\n\nAdd regression coverage for `!== undefined` checks and verify that the SDK preserves exit code `0`, result payloads on failed MCP calls, and raw notifications.\n\nGitOrigin-RevId: 05466da88ff022a0ab0ebece9df72c9598d89536",
+            "url": "https://github.com/openai/codex/commit/2783eac088e1fd6f41eeebd7d624ece443da87fc"
+          },
+          {
+            "sha": "7b95cda06c9c1cb7d5af3cc12c9281298833c2ae",
+            "title": "Include Python SDK examples in `ty` checks (#71067)",
+            "message": "Include Python SDK examples in `ty` checks (#71067)\n\nThe examples assumed that checking `event.method` narrowed the type of\n`event.payload`. Some also used `final_response` without checking whether\nthe turn returned a final answer.\n\nExport `AgentMessageDeltaNotification` and `ItemCompletedNotification`\nfrom `openai_codex.types` so examples can narrow payloads with `isinstance`.\nUpdate the examples to handle missing responses and use precise types for\noutput schemas, token usage, and the sample image generator.\n\nUpdate the public API tests to cover the new exports and evaluate string\nannotations when inspecting signatures.\n\nGitOrigin-RevId: 6ee200754587e16acf82aa7a14fb8bffdc91df27",
+            "url": "https://github.com/openai/codex/commit/7b95cda06c9c1cb7d5af3cc12c9281298833c2ae"
+          },
+          {
+            "sha": "d63d8f77cc13d543002a2c31845e459780be6b73",
+            "title": "Isolate Python SDK requests and notifications across Codex restarts (#71068)",
+            "message": "Isolate Python SDK requests and notifications across Codex restarts (#71068)\n\n## Why\n\nA Codex process can close stdout while still accepting writes, leaving\nrequests waiting for replies that can never arrive. After a restart, a\nreader from the previous process can also deliver stale notifications.\n\n## What changed\n\nBind readers, requests, and retries to the message router for the process\nthat started the operation. When stdout closes, fail pending requests,\nreject new writes, and let notification readers drain buffered messages\nbefore reporting closure.\n\nSerialize startup and shutdown, and stop the child before closing its\npipes so a blocked write can finish.\n\n## Testing\n\nAdd transport regression tests for stdout closure, restarts during\nrequests and retry backoff, concurrent starts, and shutdown during a\nblocked write.\n\nGitOrigin-RevId: 98561e492d2d65ee3061b9bf24dfea9f4323b539",
+            "url": "https://github.com/openai/codex/commit/d63d8f77cc13d543002a2c31845e459780be6b73"
+          },
+          {
+            "sha": "bb31330e6a7b43e2327c5448d156e5a61171f9d1",
+            "title": "Retry full app-server queue rejections in the Python SDK (#71071)",
+            "message": "Retry full app-server queue rejections in the Python SDK (#71071)\n\n## Why\n\nWhen the app-server queue is full, the server rejects the request before enqueueing it and returns no structured error data. The Python SDK missed this overload signal, and unrelated RPC errors share the same `-32001` code.\n\n## What changed\n\nMap `-32001` with the exact message `Server overloaded; retry later.` and no error data to `ServerBusyError` so `request_with_retry_on_overload` can retry it.\n\nBoth clients raise `TransportClosedError` if the app-server process changes during backoff. Cancelling an async request also signals the worker to stop before its next attempt, even when the retry delay is zero.\n\n## Testing\n\nAdd regression tests for queue recovery, attempt limits, unrelated RPC errors, process replacement, and cancellation both before the overload reply and during backoff.\n\nGitOrigin-RevId: a061253dc39fa72dd282f307e588e2b38e59c447",
+            "url": "https://github.com/openai/codex/commit/bb31330e6a7b43e2327c5448d156e5a61171f9d1"
+          },
+          {
+            "sha": "47bf479976a66598333fe52a21a407f1c6ce94de",
+            "title": "Make async turn reads cancellation-safe in the Python SDK (#71072)",
+            "message": "Make async turn reads cancellation-safe in the Python SDK (#71072)\n\n## Why\n\nIdle turn streams could occupy all available worker threads, delaying\ninterrupt and close calls. Cancelling an async read could also leave a\nworker waiting to consume the next notification.\n\n## What changed\n\nLet async readers await a shared per-turn signal and advance their own\ncursors only when a notification is ready. Yield before reading buffered\nevents so cancellation and control calls can run.\n\nTrack which subscription each call acquired. On cancellation, release\nsubscriptions created by the call and keep pre-existing registrations\navailable for subsequent reads.\n\n## Testing\n\nAdd tests for interrupt and close with idle streams, cancellation before\nand after the turn start reply, and retrying a cancelled read with a\npending or buffered notification.\n\nGitOrigin-RevId: aab87ef687e4a28a031b80a2bbd0c1e9c56d9651",
+            "url": "https://github.com/openai/codex/commit/47bf479976a66598333fe52a21a407f1c6ce94de"
+          },
+          {
+            "sha": "2a755237a77d340c532f0c107531beb5405f61b5",
+            "title": "Clean up interrupted Python SDK startup before allowing retries (#71073)",
+            "message": "Clean up interrupted Python SDK startup before allowing retries (#71073)\n\n## Why\n\nCancelling `AsyncCodex` startup stops the caller from waiting, but the worker thread can still launch a child process or remain blocked in `initialize`. A retry could then reuse the connection while the previous worker still owns it.\n\n## What changed\n\nGive async startup a dedicated executor so cleanup can close the transport even when `initialize` is blocked. Wait for launch to finish, close the client, and release any pending initialization call without waiting for EOF. Finish cleanup even if the caller cancels again.\n\nHandle `KeyboardInterrupt` during synchronous startup and preserve the original startup exception if cleanup fails.\n\n## Testing\n\nAdd regression tests for child process cleanup, cancellation while a descendant holds stdout open, and successful retries after repeated cancellation during launch or initialization.\n\nGitOrigin-RevId: b7bd68fb029b1f38610898cbd30442e375d2329a",
+            "url": "https://github.com/openai/codex/commit/2a755237a77d340c532f0c107531beb5405f61b5"
+          },
+          {
+            "sha": "d3d434939ca99fedc8c95b6bedf15d71ca2f4531",
+            "title": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)",
+            "message": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)\n\n## Why\n\nAn explicit `null` for `serviceTier` clears the service tier, and a `null` for `sectionId` limits thread listings to unsectioned threads. Typed requests dropped both values during serialization, making them indistinguishable from omitted fields.\n\n## What changed\n\nPreserve explicit `None` values for `service_tier` when starting, resuming, or forking a thread or starting a turn, and for `section_id` when listing threads. Keep treating `None` as omission in the generated sync and async convenience methods.\n\n## Testing\n\nAdd regression tests comparing typed requests with dictionaries for omitted, null, and concrete values. Check that convenience methods omit defaults and forward explicit values.\n\nGitOrigin-RevId: e7f801d5930696b79358eefa8c2fa2b078b72c96",
+            "url": "https://github.com/openai/codex/commit/d3d434939ca99fedc8c95b6bedf15d71ca2f4531"
+          },
+          {
+            "sha": "61034bab1b4b53641422eec6befdb01e7e3a3372",
+            "title": "Let Python SDK clients answer agent questions during a turn (#71079)",
+            "message": "Let Python SDK clients answer agent questions during a turn (#71079)\n\n## What changed\n\nAdd an experimental `on_user_input` callback to `Codex` and `AsyncCodex`.\nApplications can route questions to the right user using the thread, turn,\nand item IDs, then return one answer per question ID or `None` to skip.\n\nOpting in enables `request_user_input` in Default mode and checks that the\nfeature is available before each turn. Clients without a callback keep\ntheir existing behavior.\n\nRun sync callbacks on worker threads and async callbacks on the turn's\nevent loop. Send empty answers if the callback fails, returns invalid\nanswers, or exceeds `user_input_timeout_s` (120 seconds by default).\nIgnore late answers.\n\n## Testing\n\nAdd app-server tests for option selection, async write-in answers, and\nbehavior without a callback. Cover turn routing, cancellation, timeouts,\nand unsupported runtimes in unit tests.\n\nGitOrigin-RevId: 22f88228b9bd7a1a59db5f7b3399ce510a878d26",
+            "url": "https://github.com/openai/codex/commit/61034bab1b4b53641422eec6befdb01e7e3a3372"
+          },
+          {
+            "sha": "04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe",
+            "title": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)",
+            "message": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)\n\n## Why\n\nWhen the caller and the thread are in different projects, App Server can load the caller's project settings at startup. If configuration loading fails, it can also fall back to defaults and run a prompt without the intended command rules.\n\n## What changed\n\n- Use the project settings for `workingDirectory` when starting or resuming a thread. Preserve shared command rules and respect trust overrides in linked Git worktrees.\n- Stop before sending the prompt if App Server falls back to defaults because of invalid configuration.\n- Keep relative image paths and credential helpers anchored to the caller's directory unless `auth.cwd` overrides the helper directory.\n\n## Testing\n\nAdd regression tests for project isolation, shared rules and instructions, revoked worktree trust, and tool confirmation with competing hooks.\n\nGitOrigin-RevId: edbb9e7c753e0199f39080afd154bc4caebf908a",
+            "url": "https://github.com/openai/codex/commit/04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe"
+          },
+          {
+            "sha": "0dd75ecb04d9c64ebfda076be06e50180d306b9c",
+            "title": "Validate serialized output schemas in the TypeScript SDK (#71084)",
+            "message": "Validate serialized output schemas in the TypeScript SDK (#71084)\n\nA custom `toJSON` method could return `undefined` and silently drop the\nresponse constraint because the SDK validated `outputSchema` only before\nserialization.\n\nSerialize `outputSchema` at the JSON root so `toJSON` receives the key\n`\"\"`. Reject the turn before sending the prompt if serialization yields\n`undefined` or anything other than a JSON object.\n\nAdd regression tests for invalid serialization results and a streaming\ntest for a schema that only serializes at the root.\n\nGitOrigin-RevId: d31bb7324d3d6ae3193158b4c8ccf37c71eca0bd",
+            "url": "https://github.com/openai/codex/commit/0dd75ecb04d9c64ebfda076be06e50180d306b9c"
+          },
+          {
+            "sha": "4ce47797d46cffc4735401506adca0fe8ff1a7c1",
+            "title": "Make `OutputParseError` picklable in the Python SDK (#71085)",
+            "message": "Make `OutputParseError` picklable in the Python SDK (#71085)\n\n## Why\n\nA process pool can become unusable if the parent process cannot reconstruct\nan exception raised by a worker. `OutputParseError` requires the original\nturn result, and Pydantic cannot always unpickle custom validation errors.\n\n## What changed\n\nImplement `__reduce__` to preserve the exception message and `TurnResult`.\nThe receiver gets a `ValueError` with the original validation message or\n`None` if there was no validation error.\n\n## Testing\n\nAdd pickle round-trip tests with and without a custom validation error.\nVerify that a `ProcessPoolExecutor` can parse a valid response after\npropagating an `OutputParseError` from a worker.\n\nGitOrigin-RevId: 8c0d70822df5b44cbde06e811545f02ae904de5d",
+            "url": "https://github.com/openai/codex/commit/4ce47797d46cffc4735401506adca0fe8ff1a7c1"
+          },
+          {
+            "sha": "bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9",
+            "title": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)",
+            "message": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)\n\nJavaScript’s `\\S` treats NEXT LINE (`U+0085`) as content, so the SDK accepted prompts that Rust’s `str::trim` considers blank.\n\nUse the Unicode `White_Space` property to detect blank text. Add regression tests that reject a lone NEXT LINE, omit a blank caption from local image input, and preserve a second leading byte order mark as prompt content.\n\nGitOrigin-RevId: 0f77c6339aacf80eefc041a361e551d5cc57fada",
+            "url": "https://github.com/openai/codex/commit/bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9"
+          },
+          {
+            "sha": "6ff7d3efde79749d601c6ecc166c84c3f2d2cb56",
+            "title": "Share async login results across Python SDK waiters (#71087)",
+            "message": "Share async login results across Python SDK waiters (#71087)\n\n## Why\n\nA pending `wait()` could occupy the only executor worker, preventing `cancel()` or `close()` from running. Multiple callers also competed for a single login completion notification.\n\n## What changed\n\nGive each async browser or device-code login handle a shared future that the message router resolves, even if completion arrives before the login start response. Concurrent and later callers can observe the same outcome without blocking a worker. Cancelling one wait leaves the login and other waits intact.\n\n## Testing\n\nAdd regression tests with a single executor worker covering waiter cancellation, explicit login cancellation, client closure, and early completion. Also verify that a login handle created during reader shutdown receives the transport error.\n\nGitOrigin-RevId: 8504aa78cbece0d08d110c1533d7bca9ea2dcda4",
+            "url": "https://github.com/openai/codex/commit/6ff7d3efde79749d601c6ecc166c84c3f2d2cb56"
+          },
+          {
+            "sha": "c6f60e5c7afd3ea6846a395224c9b06326177ab1",
+            "title": "Type web search actions and results in the TypeScript SDK (#71088)",
+            "message": "Type web search actions and results in the TypeScript SDK (#71088)\n\nThe app server event mapper already included `action` and `results` on\nweb searches, but `WebSearchItem` omitted both fields. Declare them as\noptional `WebSearchAction` and `JsonValue[]` properties so callers can\naccess them without type assertions.\n\nAdd a streaming test that narrows the action to `open_page` and checks\nthat the completed item preserves the page URL and raw results.\n\nGitOrigin-RevId: 2ddaf6a6d059a9a2ee21f2ec475d4586a389f8b1",
+            "url": "https://github.com/openai/codex/commit/c6f60e5c7afd3ea6846a395224c9b06326177ab1"
+          },
+          {
+            "sha": "8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b",
+            "title": "Add a subagent activity tracker to the TypeScript SDK (#71089)",
+            "message": "Add a subagent activity tracker to the TypeScript SDK (#71089)\n\n## Why\n\nA collaboration tool can finish while its target subagent is still running. The parent thread can later report the subagent's completion without another tool call or a message.\n\n## What changed\n\nPreserve `agent_thread_id` on `sub_agent_activity` items when the app server supplies it. Export `SubagentTracker` and `SubagentUpdate` so callers can track changes from streamed events or buffered items within a run.\n\nThe tracker reports tool and agent status separately, skips repeated observations for the same item and agent, and leaves `subagentThreadId` as `null` when the item identifies no agent.\n\n## Testing\n\nAdd tests for independent tool and agent status, updates for agents outside the receiver list, and completions with missing messages or agent IDs.\n\nGitOrigin-RevId: 3224f6a367e3ba7168247628bd36741026f4755d",
+            "url": "https://github.com/openai/codex/commit/8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b"
+          },
+          {
+            "sha": "6257c610e0d91323802ac0845457480769932fd5",
+            "title": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)",
+            "message": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)\n\n## Why\n\nA resumed thread keeps its original provider. If the new default requires no authentication, the app server can hide the saved provider’s login from account checks.\n\n## What changed\n\nWhen the default provider hides the login, retry the check with the thread’s saved provider and original credential store before using an inherited `CODEX_API_KEY`. Allow the key when signed out or using a saved API key. Require an explicit `apiKey` for a workspace login.\n\n## Testing\n\nAdd regression tests for switching providers in both directions and for checking the credential store in a linked worktree.\n\nGitOrigin-RevId: fd287d8357810dd54093c469c4432f020265f42d",
+            "url": "https://github.com/openai/codex/commit/6257c610e0d91323802ac0845457480769932fd5"
+          },
+          {
+            "sha": "0591539ea956b9d327429bb604ca87af68ecde86",
+            "title": "Release 0.181.0-alpha.28",
+            "message": "Release 0.181.0-alpha.28",
+            "url": "https://github.com/openai/codex/commit/0591539ea956b9d327429bb604ca87af68ecde86"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.27",
+          "head": "rust-v0.181.0-alpha.28",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.27...rust-v0.181.0-alpha.28",
+          "status": "diverged",
+          "total": 18,
+          "behind": 1,
+          "complete": true,
+          "fetched": 18
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.27",
+      "at": "2026-12-27T06:40:01.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+      "text": "0.181.0-alpha.27. Release 0.181.0-alpha.27",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.26",
+      "at": "2026-12-27T04:57:17.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+      "text": "0.181.0-alpha.26. Release 0.181.0-alpha.26",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -31373,7 +31549,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-27T01:52:24.490Z",
+      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
       "error": null,
       "count": 150
     },
@@ -31382,7 +31558,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-27T01:52:24.490Z",
+      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
       "error": null,
       "count": 10
     },
@@ -31391,7 +31567,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-27T01:52:24.490Z",
+      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
       "error": null,
       "count": 25
     }
@@ -120477,6 +120653,353 @@
         ],
         "origin": "direct-official",
         "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.28:2026-12-27T08:41:51.468Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T08:41:51.468Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.28",
+        "at": "2026-12-27T08:26:00.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+        "text": "0.181.0-alpha.28. Release 0.181.0-alpha.28",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.28",
+          "title": "0.181.0-alpha.28",
+          "body": "Release 0.181.0-alpha.28\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-27T08:41:51.474Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+          "publishedAt": "2026-12-27T08:18:49Z",
+          "commits": [
+            {
+              "sha": "85ccb0169a4280f80d8ffa0b4db837a9f26c37cf",
+              "title": "Test Python SDK models against the v2 schema (#71064)",
+              "message": "Test Python SDK models against the v2 schema (#71064)\n\n## Why\n\nReproducible generation can still silently drop fields. Newer runtimes can also send plan types and error classifications that the SDK has never seen.\n\n## What changed\n\n- Check that generated models cover the wire fields declared by v2 object schemas, accounting for aliases and skipping tagged unions.\n- Verify that each server notification maps to its declared payload model and that the model appears in the `Notification.payload` type.\n- Test that account responses accept future plan types and that `TurnError` round-trips unknown string and object classifications.\n- Check that both thread start and resume responses preserve the `auto_review` reviewer and `priority` service tier.\n\nGitOrigin-RevId: 98e3e9d09afc5ebe6f989b9577b1ceb75922605e",
+              "url": "https://github.com/openai/codex/commit/85ccb0169a4280f80d8ffa0b4db837a9f26c37cf"
+            },
+            {
+              "sha": "2783eac088e1fd6f41eeebd7d624ece443da87fc",
+              "title": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)",
+              "message": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)\n\n## Why\n\nStrict TypeScript callers use `!== undefined` to narrow optional item fields. When those fields can also be `null`, the check alone leaves callers unable to use the value safely.\n\n## What changed\n\nOmit `exit_code` on command items and `result` and `error` on MCP calls when unavailable. Remove `null` from their optional types. Raw App Server notifications still carry `null` values.\n\n## Testing\n\nAdd regression coverage for `!== undefined` checks and verify that the SDK preserves exit code `0`, result payloads on failed MCP calls, and raw notifications.\n\nGitOrigin-RevId: 05466da88ff022a0ab0ebece9df72c9598d89536",
+              "url": "https://github.com/openai/codex/commit/2783eac088e1fd6f41eeebd7d624ece443da87fc"
+            },
+            {
+              "sha": "7b95cda06c9c1cb7d5af3cc12c9281298833c2ae",
+              "title": "Include Python SDK examples in `ty` checks (#71067)",
+              "message": "Include Python SDK examples in `ty` checks (#71067)\n\nThe examples assumed that checking `event.method` narrowed the type of\n`event.payload`. Some also used `final_response` without checking whether\nthe turn returned a final answer.\n\nExport `AgentMessageDeltaNotification` and `ItemCompletedNotification`\nfrom `openai_codex.types` so examples can narrow payloads with `isinstance`.\nUpdate the examples to handle missing responses and use precise types for\noutput schemas, token usage, and the sample image generator.\n\nUpdate the public API tests to cover the new exports and evaluate string\nannotations when inspecting signatures.\n\nGitOrigin-RevId: 6ee200754587e16acf82aa7a14fb8bffdc91df27",
+              "url": "https://github.com/openai/codex/commit/7b95cda06c9c1cb7d5af3cc12c9281298833c2ae"
+            },
+            {
+              "sha": "d63d8f77cc13d543002a2c31845e459780be6b73",
+              "title": "Isolate Python SDK requests and notifications across Codex restarts (#71068)",
+              "message": "Isolate Python SDK requests and notifications across Codex restarts (#71068)\n\n## Why\n\nA Codex process can close stdout while still accepting writes, leaving\nrequests waiting for replies that can never arrive. After a restart, a\nreader from the previous process can also deliver stale notifications.\n\n## What changed\n\nBind readers, requests, and retries to the message router for the process\nthat started the operation. When stdout closes, fail pending requests,\nreject new writes, and let notification readers drain buffered messages\nbefore reporting closure.\n\nSerialize startup and shutdown, and stop the child before closing its\npipes so a blocked write can finish.\n\n## Testing\n\nAdd transport regression tests for stdout closure, restarts during\nrequests and retry backoff, concurrent starts, and shutdown during a\nblocked write.\n\nGitOrigin-RevId: 98561e492d2d65ee3061b9bf24dfea9f4323b539",
+              "url": "https://github.com/openai/codex/commit/d63d8f77cc13d543002a2c31845e459780be6b73"
+            },
+            {
+              "sha": "bb31330e6a7b43e2327c5448d156e5a61171f9d1",
+              "title": "Retry full app-server queue rejections in the Python SDK (#71071)",
+              "message": "Retry full app-server queue rejections in the Python SDK (#71071)\n\n## Why\n\nWhen the app-server queue is full, the server rejects the request before enqueueing it and returns no structured error data. The Python SDK missed this overload signal, and unrelated RPC errors share the same `-32001` code.\n\n## What changed\n\nMap `-32001` with the exact message `Server overloaded; retry later.` and no error data to `ServerBusyError` so `request_with_retry_on_overload` can retry it.\n\nBoth clients raise `TransportClosedError` if the app-server process changes during backoff. Cancelling an async request also signals the worker to stop before its next attempt, even when the retry delay is zero.\n\n## Testing\n\nAdd regression tests for queue recovery, attempt limits, unrelated RPC errors, process replacement, and cancellation both before the overload reply and during backoff.\n\nGitOrigin-RevId: a061253dc39fa72dd282f307e588e2b38e59c447",
+              "url": "https://github.com/openai/codex/commit/bb31330e6a7b43e2327c5448d156e5a61171f9d1"
+            },
+            {
+              "sha": "47bf479976a66598333fe52a21a407f1c6ce94de",
+              "title": "Make async turn reads cancellation-safe in the Python SDK (#71072)",
+              "message": "Make async turn reads cancellation-safe in the Python SDK (#71072)\n\n## Why\n\nIdle turn streams could occupy all available worker threads, delaying\ninterrupt and close calls. Cancelling an async read could also leave a\nworker waiting to consume the next notification.\n\n## What changed\n\nLet async readers await a shared per-turn signal and advance their own\ncursors only when a notification is ready. Yield before reading buffered\nevents so cancellation and control calls can run.\n\nTrack which subscription each call acquired. On cancellation, release\nsubscriptions created by the call and keep pre-existing registrations\navailable for subsequent reads.\n\n## Testing\n\nAdd tests for interrupt and close with idle streams, cancellation before\nand after the turn start reply, and retrying a cancelled read with a\npending or buffered notification.\n\nGitOrigin-RevId: aab87ef687e4a28a031b80a2bbd0c1e9c56d9651",
+              "url": "https://github.com/openai/codex/commit/47bf479976a66598333fe52a21a407f1c6ce94de"
+            },
+            {
+              "sha": "2a755237a77d340c532f0c107531beb5405f61b5",
+              "title": "Clean up interrupted Python SDK startup before allowing retries (#71073)",
+              "message": "Clean up interrupted Python SDK startup before allowing retries (#71073)\n\n## Why\n\nCancelling `AsyncCodex` startup stops the caller from waiting, but the worker thread can still launch a child process or remain blocked in `initialize`. A retry could then reuse the connection while the previous worker still owns it.\n\n## What changed\n\nGive async startup a dedicated executor so cleanup can close the transport even when `initialize` is blocked. Wait for launch to finish, close the client, and release any pending initialization call without waiting for EOF. Finish cleanup even if the caller cancels again.\n\nHandle `KeyboardInterrupt` during synchronous startup and preserve the original startup exception if cleanup fails.\n\n## Testing\n\nAdd regression tests for child process cleanup, cancellation while a descendant holds stdout open, and successful retries after repeated cancellation during launch or initialization.\n\nGitOrigin-RevId: b7bd68fb029b1f38610898cbd30442e375d2329a",
+              "url": "https://github.com/openai/codex/commit/2a755237a77d340c532f0c107531beb5405f61b5"
+            },
+            {
+              "sha": "d3d434939ca99fedc8c95b6bedf15d71ca2f4531",
+              "title": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)",
+              "message": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)\n\n## Why\n\nAn explicit `null` for `serviceTier` clears the service tier, and a `null` for `sectionId` limits thread listings to unsectioned threads. Typed requests dropped both values during serialization, making them indistinguishable from omitted fields.\n\n## What changed\n\nPreserve explicit `None` values for `service_tier` when starting, resuming, or forking a thread or starting a turn, and for `section_id` when listing threads. Keep treating `None` as omission in the generated sync and async convenience methods.\n\n## Testing\n\nAdd regression tests comparing typed requests with dictionaries for omitted, null, and concrete values. Check that convenience methods omit defaults and forward explicit values.\n\nGitOrigin-RevId: e7f801d5930696b79358eefa8c2fa2b078b72c96",
+              "url": "https://github.com/openai/codex/commit/d3d434939ca99fedc8c95b6bedf15d71ca2f4531"
+            },
+            {
+              "sha": "61034bab1b4b53641422eec6befdb01e7e3a3372",
+              "title": "Let Python SDK clients answer agent questions during a turn (#71079)",
+              "message": "Let Python SDK clients answer agent questions during a turn (#71079)\n\n## What changed\n\nAdd an experimental `on_user_input` callback to `Codex` and `AsyncCodex`.\nApplications can route questions to the right user using the thread, turn,\nand item IDs, then return one answer per question ID or `None` to skip.\n\nOpting in enables `request_user_input` in Default mode and checks that the\nfeature is available before each turn. Clients without a callback keep\ntheir existing behavior.\n\nRun sync callbacks on worker threads and async callbacks on the turn's\nevent loop. Send empty answers if the callback fails, returns invalid\nanswers, or exceeds `user_input_timeout_s` (120 seconds by default).\nIgnore late answers.\n\n## Testing\n\nAdd app-server tests for option selection, async write-in answers, and\nbehavior without a callback. Cover turn routing, cancellation, timeouts,\nand unsupported runtimes in unit tests.\n\nGitOrigin-RevId: 22f88228b9bd7a1a59db5f7b3399ce510a878d26",
+              "url": "https://github.com/openai/codex/commit/61034bab1b4b53641422eec6befdb01e7e3a3372"
+            },
+            {
+              "sha": "04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe",
+              "title": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)",
+              "message": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)\n\n## Why\n\nWhen the caller and the thread are in different projects, App Server can load the caller's project settings at startup. If configuration loading fails, it can also fall back to defaults and run a prompt without the intended command rules.\n\n## What changed\n\n- Use the project settings for `workingDirectory` when starting or resuming a thread. Preserve shared command rules and respect trust overrides in linked Git worktrees.\n- Stop before sending the prompt if App Server falls back to defaults because of invalid configuration.\n- Keep relative image paths and credential helpers anchored to the caller's directory unless `auth.cwd` overrides the helper directory.\n\n## Testing\n\nAdd regression tests for project isolation, shared rules and instructions, revoked worktree trust, and tool confirmation with competing hooks.\n\nGitOrigin-RevId: edbb9e7c753e0199f39080afd154bc4caebf908a",
+              "url": "https://github.com/openai/codex/commit/04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe"
+            },
+            {
+              "sha": "0dd75ecb04d9c64ebfda076be06e50180d306b9c",
+              "title": "Validate serialized output schemas in the TypeScript SDK (#71084)",
+              "message": "Validate serialized output schemas in the TypeScript SDK (#71084)\n\nA custom `toJSON` method could return `undefined` and silently drop the\nresponse constraint because the SDK validated `outputSchema` only before\nserialization.\n\nSerialize `outputSchema` at the JSON root so `toJSON` receives the key\n`\"\"`. Reject the turn before sending the prompt if serialization yields\n`undefined` or anything other than a JSON object.\n\nAdd regression tests for invalid serialization results and a streaming\ntest for a schema that only serializes at the root.\n\nGitOrigin-RevId: d31bb7324d3d6ae3193158b4c8ccf37c71eca0bd",
+              "url": "https://github.com/openai/codex/commit/0dd75ecb04d9c64ebfda076be06e50180d306b9c"
+            },
+            {
+              "sha": "4ce47797d46cffc4735401506adca0fe8ff1a7c1",
+              "title": "Make `OutputParseError` picklable in the Python SDK (#71085)",
+              "message": "Make `OutputParseError` picklable in the Python SDK (#71085)\n\n## Why\n\nA process pool can become unusable if the parent process cannot reconstruct\nan exception raised by a worker. `OutputParseError` requires the original\nturn result, and Pydantic cannot always unpickle custom validation errors.\n\n## What changed\n\nImplement `__reduce__` to preserve the exception message and `TurnResult`.\nThe receiver gets a `ValueError` with the original validation message or\n`None` if there was no validation error.\n\n## Testing\n\nAdd pickle round-trip tests with and without a custom validation error.\nVerify that a `ProcessPoolExecutor` can parse a valid response after\npropagating an `OutputParseError` from a worker.\n\nGitOrigin-RevId: 8c0d70822df5b44cbde06e811545f02ae904de5d",
+              "url": "https://github.com/openai/codex/commit/4ce47797d46cffc4735401506adca0fe8ff1a7c1"
+            },
+            {
+              "sha": "bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9",
+              "title": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)",
+              "message": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)\n\nJavaScript’s `\\S` treats NEXT LINE (`U+0085`) as content, so the SDK accepted prompts that Rust’s `str::trim` considers blank.\n\nUse the Unicode `White_Space` property to detect blank text. Add regression tests that reject a lone NEXT LINE, omit a blank caption from local image input, and preserve a second leading byte order mark as prompt content.\n\nGitOrigin-RevId: 0f77c6339aacf80eefc041a361e551d5cc57fada",
+              "url": "https://github.com/openai/codex/commit/bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9"
+            },
+            {
+              "sha": "6ff7d3efde79749d601c6ecc166c84c3f2d2cb56",
+              "title": "Share async login results across Python SDK waiters (#71087)",
+              "message": "Share async login results across Python SDK waiters (#71087)\n\n## Why\n\nA pending `wait()` could occupy the only executor worker, preventing `cancel()` or `close()` from running. Multiple callers also competed for a single login completion notification.\n\n## What changed\n\nGive each async browser or device-code login handle a shared future that the message router resolves, even if completion arrives before the login start response. Concurrent and later callers can observe the same outcome without blocking a worker. Cancelling one wait leaves the login and other waits intact.\n\n## Testing\n\nAdd regression tests with a single executor worker covering waiter cancellation, explicit login cancellation, client closure, and early completion. Also verify that a login handle created during reader shutdown receives the transport error.\n\nGitOrigin-RevId: 8504aa78cbece0d08d110c1533d7bca9ea2dcda4",
+              "url": "https://github.com/openai/codex/commit/6ff7d3efde79749d601c6ecc166c84c3f2d2cb56"
+            },
+            {
+              "sha": "c6f60e5c7afd3ea6846a395224c9b06326177ab1",
+              "title": "Type web search actions and results in the TypeScript SDK (#71088)",
+              "message": "Type web search actions and results in the TypeScript SDK (#71088)\n\nThe app server event mapper already included `action` and `results` on\nweb searches, but `WebSearchItem` omitted both fields. Declare them as\noptional `WebSearchAction` and `JsonValue[]` properties so callers can\naccess them without type assertions.\n\nAdd a streaming test that narrows the action to `open_page` and checks\nthat the completed item preserves the page URL and raw results.\n\nGitOrigin-RevId: 2ddaf6a6d059a9a2ee21f2ec475d4586a389f8b1",
+              "url": "https://github.com/openai/codex/commit/c6f60e5c7afd3ea6846a395224c9b06326177ab1"
+            },
+            {
+              "sha": "8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b",
+              "title": "Add a subagent activity tracker to the TypeScript SDK (#71089)",
+              "message": "Add a subagent activity tracker to the TypeScript SDK (#71089)\n\n## Why\n\nA collaboration tool can finish while its target subagent is still running. The parent thread can later report the subagent's completion without another tool call or a message.\n\n## What changed\n\nPreserve `agent_thread_id` on `sub_agent_activity` items when the app server supplies it. Export `SubagentTracker` and `SubagentUpdate` so callers can track changes from streamed events or buffered items within a run.\n\nThe tracker reports tool and agent status separately, skips repeated observations for the same item and agent, and leaves `subagentThreadId` as `null` when the item identifies no agent.\n\n## Testing\n\nAdd tests for independent tool and agent status, updates for agents outside the receiver list, and completions with missing messages or agent IDs.\n\nGitOrigin-RevId: 3224f6a367e3ba7168247628bd36741026f4755d",
+              "url": "https://github.com/openai/codex/commit/8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b"
+            },
+            {
+              "sha": "6257c610e0d91323802ac0845457480769932fd5",
+              "title": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)",
+              "message": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)\n\n## Why\n\nA resumed thread keeps its original provider. If the new default requires no authentication, the app server can hide the saved provider’s login from account checks.\n\n## What changed\n\nWhen the default provider hides the login, retry the check with the thread’s saved provider and original credential store before using an inherited `CODEX_API_KEY`. Allow the key when signed out or using a saved API key. Require an explicit `apiKey` for a workspace login.\n\n## Testing\n\nAdd regression tests for switching providers in both directions and for checking the credential store in a linked worktree.\n\nGitOrigin-RevId: fd287d8357810dd54093c469c4432f020265f42d",
+              "url": "https://github.com/openai/codex/commit/6257c610e0d91323802ac0845457480769932fd5"
+            },
+            {
+              "sha": "0591539ea956b9d327429bb604ca87af68ecde86",
+              "title": "Release 0.181.0-alpha.28",
+              "message": "Release 0.181.0-alpha.28",
+              "url": "https://github.com/openai/codex/commit/0591539ea956b9d327429bb604ca87af68ecde86"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.27",
+            "head": "rust-v0.181.0-alpha.28",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.27...rust-v0.181.0-alpha.28",
+            "status": "diverged",
+            "total": 18,
+            "behind": 1,
+            "complete": true,
+            "fetched": 18
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.27:2026-12-27T08:41:51.468Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T08:41:51.468Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.27",
+        "at": "2026-12-27T06:40:01.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+        "text": "0.181.0-alpha.27. Release 0.181.0-alpha.27",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.26:2026-12-27T08:41:51.468Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T08:41:51.468Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.26",
+        "at": "2026-12-27T04:57:17.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+        "text": "0.181.0-alpha.26. Release 0.181.0-alpha.26",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.25:2026-12-27T08:41:51.468Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T08:41:51.468Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.25",
+        "at": "2026-12-27T03:01:15.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+        "text": "0.181.0-alpha.25. Release 0.181.0-alpha.25",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.28:2026-12-27T08:41:51.468Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-27T08:41:51.468Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.28",
+        "title": "0.181.0-alpha.28",
+        "body": "Release 0.181.0-alpha.28\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-27T08:41:51.474Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+        "publishedAt": "2026-12-27T08:18:49Z",
+        "commits": [
+          {
+            "sha": "85ccb0169a4280f80d8ffa0b4db837a9f26c37cf",
+            "title": "Test Python SDK models against the v2 schema (#71064)",
+            "message": "Test Python SDK models against the v2 schema (#71064)\n\n## Why\n\nReproducible generation can still silently drop fields. Newer runtimes can also send plan types and error classifications that the SDK has never seen.\n\n## What changed\n\n- Check that generated models cover the wire fields declared by v2 object schemas, accounting for aliases and skipping tagged unions.\n- Verify that each server notification maps to its declared payload model and that the model appears in the `Notification.payload` type.\n- Test that account responses accept future plan types and that `TurnError` round-trips unknown string and object classifications.\n- Check that both thread start and resume responses preserve the `auto_review` reviewer and `priority` service tier.\n\nGitOrigin-RevId: 98e3e9d09afc5ebe6f989b9577b1ceb75922605e",
+            "url": "https://github.com/openai/codex/commit/85ccb0169a4280f80d8ffa0b4db837a9f26c37cf"
+          },
+          {
+            "sha": "2783eac088e1fd6f41eeebd7d624ece443da87fc",
+            "title": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)",
+            "message": "Omit unavailable command and MCP fields in the TypeScript SDK (#71065)\n\n## Why\n\nStrict TypeScript callers use `!== undefined` to narrow optional item fields. When those fields can also be `null`, the check alone leaves callers unable to use the value safely.\n\n## What changed\n\nOmit `exit_code` on command items and `result` and `error` on MCP calls when unavailable. Remove `null` from their optional types. Raw App Server notifications still carry `null` values.\n\n## Testing\n\nAdd regression coverage for `!== undefined` checks and verify that the SDK preserves exit code `0`, result payloads on failed MCP calls, and raw notifications.\n\nGitOrigin-RevId: 05466da88ff022a0ab0ebece9df72c9598d89536",
+            "url": "https://github.com/openai/codex/commit/2783eac088e1fd6f41eeebd7d624ece443da87fc"
+          },
+          {
+            "sha": "7b95cda06c9c1cb7d5af3cc12c9281298833c2ae",
+            "title": "Include Python SDK examples in `ty` checks (#71067)",
+            "message": "Include Python SDK examples in `ty` checks (#71067)\n\nThe examples assumed that checking `event.method` narrowed the type of\n`event.payload`. Some also used `final_response` without checking whether\nthe turn returned a final answer.\n\nExport `AgentMessageDeltaNotification` and `ItemCompletedNotification`\nfrom `openai_codex.types` so examples can narrow payloads with `isinstance`.\nUpdate the examples to handle missing responses and use precise types for\noutput schemas, token usage, and the sample image generator.\n\nUpdate the public API tests to cover the new exports and evaluate string\nannotations when inspecting signatures.\n\nGitOrigin-RevId: 6ee200754587e16acf82aa7a14fb8bffdc91df27",
+            "url": "https://github.com/openai/codex/commit/7b95cda06c9c1cb7d5af3cc12c9281298833c2ae"
+          },
+          {
+            "sha": "d63d8f77cc13d543002a2c31845e459780be6b73",
+            "title": "Isolate Python SDK requests and notifications across Codex restarts (#71068)",
+            "message": "Isolate Python SDK requests and notifications across Codex restarts (#71068)\n\n## Why\n\nA Codex process can close stdout while still accepting writes, leaving\nrequests waiting for replies that can never arrive. After a restart, a\nreader from the previous process can also deliver stale notifications.\n\n## What changed\n\nBind readers, requests, and retries to the message router for the process\nthat started the operation. When stdout closes, fail pending requests,\nreject new writes, and let notification readers drain buffered messages\nbefore reporting closure.\n\nSerialize startup and shutdown, and stop the child before closing its\npipes so a blocked write can finish.\n\n## Testing\n\nAdd transport regression tests for stdout closure, restarts during\nrequests and retry backoff, concurrent starts, and shutdown during a\nblocked write.\n\nGitOrigin-RevId: 98561e492d2d65ee3061b9bf24dfea9f4323b539",
+            "url": "https://github.com/openai/codex/commit/d63d8f77cc13d543002a2c31845e459780be6b73"
+          },
+          {
+            "sha": "bb31330e6a7b43e2327c5448d156e5a61171f9d1",
+            "title": "Retry full app-server queue rejections in the Python SDK (#71071)",
+            "message": "Retry full app-server queue rejections in the Python SDK (#71071)\n\n## Why\n\nWhen the app-server queue is full, the server rejects the request before enqueueing it and returns no structured error data. The Python SDK missed this overload signal, and unrelated RPC errors share the same `-32001` code.\n\n## What changed\n\nMap `-32001` with the exact message `Server overloaded; retry later.` and no error data to `ServerBusyError` so `request_with_retry_on_overload` can retry it.\n\nBoth clients raise `TransportClosedError` if the app-server process changes during backoff. Cancelling an async request also signals the worker to stop before its next attempt, even when the retry delay is zero.\n\n## Testing\n\nAdd regression tests for queue recovery, attempt limits, unrelated RPC errors, process replacement, and cancellation both before the overload reply and during backoff.\n\nGitOrigin-RevId: a061253dc39fa72dd282f307e588e2b38e59c447",
+            "url": "https://github.com/openai/codex/commit/bb31330e6a7b43e2327c5448d156e5a61171f9d1"
+          },
+          {
+            "sha": "47bf479976a66598333fe52a21a407f1c6ce94de",
+            "title": "Make async turn reads cancellation-safe in the Python SDK (#71072)",
+            "message": "Make async turn reads cancellation-safe in the Python SDK (#71072)\n\n## Why\n\nIdle turn streams could occupy all available worker threads, delaying\ninterrupt and close calls. Cancelling an async read could also leave a\nworker waiting to consume the next notification.\n\n## What changed\n\nLet async readers await a shared per-turn signal and advance their own\ncursors only when a notification is ready. Yield before reading buffered\nevents so cancellation and control calls can run.\n\nTrack which subscription each call acquired. On cancellation, release\nsubscriptions created by the call and keep pre-existing registrations\navailable for subsequent reads.\n\n## Testing\n\nAdd tests for interrupt and close with idle streams, cancellation before\nand after the turn start reply, and retrying a cancelled read with a\npending or buffered notification.\n\nGitOrigin-RevId: aab87ef687e4a28a031b80a2bbd0c1e9c56d9651",
+            "url": "https://github.com/openai/codex/commit/47bf479976a66598333fe52a21a407f1c6ce94de"
+          },
+          {
+            "sha": "2a755237a77d340c532f0c107531beb5405f61b5",
+            "title": "Clean up interrupted Python SDK startup before allowing retries (#71073)",
+            "message": "Clean up interrupted Python SDK startup before allowing retries (#71073)\n\n## Why\n\nCancelling `AsyncCodex` startup stops the caller from waiting, but the worker thread can still launch a child process or remain blocked in `initialize`. A retry could then reuse the connection while the previous worker still owns it.\n\n## What changed\n\nGive async startup a dedicated executor so cleanup can close the transport even when `initialize` is blocked. Wait for launch to finish, close the client, and release any pending initialization call without waiting for EOF. Finish cleanup even if the caller cancels again.\n\nHandle `KeyboardInterrupt` during synchronous startup and preserve the original startup exception if cleanup fails.\n\n## Testing\n\nAdd regression tests for child process cleanup, cancellation while a descendant holds stdout open, and successful retries after repeated cancellation during launch or initialization.\n\nGitOrigin-RevId: b7bd68fb029b1f38610898cbd30442e375d2329a",
+            "url": "https://github.com/openai/codex/commit/2a755237a77d340c532f0c107531beb5405f61b5"
+          },
+          {
+            "sha": "d3d434939ca99fedc8c95b6bedf15d71ca2f4531",
+            "title": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)",
+            "message": "Preserve explicit nulls for service tier and section in the Python SDK (#71078)\n\n## Why\n\nAn explicit `null` for `serviceTier` clears the service tier, and a `null` for `sectionId` limits thread listings to unsectioned threads. Typed requests dropped both values during serialization, making them indistinguishable from omitted fields.\n\n## What changed\n\nPreserve explicit `None` values for `service_tier` when starting, resuming, or forking a thread or starting a turn, and for `section_id` when listing threads. Keep treating `None` as omission in the generated sync and async convenience methods.\n\n## Testing\n\nAdd regression tests comparing typed requests with dictionaries for omitted, null, and concrete values. Check that convenience methods omit defaults and forward explicit values.\n\nGitOrigin-RevId: e7f801d5930696b79358eefa8c2fa2b078b72c96",
+            "url": "https://github.com/openai/codex/commit/d3d434939ca99fedc8c95b6bedf15d71ca2f4531"
+          },
+          {
+            "sha": "61034bab1b4b53641422eec6befdb01e7e3a3372",
+            "title": "Let Python SDK clients answer agent questions during a turn (#71079)",
+            "message": "Let Python SDK clients answer agent questions during a turn (#71079)\n\n## What changed\n\nAdd an experimental `on_user_input` callback to `Codex` and `AsyncCodex`.\nApplications can route questions to the right user using the thread, turn,\nand item IDs, then return one answer per question ID or `None` to skip.\n\nOpting in enables `request_user_input` in Default mode and checks that the\nfeature is available before each turn. Clients without a callback keep\ntheir existing behavior.\n\nRun sync callbacks on worker threads and async callbacks on the turn's\nevent loop. Send empty answers if the callback fails, returns invalid\nanswers, or exceeds `user_input_timeout_s` (120 seconds by default).\nIgnore late answers.\n\n## Testing\n\nAdd app-server tests for option selection, async write-in answers, and\nbehavior without a callback. Cover turn routing, cancellation, timeouts,\nand unsupported runtimes in unit tests.\n\nGitOrigin-RevId: 22f88228b9bd7a1a59db5f7b3399ce510a878d26",
+            "url": "https://github.com/openai/codex/commit/61034bab1b4b53641422eec6befdb01e7e3a3372"
+          },
+          {
+            "sha": "04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe",
+            "title": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)",
+            "message": "Isolate TypeScript SDK project settings by `workingDirectory` (#71083)\n\n## Why\n\nWhen the caller and the thread are in different projects, App Server can load the caller's project settings at startup. If configuration loading fails, it can also fall back to defaults and run a prompt without the intended command rules.\n\n## What changed\n\n- Use the project settings for `workingDirectory` when starting or resuming a thread. Preserve shared command rules and respect trust overrides in linked Git worktrees.\n- Stop before sending the prompt if App Server falls back to defaults because of invalid configuration.\n- Keep relative image paths and credential helpers anchored to the caller's directory unless `auth.cwd` overrides the helper directory.\n\n## Testing\n\nAdd regression tests for project isolation, shared rules and instructions, revoked worktree trust, and tool confirmation with competing hooks.\n\nGitOrigin-RevId: edbb9e7c753e0199f39080afd154bc4caebf908a",
+            "url": "https://github.com/openai/codex/commit/04fd34b7678f7c9811ca9fff4fe8d5c56c341ebe"
+          },
+          {
+            "sha": "0dd75ecb04d9c64ebfda076be06e50180d306b9c",
+            "title": "Validate serialized output schemas in the TypeScript SDK (#71084)",
+            "message": "Validate serialized output schemas in the TypeScript SDK (#71084)\n\nA custom `toJSON` method could return `undefined` and silently drop the\nresponse constraint because the SDK validated `outputSchema` only before\nserialization.\n\nSerialize `outputSchema` at the JSON root so `toJSON` receives the key\n`\"\"`. Reject the turn before sending the prompt if serialization yields\n`undefined` or anything other than a JSON object.\n\nAdd regression tests for invalid serialization results and a streaming\ntest for a schema that only serializes at the root.\n\nGitOrigin-RevId: d31bb7324d3d6ae3193158b4c8ccf37c71eca0bd",
+            "url": "https://github.com/openai/codex/commit/0dd75ecb04d9c64ebfda076be06e50180d306b9c"
+          },
+          {
+            "sha": "4ce47797d46cffc4735401506adca0fe8ff1a7c1",
+            "title": "Make `OutputParseError` picklable in the Python SDK (#71085)",
+            "message": "Make `OutputParseError` picklable in the Python SDK (#71085)\n\n## Why\n\nA process pool can become unusable if the parent process cannot reconstruct\nan exception raised by a worker. `OutputParseError` requires the original\nturn result, and Pydantic cannot always unpickle custom validation errors.\n\n## What changed\n\nImplement `__reduce__` to preserve the exception message and `TurnResult`.\nThe receiver gets a `ValueError` with the original validation message or\n`None` if there was no validation error.\n\n## Testing\n\nAdd pickle round-trip tests with and without a custom validation error.\nVerify that a `ProcessPoolExecutor` can parse a valid response after\npropagating an `OutputParseError` from a worker.\n\nGitOrigin-RevId: 8c0d70822df5b44cbde06e811545f02ae904de5d",
+            "url": "https://github.com/openai/codex/commit/4ce47797d46cffc4735401506adca0fe8ff1a7c1"
+          },
+          {
+            "sha": "bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9",
+            "title": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)",
+            "message": "Match Rust’s whitespace rules for blank prompts in the TypeScript SDK (#71086)\n\nJavaScript’s `\\S` treats NEXT LINE (`U+0085`) as content, so the SDK accepted prompts that Rust’s `str::trim` considers blank.\n\nUse the Unicode `White_Space` property to detect blank text. Add regression tests that reject a lone NEXT LINE, omit a blank caption from local image input, and preserve a second leading byte order mark as prompt content.\n\nGitOrigin-RevId: 0f77c6339aacf80eefc041a361e551d5cc57fada",
+            "url": "https://github.com/openai/codex/commit/bf0707860eceaf75a07ff13f3dd3ce1afb3a85e9"
+          },
+          {
+            "sha": "6ff7d3efde79749d601c6ecc166c84c3f2d2cb56",
+            "title": "Share async login results across Python SDK waiters (#71087)",
+            "message": "Share async login results across Python SDK waiters (#71087)\n\n## Why\n\nA pending `wait()` could occupy the only executor worker, preventing `cancel()` or `close()` from running. Multiple callers also competed for a single login completion notification.\n\n## What changed\n\nGive each async browser or device-code login handle a shared future that the message router resolves, even if completion arrives before the login start response. Concurrent and later callers can observe the same outcome without blocking a worker. Cancelling one wait leaves the login and other waits intact.\n\n## Testing\n\nAdd regression tests with a single executor worker covering waiter cancellation, explicit login cancellation, client closure, and early completion. Also verify that a login handle created during reader shutdown receives the transport error.\n\nGitOrigin-RevId: 8504aa78cbece0d08d110c1533d7bca9ea2dcda4",
+            "url": "https://github.com/openai/codex/commit/6ff7d3efde79749d601c6ecc166c84c3f2d2cb56"
+          },
+          {
+            "sha": "c6f60e5c7afd3ea6846a395224c9b06326177ab1",
+            "title": "Type web search actions and results in the TypeScript SDK (#71088)",
+            "message": "Type web search actions and results in the TypeScript SDK (#71088)\n\nThe app server event mapper already included `action` and `results` on\nweb searches, but `WebSearchItem` omitted both fields. Declare them as\noptional `WebSearchAction` and `JsonValue[]` properties so callers can\naccess them without type assertions.\n\nAdd a streaming test that narrows the action to `open_page` and checks\nthat the completed item preserves the page URL and raw results.\n\nGitOrigin-RevId: 2ddaf6a6d059a9a2ee21f2ec475d4586a389f8b1",
+            "url": "https://github.com/openai/codex/commit/c6f60e5c7afd3ea6846a395224c9b06326177ab1"
+          },
+          {
+            "sha": "8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b",
+            "title": "Add a subagent activity tracker to the TypeScript SDK (#71089)",
+            "message": "Add a subagent activity tracker to the TypeScript SDK (#71089)\n\n## Why\n\nA collaboration tool can finish while its target subagent is still running. The parent thread can later report the subagent's completion without another tool call or a message.\n\n## What changed\n\nPreserve `agent_thread_id` on `sub_agent_activity` items when the app server supplies it. Export `SubagentTracker` and `SubagentUpdate` so callers can track changes from streamed events or buffered items within a run.\n\nThe tracker reports tool and agent status separately, skips repeated observations for the same item and agent, and leaves `subagentThreadId` as `null` when the item identifies no agent.\n\n## Testing\n\nAdd tests for independent tool and agent status, updates for agents outside the receiver list, and completions with missing messages or agent IDs.\n\nGitOrigin-RevId: 3224f6a367e3ba7168247628bd36741026f4755d",
+            "url": "https://github.com/openai/codex/commit/8b2dd9f1c99d7fe4e12d8c5b2642b78afe935b5b"
+          },
+          {
+            "sha": "6257c610e0d91323802ac0845457480769932fd5",
+            "title": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)",
+            "message": "Check the saved provider’s login when resuming TypeScript SDK threads (#71090)\n\n## Why\n\nA resumed thread keeps its original provider. If the new default requires no authentication, the app server can hide the saved provider’s login from account checks.\n\n## What changed\n\nWhen the default provider hides the login, retry the check with the thread’s saved provider and original credential store before using an inherited `CODEX_API_KEY`. Allow the key when signed out or using a saved API key. Require an explicit `apiKey` for a workspace login.\n\n## Testing\n\nAdd regression tests for switching providers in both directions and for checking the credential store in a linked worktree.\n\nGitOrigin-RevId: fd287d8357810dd54093c469c4432f020265f42d",
+            "url": "https://github.com/openai/codex/commit/6257c610e0d91323802ac0845457480769932fd5"
+          },
+          {
+            "sha": "0591539ea956b9d327429bb604ca87af68ecde86",
+            "title": "Release 0.181.0-alpha.28",
+            "message": "Release 0.181.0-alpha.28",
+            "url": "https://github.com/openai/codex/commit/0591539ea956b9d327429bb604ca87af68ecde86"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.27",
+          "head": "rust-v0.181.0-alpha.28",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.27...rust-v0.181.0-alpha.28",
+          "status": "diverged",
+          "total": 18,
+          "behind": 1,
+          "complete": true,
+          "fetched": 18
+        },
+        "comparisonError": null
       }
     }
   ],
