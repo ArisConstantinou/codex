@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T15:44:25.814Z",
+  "generatedAt": "2026-12-27T20:12:11.020Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31708,6 +31708,36 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32",
+      "at": "2026-12-27T19:07:39.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+      "text": "rust-v0.181.0-alpha.32. Release 0.181.0-alpha.32",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.31",
+      "at": "2026-12-27T18:48:35.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+      "text": "0.181.0-alpha.31. Release 0.181.0-alpha.31",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -31716,7 +31746,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
+      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
       "error": null,
       "count": 150
     },
@@ -31725,7 +31755,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
+      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
       "error": null,
       "count": 10
     },
@@ -31734,7 +31764,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
+      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
       "error": null,
       "count": 25
     }
@@ -121487,6 +121517,46 @@
         },
         "comparisonError": null
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32:2026-12-27T20:12:11.020Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T20:12:11.020Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32",
+        "at": "2026-12-27T19:07:39.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+        "text": "rust-v0.181.0-alpha.32. Release 0.181.0-alpha.32",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.31:2026-12-27T20:12:11.020Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T20:12:11.020Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.31",
+        "at": "2026-12-27T18:48:35.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+        "text": "0.181.0-alpha.31. Release 0.181.0-alpha.31",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
     }
   ],
   "releaseRequests": {
@@ -121556,7 +121626,8 @@
       "rust-v0.181.0-alpha.12": 1798060276236,
       "rust-v0.181.0-alpha.14": 1798076237540,
       "rust-v0.181.0-alpha.21": 1798160971850,
-      "rust-v0.181.0-alpha.25": 1798337244888
+      "rust-v0.181.0-alpha.25": 1798337244888,
+      "rust-v0.181.0-alpha.32": 1798403231026
     }
   }
 }
