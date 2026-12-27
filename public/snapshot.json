@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T08:41:51.468Z",
+  "generatedAt": "2026-12-27T15:44:25.814Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31541,6 +31541,173 @@
       ],
       "origin": "direct-official",
       "prerelease": true
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.30",
+      "at": "2026-12-27T14:23:32.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+      "text": "0.181.0-alpha.30. Release 0.181.0-alpha.30",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.30",
+        "title": "0.181.0-alpha.30",
+        "body": "Release 0.181.0-alpha.30\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-27T15:44:25.818Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+        "publishedAt": "2026-12-27T14:15:45Z",
+        "commits": [
+          {
+            "sha": "6c71cc93ad51056ecef27fb73830c42e3c1f3a37",
+            "title": "Add file checkpoints to the TypeScript SDK (#71114)",
+            "message": "Add file checkpoints to the TypeScript SDK (#71114)\n\n## Why\n\nA file may already contain uncommitted edits when a local turn starts.\nUndoing the turn should preserve those drafts and leave the Git index\nand conversation history untouched.\n\n## What changed\n\nAdd `runWithFileCheckpoint` to snapshot selected files directly under the\nworking directory in memory before and after one local turn. The checkpoint\ntracks net edits reported by successful `file_change` items from the parent\nturn. It excludes changes made solely by shell commands or child agents.\n\nUse `preview()` to inspect before and after bytes or conflicts. `restore()`\nrechecks each path so edits made after preview are preserved. It skips\nconflicts and restores independent files once.\n\n## Testing\n\nAdd tests for restoring drafts, preserving later edits, detecting moves\nand file replacements, and retrying after an interrupted write.\n\nGitOrigin-RevId: 9d92db0d533501f3dbed754fb92b2fea997c2ec3",
+            "url": "https://github.com/openai/codex/commit/6c71cc93ad51056ecef27fb73830c42e3c1f3a37"
+          },
+          {
+            "sha": "0236e34abfe07107e3b4eca86d969f33c2d92988",
+            "title": "Add per-connection MCP controls to the TypeScript SDK (#71115)",
+            "message": "Add per-connection MCP controls to the TypeScript SDK (#71115)\n\n## Why\n\nApps that host an MCP relay may need to replace one upstream connection\nduring an active turn while keeping the relay URL, tool list, and other\nconnections unchanged.\n\n## What changed\n\nExport `ManagedMcpServer` to let apps enable, reconnect, or disable one\nupstream client. Reconnecting or disabling immediately rejects new tool\ncalls and waits for in-flight calls to settle before closing the client.\nThe controller never replays calls.\n\n## Testing\n\nAdd tests for connection isolation and recovery from failed connections\nand closes. A relay test verifies that calls during the same turn reach\nthe replacement client through the original endpoint.\n\nGitOrigin-RevId: c2c7049e33520fad3cfd7f693688f40fa31b4f91",
+            "url": "https://github.com/openai/codex/commit/0236e34abfe07107e3b4eca86d969f33c2d92988"
+          },
+          {
+            "sha": "56f2d1769103778f55a1b796959c6aca2052f731",
+            "title": "Estimate per-turn token costs by model in the Python SDK (#71116)",
+            "message": "Estimate per-turn token costs by model in the Python SDK (#71116)\n\n## Why\n\n`TurnResult.usage` covers the whole thread, and child turns can be absent from the parent stream. That makes it hard to estimate the cost of a single turn and its child work.\n\n## What changed\n\nAdd `openai_codex.costs.track_costs` for synchronous and asynchronous clients. It observes existing notifications and responses on one connection without sending extra requests.\n\nUse `CostTracker.estimate` with caller-supplied rates to get USD estimates by model for a turn and its linked children. The estimate reports coverage and flags incomplete usage, missing model information, and missing rates.\n\n## Testing\n\nAdd tests for child events arriving before parent events, reused agents, restored usage snapshots, model reroutes, and client restarts.\n\nGitOrigin-RevId: ecea7de1a82715cd52c80e510531cfcc27239d7d",
+            "url": "https://github.com/openai/codex/commit/56f2d1769103778f55a1b796959c6aca2052f731"
+          },
+          {
+            "sha": "9e3eebc427355eade47c0e085b0c0362dde83010",
+            "title": "Allow one local repair of structured output in the Python SDK (#71117)",
+            "message": "Allow one local repair of structured output in the Python SDK (#71117)\n\n## Why\n\nA Markdown code fence can cause otherwise valid JSON to fail validation. Callers who know how to remove the fence can recover the result without repeating the turn or its tool calls.\n\n## What changed\n\nAdd `OutputParseError.repair()` to both Python clients. A synchronous callback receives the original response and validation error and returns replacement JSON. The SDK validates it against the same Pydantic model using the original strict rules.\n\nOnly `parsed` reflects the correction. If the single repair attempt fails, the SDK preserves the original result and validation error and exposes the new exception through `repair_error`.\n\n## Testing\n\nCover strict validation, the one-attempt limit, and error preservation. An app-server test verifies that repair keeps the run to one turn and one tool call.\n\nGitOrigin-RevId: db86cfcd3e17a9c7539850658f5d9589e73fa158",
+            "url": "https://github.com/openai/codex/commit/9e3eebc427355eade47c0e085b0c0362dde83010"
+          },
+          {
+            "sha": "3ced933537fbc85f0e238b77af12d84e99d126b2",
+            "title": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)",
+            "message": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)\n\n## Why\n\nThe SDK sends local images first and joins text entries into one prompt. This can separate labels like “Before” and “After” from the images they describe.\n\n## What changed\n\nPass `{ preserveInputOrder: true }` to `run()` or `runStreamed()` to send each text and image entry as a separate part in array order in the `turn/start` request. Queued context comes first, with one text part per entry. Turns that omit the option keep the existing behavior.\n\n## Testing\n\nAdd tests for mixed text and image input in both run modes, default ordering on subsequent turns, and rejection of images with `isolatedDynamicTools`.\n\nGitOrigin-RevId: 28290803bb32c41838e3201b5160e2651ba13844",
+            "url": "https://github.com/openai/codex/commit/3ced933537fbc85f0e238b77af12d84e99d126b2"
+          },
+          {
+            "sha": "1615ee78a49612ec85ddc510eab56e1b49ef7ba4",
+            "title": "Add thread archiving and restoration to the TypeScript SDK (#71123)",
+            "message": "Add thread archiving and restoration to the TypeScript SDK (#71123)\n\n## What changed\n\nUse `codex.archiveThread(id)` to archive a saved thread while preserving its conversation history. Call `codex.unarchiveThread(id)` to restore it, then resume it with the original UUID.\n\nBoth methods require a saved thread UUID and reject session names. Close the last thread handle before archiving. The SDK rejects the request if it still holds an App Server open for that thread.\n\n## Testing\n\nAdd tests that restore a thread and verify its conversation history, check that an open Code Mode handle blocks archiving, and cover invalid IDs and App Server failures.\n\nGitOrigin-RevId: 18db306092be8122112ebd9b09ed5ca0a4a9884f",
+            "url": "https://github.com/openai/codex/commit/1615ee78a49612ec85ddc510eab56e1b49ef7ba4"
+          },
+          {
+            "sha": "6bbeeb05832a809271804c9403738e9913913785",
+            "title": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)",
+            "message": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)\n\n## Why\n\nWhen plugins declare the same MCP server name, the CLI can skip an invalid command or URL and select a later server. Checking the wrong declaration can expose a matching `CODEX_API_KEY` unnecessarily or withhold it from a server that needs it. Bedrock can also run an AWS credential refresh that the SDK previously overlooked.\n\n## What changed\n\n- Give root Agent Plugin manifests precedence over legacy declarations. Let the CLI resolve competing servers and confirm which environment variables the active stdio server can receive. Respect project settings when a plugin is enabled globally.\n- Account for `aws.auth_refresh` when Bedrock can run the `aws` command. Ignore that setting for other providers.\n\n## Testing\n\nAdd unit tests for provider credential helpers and plugin environment grants, plus CLI integration cases for competing HTTP and stdio servers, disabled servers, and remote plugins.\n\nGitOrigin-RevId: fb7f7ac1bac0b0b716aca1abf4b3b6d8c240bc48",
+            "url": "https://github.com/openai/codex/commit/6bbeeb05832a809271804c9403738e9913913785"
+          },
+          {
+            "sha": "514843143e3dfc031bb0ab17840b95099060083b",
+            "title": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)",
+            "message": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)\n\nLegacy MCP servers advertise a separate POST endpoint over an SSE stream.\nUse `legacyMcpSse` under `config.mcp_servers` to connect to one of these\nservers without changing the transports used by other servers.\n\nThe SDK bundles a Node.js relay that bridges stdio to SSE and HTTP POST.\nIt requires a same-origin POST endpoint, refuses redirects, and can read\na bearer token from the CLI environment. It retries transient startup\nfailures twice and never replays a POST.\n\nIntegration tests cover a CLI tool call after a startup disconnect,\ncancellation during a pending POST, cleanup on EOF, proxy bypass, and\nthe timeout for an unacknowledged POST.\n\nGitOrigin-RevId: 39bc84fa85f410a3d429a3242926a4e160559ceb",
+            "url": "https://github.com/openai/codex/commit/514843143e3dfc031bb0ab17840b95099060083b"
+          },
+          {
+            "sha": "f4cdf3492036193a59baa0f91a5fd5903ead706b",
+            "title": "Let Python SDK callers add context without starting a turn (#71130)",
+            "message": "Let Python SDK callers add context without starting a turn (#71130)\n\n## Why\n\nApplications may receive information such as build results between turns and want Codex to use it on the next turn without requesting an immediate response.\n\n## What changed\n\nAdd `add_context(text)` to `Thread` and `AsyncThread`. It appends nonblank text to an idle thread's model history as tool output named `add_context`. The text has lower authority than user and developer instructions and creates no visible turn.\n\nAppending context during an active turn can trigger another model request. Track active turns even after their handles are released, and serialize the idle check and append with turn starts on the same client.\n\n## Testing\n\nAdd tests for context ordering, persistence across resume, input validation, injection errors, and rejection before the runtime reports a turn as active.\n\nGitOrigin-RevId: 94be0914083833a5da7c99f5bb9d5ce8b2a7baf1",
+            "url": "https://github.com/openai/codex/commit/f4cdf3492036193a59baa0f91a5fd5903ead706b"
+          },
+          {
+            "sha": "7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4",
+            "title": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)",
+            "message": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)\n\n## Why\n\nWith `outputSchema` alone, callers still have to decode and validate `turn.finalResponse` to get a typed value.\n\n## What changed\n\nPass `parseOutput` alongside `outputSchema` to `Thread.run()` to validate decoded JSON. The SDK infers the result type from the callback and returns the value or error in `turn.output`, preserving the original `turn.finalResponse`.\n\nIf decoding or validation fails, an optional `repairOutput` callback can supply replacement JSON once. The SDK decodes and validates it without rerunning the turn or its tools. If repair fails, `turn.output` retains both errors.\n\nGitOrigin-RevId: 61c1192a0731d11024f644745d197c46dde35e38",
+            "url": "https://github.com/openai/codex/commit/7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4"
+          },
+          {
+            "sha": "53d1d4c861866c19919afda06dc675c970695e90",
+            "title": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)",
+            "message": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)\n\n## Why\n\nMCP tools can ask users for information while they run. The SDK previously\ncancelled these prompts, so applications could not pass answers back to the\ntool.\n\n## What changed\n\nAdd a per-turn `onMcpElicitation` handler to `run()` and `runStreamed()` for\nforms and HTTPS URL prompts. Codex applies its approval policy first. The\nhandler receives an `AbortSignal` so the application can dismiss the prompt\nwhen Codex withdraws it or the turn ends.\n\nValidate form answers against the requested schema and send only declared\nfields. Accept URL prompts without sending content or opening the link.\nCancel prompts when the handler is absent, throws, or returns an invalid\nanswer.\n\n## Testing\n\nAdd an App Server integration test that answers MCP prompts and verifies\nthat resumed threads require a fresh handler. Cover invalid replies,\nrequest ID reuse, and cancellation when a stream closes.\n\nGitOrigin-RevId: 445fb31586dfcc8322d66aed6e0724ea02959f0f",
+            "url": "https://github.com/openai/codex/commit/53d1d4c861866c19919afda06dc675c970695e90"
+          },
+          {
+            "sha": "9867be857f304159ecbc8360084f518e31e87372",
+            "title": "Add bounded local file reads to the TypeScript SDK (#71134)",
+            "message": "Add bounded local file reads to the TypeScript SDK (#71134)\n\n## Why\n\nWhen a turn supplies a path to an artifact, the app needs to control which workspace to read from and how many bytes to accept.\n\n## What changed\n\nExport `readLocalFile()` and `ReadLocalFileOptions`. Callers provide a relative path, an absolute workspace `root`, and a `maxBytes` limit. The helper returns a `Uint8Array` by default or strictly decoded text with `encoding: \"utf8\"`. It rejects oversized files, parent references, symbolic links, and files with multiple hard links.\n\nDocument host permissions and include a usage sample. Reads run outside the thread sandbox, and path checks cannot rule out concurrent directory swaps. Use the helper only in app-controlled workspaces.\n\n## Testing\n\nAdd tests for byte limits, malformed UTF-8, link handling, file substitution during open, and file growth during reads.\n\nGitOrigin-RevId: 337d46ef109c946ce0ea0b4ec00915b45b41b357",
+            "url": "https://github.com/openai/codex/commit/9867be857f304159ecbc8360084f518e31e87372"
+          },
+          {
+            "sha": "ae4859285d57dde0ee3cfaa99cf183c2f6ebc132",
+            "title": "Reset the Python SDK's async client thread pools after fork (#71138)",
+            "message": "Reset the Python SDK's async client thread pools after fork (#71138)\n\n## Why\n\nA forked child inherits the thread pools but loses their worker threads. If the parent has already started a worker, the child can queue work for a missing worker and hang when starting a text stream.\n\n## What changed\n\nUse `os.register_at_fork` where available to recreate the client startup, shutdown, and turn startup pools in the child.\n\n## Testing\n\nAdd a regression test that runs `stream_text` in the parent before forking and verifies that a stream completes in the child. Additional tests cover connection isolation, subscription cleanup on cancellation, and worker availability for tool callbacks while waiting for a turn.\n\nGitOrigin-RevId: 47a492ffd089aeddbd993ab85f908d6f9e0b09f8",
+            "url": "https://github.com/openai/codex/commit/ae4859285d57dde0ee3cfaa99cf183c2f6ebc132"
+          },
+          {
+            "sha": "4c05f9af551902e9fd586e94262d0008e38b6e20",
+            "title": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)",
+            "message": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)\n\n## Why\n\nA turn may need information that only the host application can provide, such as which team owns a component. The application can now expose a lookup function to a specific thread and let Codex use the result during the turn.\n\n## What changed\n\nAdd `with_tools()` to the sync and async Python clients. Derive tool descriptions and input schemas from function docstrings and type annotations, validate arguments before calling the function, and keep exception details local.\n\nBind handlers to the thread and its App Server connection. Callers can rebind functions when resuming or forking a thread. Reject custom transports because a shared server could forward another client's calls to functions that run with the host application's permissions.\n\n## Testing\n\nAdd sync and async tool round trips and regression tests for argument validation, cancellation, replayed calls, and connection changes during a turn.\n\nGitOrigin-RevId: 8de1c97350f819422e5dfdb077147646e585f754",
+            "url": "https://github.com/openai/codex/commit/4c05f9af551902e9fd586e94262d0008e38b6e20"
+          },
+          {
+            "sha": "6da8517d46e7b2c73e585710650c0a9a772c3404",
+            "title": "Expose MCP server status in the Python SDK (#71140)",
+            "message": "Expose MCP server status in the Python SDK (#71140)\n\n## Why\n\nPython callers can now inspect configured MCP servers before running a turn.\nDiscovery may start servers and fetch tool catalogs, but it does not invoke\ntools or request a model response.\n\n## What changed\n\nAdd `mcp_server_status()` to `Codex` and `AsyncCodex`. Callers can page\nthrough global registrations or pass `thread_id` to inspect a running\nthread's configuration and connection states.\n\nReport authentication status, sorted tool names, standard capabilities,\nand whether tool discovery failed. Use `None` when the runtime omits\ncapabilities or discovery information. Omit URLs, tool schemas, free-form\nmetadata, and raw errors because they can contain credentials.\n\n## Testing\n\nAdd tests for thread-scoped pagination, sensitive data filtering, and\nrequest failures, including malformed UTF-8 responses.\n\nGitOrigin-RevId: 405dad43e205bdafeb606a06f82bcfcd534176a6",
+            "url": "https://github.com/openai/codex/commit/6da8517d46e7b2c73e585710650c0a9a772c3404"
+          },
+          {
+            "sha": "b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6",
+            "title": "Organize the Python SDK docs around common tasks (#71141)",
+            "message": "Organize the Python SDK docs around common tasks (#71141)\n\nAdd a guide index and walk readers through installing the SDK, starting a read-only conversation, and resuming it from another script.\n\nCover configuration, threads, turn control, inputs, structured output, and offline testing in dedicated guides. Explain how to check the installed SDK version and use `output_schema` when `output_type` is unavailable.\n\nGitOrigin-RevId: d360d1c3b09e105645978c687957d2b1d565dfb0",
+            "url": "https://github.com/openai/codex/commit/b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6"
+          },
+          {
+            "sha": "1febf8ac6c58811497013493c99c1983bc0ab2e7",
+            "title": "Let TypeScript SDK clients browse and rename saved threads (#71143)",
+            "message": "Let TypeScript SDK clients browse and rename saved threads (#71143)\n\nClients can now find a saved conversation, inspect its messages, and\nrename it without resuming the thread or starting a new turn.\n\n## What changed\n\n- Add `Codex.listThreads()` to page through saved threads and filter by\n  working directory or search term. Use `Codex.readThread()` to fetch\n  a single thread's metadata.\n- Add `Codex.listThreadTurns()` to page through turns with user and\n  assistant text in message order. Omit attachments, tool calls,\n  reasoning, and hidden or moderated answers.\n- Add `Codex.renameThread()` to change a saved thread's title.\n\nUse the local App Server to check that a thread appears in the current\nlogin's non-archived history before reading or renaming it. Document\nthe visibility limits for older threads and API-key logins, and include\na runnable sample for Codex CLI 0.179.0 or later.\n\n## Testing\n\nAdd tests for pagination, renaming without another turn, missing\nthreads, invalid titles, and login policy enforcement.\n\nGitOrigin-RevId: 4dd3f984833fe188b5a408df97ddc5802b204a48",
+            "url": "https://github.com/openai/codex/commit/1febf8ac6c58811497013493c99c1983bc0ab2e7"
+          },
+          {
+            "sha": "b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e",
+            "title": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)",
+            "message": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)\n\nGitOrigin-RevId: 3640495cff991cb216353544ec86dc7941a019f1",
+            "url": "https://github.com/openai/codex/commit/b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e"
+          },
+          {
+            "sha": "ee870da581849471f939ae2f7ee3a6681c66bc34",
+            "title": "Release 0.181.0-alpha.30",
+            "message": "Release 0.181.0-alpha.30",
+            "url": "https://github.com/openai/codex/commit/ee870da581849471f939ae2f7ee3a6681c66bc34"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.29",
+          "head": "rust-v0.181.0-alpha.30",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.29...rust-v0.181.0-alpha.30",
+          "status": "diverged",
+          "total": 19,
+          "behind": 1,
+          "complete": true,
+          "fetched": 19
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.29",
+      "at": "2026-12-27T10:03:08.000Z",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
+      "text": "0.181.0-alpha.29. Release 0.181.0-alpha.29",
+      "kind": "release",
+      "status": "post",
+      "author": "Codex Releases",
+      "hasAnnouncement": true,
+      "tags": [
+        "release"
+      ],
+      "origin": "direct-official",
+      "prerelease": true
     }
   ],
   "sources": {
@@ -31549,7 +31716,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
+      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
       "error": null,
       "count": 150
     },
@@ -31558,7 +31725,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
+      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
       "error": null,
       "count": 10
     },
@@ -31567,7 +31734,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-27T08:41:51.139Z",
+      "lastSuccessAt": "2026-12-27T15:44:25.387Z",
       "error": null,
       "count": 25
     }
@@ -120998,6 +121165,325 @@
           "behind": 1,
           "complete": true,
           "fetched": 18
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.30:2026-12-27T15:44:25.814Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T15:44:25.814Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.30",
+        "at": "2026-12-27T14:23:32.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+        "text": "0.181.0-alpha.30. Release 0.181.0-alpha.30",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.30",
+          "title": "0.181.0-alpha.30",
+          "body": "Release 0.181.0-alpha.30\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-27T15:44:25.818Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+          "publishedAt": "2026-12-27T14:15:45Z",
+          "commits": [
+            {
+              "sha": "6c71cc93ad51056ecef27fb73830c42e3c1f3a37",
+              "title": "Add file checkpoints to the TypeScript SDK (#71114)",
+              "message": "Add file checkpoints to the TypeScript SDK (#71114)\n\n## Why\n\nA file may already contain uncommitted edits when a local turn starts.\nUndoing the turn should preserve those drafts and leave the Git index\nand conversation history untouched.\n\n## What changed\n\nAdd `runWithFileCheckpoint` to snapshot selected files directly under the\nworking directory in memory before and after one local turn. The checkpoint\ntracks net edits reported by successful `file_change` items from the parent\nturn. It excludes changes made solely by shell commands or child agents.\n\nUse `preview()` to inspect before and after bytes or conflicts. `restore()`\nrechecks each path so edits made after preview are preserved. It skips\nconflicts and restores independent files once.\n\n## Testing\n\nAdd tests for restoring drafts, preserving later edits, detecting moves\nand file replacements, and retrying after an interrupted write.\n\nGitOrigin-RevId: 9d92db0d533501f3dbed754fb92b2fea997c2ec3",
+              "url": "https://github.com/openai/codex/commit/6c71cc93ad51056ecef27fb73830c42e3c1f3a37"
+            },
+            {
+              "sha": "0236e34abfe07107e3b4eca86d969f33c2d92988",
+              "title": "Add per-connection MCP controls to the TypeScript SDK (#71115)",
+              "message": "Add per-connection MCP controls to the TypeScript SDK (#71115)\n\n## Why\n\nApps that host an MCP relay may need to replace one upstream connection\nduring an active turn while keeping the relay URL, tool list, and other\nconnections unchanged.\n\n## What changed\n\nExport `ManagedMcpServer` to let apps enable, reconnect, or disable one\nupstream client. Reconnecting or disabling immediately rejects new tool\ncalls and waits for in-flight calls to settle before closing the client.\nThe controller never replays calls.\n\n## Testing\n\nAdd tests for connection isolation and recovery from failed connections\nand closes. A relay test verifies that calls during the same turn reach\nthe replacement client through the original endpoint.\n\nGitOrigin-RevId: c2c7049e33520fad3cfd7f693688f40fa31b4f91",
+              "url": "https://github.com/openai/codex/commit/0236e34abfe07107e3b4eca86d969f33c2d92988"
+            },
+            {
+              "sha": "56f2d1769103778f55a1b796959c6aca2052f731",
+              "title": "Estimate per-turn token costs by model in the Python SDK (#71116)",
+              "message": "Estimate per-turn token costs by model in the Python SDK (#71116)\n\n## Why\n\n`TurnResult.usage` covers the whole thread, and child turns can be absent from the parent stream. That makes it hard to estimate the cost of a single turn and its child work.\n\n## What changed\n\nAdd `openai_codex.costs.track_costs` for synchronous and asynchronous clients. It observes existing notifications and responses on one connection without sending extra requests.\n\nUse `CostTracker.estimate` with caller-supplied rates to get USD estimates by model for a turn and its linked children. The estimate reports coverage and flags incomplete usage, missing model information, and missing rates.\n\n## Testing\n\nAdd tests for child events arriving before parent events, reused agents, restored usage snapshots, model reroutes, and client restarts.\n\nGitOrigin-RevId: ecea7de1a82715cd52c80e510531cfcc27239d7d",
+              "url": "https://github.com/openai/codex/commit/56f2d1769103778f55a1b796959c6aca2052f731"
+            },
+            {
+              "sha": "9e3eebc427355eade47c0e085b0c0362dde83010",
+              "title": "Allow one local repair of structured output in the Python SDK (#71117)",
+              "message": "Allow one local repair of structured output in the Python SDK (#71117)\n\n## Why\n\nA Markdown code fence can cause otherwise valid JSON to fail validation. Callers who know how to remove the fence can recover the result without repeating the turn or its tool calls.\n\n## What changed\n\nAdd `OutputParseError.repair()` to both Python clients. A synchronous callback receives the original response and validation error and returns replacement JSON. The SDK validates it against the same Pydantic model using the original strict rules.\n\nOnly `parsed` reflects the correction. If the single repair attempt fails, the SDK preserves the original result and validation error and exposes the new exception through `repair_error`.\n\n## Testing\n\nCover strict validation, the one-attempt limit, and error preservation. An app-server test verifies that repair keeps the run to one turn and one tool call.\n\nGitOrigin-RevId: db86cfcd3e17a9c7539850658f5d9589e73fa158",
+              "url": "https://github.com/openai/codex/commit/9e3eebc427355eade47c0e085b0c0362dde83010"
+            },
+            {
+              "sha": "3ced933537fbc85f0e238b77af12d84e99d126b2",
+              "title": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)",
+              "message": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)\n\n## Why\n\nThe SDK sends local images first and joins text entries into one prompt. This can separate labels like “Before” and “After” from the images they describe.\n\n## What changed\n\nPass `{ preserveInputOrder: true }` to `run()` or `runStreamed()` to send each text and image entry as a separate part in array order in the `turn/start` request. Queued context comes first, with one text part per entry. Turns that omit the option keep the existing behavior.\n\n## Testing\n\nAdd tests for mixed text and image input in both run modes, default ordering on subsequent turns, and rejection of images with `isolatedDynamicTools`.\n\nGitOrigin-RevId: 28290803bb32c41838e3201b5160e2651ba13844",
+              "url": "https://github.com/openai/codex/commit/3ced933537fbc85f0e238b77af12d84e99d126b2"
+            },
+            {
+              "sha": "1615ee78a49612ec85ddc510eab56e1b49ef7ba4",
+              "title": "Add thread archiving and restoration to the TypeScript SDK (#71123)",
+              "message": "Add thread archiving and restoration to the TypeScript SDK (#71123)\n\n## What changed\n\nUse `codex.archiveThread(id)` to archive a saved thread while preserving its conversation history. Call `codex.unarchiveThread(id)` to restore it, then resume it with the original UUID.\n\nBoth methods require a saved thread UUID and reject session names. Close the last thread handle before archiving. The SDK rejects the request if it still holds an App Server open for that thread.\n\n## Testing\n\nAdd tests that restore a thread and verify its conversation history, check that an open Code Mode handle blocks archiving, and cover invalid IDs and App Server failures.\n\nGitOrigin-RevId: 18db306092be8122112ebd9b09ed5ca0a4a9884f",
+              "url": "https://github.com/openai/codex/commit/1615ee78a49612ec85ddc510eab56e1b49ef7ba4"
+            },
+            {
+              "sha": "6bbeeb05832a809271804c9403738e9913913785",
+              "title": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)",
+              "message": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)\n\n## Why\n\nWhen plugins declare the same MCP server name, the CLI can skip an invalid command or URL and select a later server. Checking the wrong declaration can expose a matching `CODEX_API_KEY` unnecessarily or withhold it from a server that needs it. Bedrock can also run an AWS credential refresh that the SDK previously overlooked.\n\n## What changed\n\n- Give root Agent Plugin manifests precedence over legacy declarations. Let the CLI resolve competing servers and confirm which environment variables the active stdio server can receive. Respect project settings when a plugin is enabled globally.\n- Account for `aws.auth_refresh` when Bedrock can run the `aws` command. Ignore that setting for other providers.\n\n## Testing\n\nAdd unit tests for provider credential helpers and plugin environment grants, plus CLI integration cases for competing HTTP and stdio servers, disabled servers, and remote plugins.\n\nGitOrigin-RevId: fb7f7ac1bac0b0b716aca1abf4b3b6d8c240bc48",
+              "url": "https://github.com/openai/codex/commit/6bbeeb05832a809271804c9403738e9913913785"
+            },
+            {
+              "sha": "514843143e3dfc031bb0ab17840b95099060083b",
+              "title": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)",
+              "message": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)\n\nLegacy MCP servers advertise a separate POST endpoint over an SSE stream.\nUse `legacyMcpSse` under `config.mcp_servers` to connect to one of these\nservers without changing the transports used by other servers.\n\nThe SDK bundles a Node.js relay that bridges stdio to SSE and HTTP POST.\nIt requires a same-origin POST endpoint, refuses redirects, and can read\na bearer token from the CLI environment. It retries transient startup\nfailures twice and never replays a POST.\n\nIntegration tests cover a CLI tool call after a startup disconnect,\ncancellation during a pending POST, cleanup on EOF, proxy bypass, and\nthe timeout for an unacknowledged POST.\n\nGitOrigin-RevId: 39bc84fa85f410a3d429a3242926a4e160559ceb",
+              "url": "https://github.com/openai/codex/commit/514843143e3dfc031bb0ab17840b95099060083b"
+            },
+            {
+              "sha": "f4cdf3492036193a59baa0f91a5fd5903ead706b",
+              "title": "Let Python SDK callers add context without starting a turn (#71130)",
+              "message": "Let Python SDK callers add context without starting a turn (#71130)\n\n## Why\n\nApplications may receive information such as build results between turns and want Codex to use it on the next turn without requesting an immediate response.\n\n## What changed\n\nAdd `add_context(text)` to `Thread` and `AsyncThread`. It appends nonblank text to an idle thread's model history as tool output named `add_context`. The text has lower authority than user and developer instructions and creates no visible turn.\n\nAppending context during an active turn can trigger another model request. Track active turns even after their handles are released, and serialize the idle check and append with turn starts on the same client.\n\n## Testing\n\nAdd tests for context ordering, persistence across resume, input validation, injection errors, and rejection before the runtime reports a turn as active.\n\nGitOrigin-RevId: 94be0914083833a5da7c99f5bb9d5ce8b2a7baf1",
+              "url": "https://github.com/openai/codex/commit/f4cdf3492036193a59baa0f91a5fd5903ead706b"
+            },
+            {
+              "sha": "7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4",
+              "title": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)",
+              "message": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)\n\n## Why\n\nWith `outputSchema` alone, callers still have to decode and validate `turn.finalResponse` to get a typed value.\n\n## What changed\n\nPass `parseOutput` alongside `outputSchema` to `Thread.run()` to validate decoded JSON. The SDK infers the result type from the callback and returns the value or error in `turn.output`, preserving the original `turn.finalResponse`.\n\nIf decoding or validation fails, an optional `repairOutput` callback can supply replacement JSON once. The SDK decodes and validates it without rerunning the turn or its tools. If repair fails, `turn.output` retains both errors.\n\nGitOrigin-RevId: 61c1192a0731d11024f644745d197c46dde35e38",
+              "url": "https://github.com/openai/codex/commit/7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4"
+            },
+            {
+              "sha": "53d1d4c861866c19919afda06dc675c970695e90",
+              "title": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)",
+              "message": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)\n\n## Why\n\nMCP tools can ask users for information while they run. The SDK previously\ncancelled these prompts, so applications could not pass answers back to the\ntool.\n\n## What changed\n\nAdd a per-turn `onMcpElicitation` handler to `run()` and `runStreamed()` for\nforms and HTTPS URL prompts. Codex applies its approval policy first. The\nhandler receives an `AbortSignal` so the application can dismiss the prompt\nwhen Codex withdraws it or the turn ends.\n\nValidate form answers against the requested schema and send only declared\nfields. Accept URL prompts without sending content or opening the link.\nCancel prompts when the handler is absent, throws, or returns an invalid\nanswer.\n\n## Testing\n\nAdd an App Server integration test that answers MCP prompts and verifies\nthat resumed threads require a fresh handler. Cover invalid replies,\nrequest ID reuse, and cancellation when a stream closes.\n\nGitOrigin-RevId: 445fb31586dfcc8322d66aed6e0724ea02959f0f",
+              "url": "https://github.com/openai/codex/commit/53d1d4c861866c19919afda06dc675c970695e90"
+            },
+            {
+              "sha": "9867be857f304159ecbc8360084f518e31e87372",
+              "title": "Add bounded local file reads to the TypeScript SDK (#71134)",
+              "message": "Add bounded local file reads to the TypeScript SDK (#71134)\n\n## Why\n\nWhen a turn supplies a path to an artifact, the app needs to control which workspace to read from and how many bytes to accept.\n\n## What changed\n\nExport `readLocalFile()` and `ReadLocalFileOptions`. Callers provide a relative path, an absolute workspace `root`, and a `maxBytes` limit. The helper returns a `Uint8Array` by default or strictly decoded text with `encoding: \"utf8\"`. It rejects oversized files, parent references, symbolic links, and files with multiple hard links.\n\nDocument host permissions and include a usage sample. Reads run outside the thread sandbox, and path checks cannot rule out concurrent directory swaps. Use the helper only in app-controlled workspaces.\n\n## Testing\n\nAdd tests for byte limits, malformed UTF-8, link handling, file substitution during open, and file growth during reads.\n\nGitOrigin-RevId: 337d46ef109c946ce0ea0b4ec00915b45b41b357",
+              "url": "https://github.com/openai/codex/commit/9867be857f304159ecbc8360084f518e31e87372"
+            },
+            {
+              "sha": "ae4859285d57dde0ee3cfaa99cf183c2f6ebc132",
+              "title": "Reset the Python SDK's async client thread pools after fork (#71138)",
+              "message": "Reset the Python SDK's async client thread pools after fork (#71138)\n\n## Why\n\nA forked child inherits the thread pools but loses their worker threads. If the parent has already started a worker, the child can queue work for a missing worker and hang when starting a text stream.\n\n## What changed\n\nUse `os.register_at_fork` where available to recreate the client startup, shutdown, and turn startup pools in the child.\n\n## Testing\n\nAdd a regression test that runs `stream_text` in the parent before forking and verifies that a stream completes in the child. Additional tests cover connection isolation, subscription cleanup on cancellation, and worker availability for tool callbacks while waiting for a turn.\n\nGitOrigin-RevId: 47a492ffd089aeddbd993ab85f908d6f9e0b09f8",
+              "url": "https://github.com/openai/codex/commit/ae4859285d57dde0ee3cfaa99cf183c2f6ebc132"
+            },
+            {
+              "sha": "4c05f9af551902e9fd586e94262d0008e38b6e20",
+              "title": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)",
+              "message": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)\n\n## Why\n\nA turn may need information that only the host application can provide, such as which team owns a component. The application can now expose a lookup function to a specific thread and let Codex use the result during the turn.\n\n## What changed\n\nAdd `with_tools()` to the sync and async Python clients. Derive tool descriptions and input schemas from function docstrings and type annotations, validate arguments before calling the function, and keep exception details local.\n\nBind handlers to the thread and its App Server connection. Callers can rebind functions when resuming or forking a thread. Reject custom transports because a shared server could forward another client's calls to functions that run with the host application's permissions.\n\n## Testing\n\nAdd sync and async tool round trips and regression tests for argument validation, cancellation, replayed calls, and connection changes during a turn.\n\nGitOrigin-RevId: 8de1c97350f819422e5dfdb077147646e585f754",
+              "url": "https://github.com/openai/codex/commit/4c05f9af551902e9fd586e94262d0008e38b6e20"
+            },
+            {
+              "sha": "6da8517d46e7b2c73e585710650c0a9a772c3404",
+              "title": "Expose MCP server status in the Python SDK (#71140)",
+              "message": "Expose MCP server status in the Python SDK (#71140)\n\n## Why\n\nPython callers can now inspect configured MCP servers before running a turn.\nDiscovery may start servers and fetch tool catalogs, but it does not invoke\ntools or request a model response.\n\n## What changed\n\nAdd `mcp_server_status()` to `Codex` and `AsyncCodex`. Callers can page\nthrough global registrations or pass `thread_id` to inspect a running\nthread's configuration and connection states.\n\nReport authentication status, sorted tool names, standard capabilities,\nand whether tool discovery failed. Use `None` when the runtime omits\ncapabilities or discovery information. Omit URLs, tool schemas, free-form\nmetadata, and raw errors because they can contain credentials.\n\n## Testing\n\nAdd tests for thread-scoped pagination, sensitive data filtering, and\nrequest failures, including malformed UTF-8 responses.\n\nGitOrigin-RevId: 405dad43e205bdafeb606a06f82bcfcd534176a6",
+              "url": "https://github.com/openai/codex/commit/6da8517d46e7b2c73e585710650c0a9a772c3404"
+            },
+            {
+              "sha": "b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6",
+              "title": "Organize the Python SDK docs around common tasks (#71141)",
+              "message": "Organize the Python SDK docs around common tasks (#71141)\n\nAdd a guide index and walk readers through installing the SDK, starting a read-only conversation, and resuming it from another script.\n\nCover configuration, threads, turn control, inputs, structured output, and offline testing in dedicated guides. Explain how to check the installed SDK version and use `output_schema` when `output_type` is unavailable.\n\nGitOrigin-RevId: d360d1c3b09e105645978c687957d2b1d565dfb0",
+              "url": "https://github.com/openai/codex/commit/b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6"
+            },
+            {
+              "sha": "1febf8ac6c58811497013493c99c1983bc0ab2e7",
+              "title": "Let TypeScript SDK clients browse and rename saved threads (#71143)",
+              "message": "Let TypeScript SDK clients browse and rename saved threads (#71143)\n\nClients can now find a saved conversation, inspect its messages, and\nrename it without resuming the thread or starting a new turn.\n\n## What changed\n\n- Add `Codex.listThreads()` to page through saved threads and filter by\n  working directory or search term. Use `Codex.readThread()` to fetch\n  a single thread's metadata.\n- Add `Codex.listThreadTurns()` to page through turns with user and\n  assistant text in message order. Omit attachments, tool calls,\n  reasoning, and hidden or moderated answers.\n- Add `Codex.renameThread()` to change a saved thread's title.\n\nUse the local App Server to check that a thread appears in the current\nlogin's non-archived history before reading or renaming it. Document\nthe visibility limits for older threads and API-key logins, and include\na runnable sample for Codex CLI 0.179.0 or later.\n\n## Testing\n\nAdd tests for pagination, renaming without another turn, missing\nthreads, invalid titles, and login policy enforcement.\n\nGitOrigin-RevId: 4dd3f984833fe188b5a408df97ddc5802b204a48",
+              "url": "https://github.com/openai/codex/commit/1febf8ac6c58811497013493c99c1983bc0ab2e7"
+            },
+            {
+              "sha": "b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e",
+              "title": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)",
+              "message": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)\n\nGitOrigin-RevId: 3640495cff991cb216353544ec86dc7941a019f1",
+              "url": "https://github.com/openai/codex/commit/b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e"
+            },
+            {
+              "sha": "ee870da581849471f939ae2f7ee3a6681c66bc34",
+              "title": "Release 0.181.0-alpha.30",
+              "message": "Release 0.181.0-alpha.30",
+              "url": "https://github.com/openai/codex/commit/ee870da581849471f939ae2f7ee3a6681c66bc34"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.29",
+            "head": "rust-v0.181.0-alpha.30",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.29...rust-v0.181.0-alpha.30",
+            "status": "diverged",
+            "total": 19,
+            "behind": 1,
+            "complete": true,
+            "fetched": 19
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.29:2026-12-27T15:44:25.814Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-27T15:44:25.814Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.29",
+        "at": "2026-12-27T10:03:08.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
+        "text": "0.181.0-alpha.29. Release 0.181.0-alpha.29",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.30:2026-12-27T15:44:25.814Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-27T15:44:25.814Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.30",
+        "title": "0.181.0-alpha.30",
+        "body": "Release 0.181.0-alpha.30\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-27T15:44:25.818Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+        "publishedAt": "2026-12-27T14:15:45Z",
+        "commits": [
+          {
+            "sha": "6c71cc93ad51056ecef27fb73830c42e3c1f3a37",
+            "title": "Add file checkpoints to the TypeScript SDK (#71114)",
+            "message": "Add file checkpoints to the TypeScript SDK (#71114)\n\n## Why\n\nA file may already contain uncommitted edits when a local turn starts.\nUndoing the turn should preserve those drafts and leave the Git index\nand conversation history untouched.\n\n## What changed\n\nAdd `runWithFileCheckpoint` to snapshot selected files directly under the\nworking directory in memory before and after one local turn. The checkpoint\ntracks net edits reported by successful `file_change` items from the parent\nturn. It excludes changes made solely by shell commands or child agents.\n\nUse `preview()` to inspect before and after bytes or conflicts. `restore()`\nrechecks each path so edits made after preview are preserved. It skips\nconflicts and restores independent files once.\n\n## Testing\n\nAdd tests for restoring drafts, preserving later edits, detecting moves\nand file replacements, and retrying after an interrupted write.\n\nGitOrigin-RevId: 9d92db0d533501f3dbed754fb92b2fea997c2ec3",
+            "url": "https://github.com/openai/codex/commit/6c71cc93ad51056ecef27fb73830c42e3c1f3a37"
+          },
+          {
+            "sha": "0236e34abfe07107e3b4eca86d969f33c2d92988",
+            "title": "Add per-connection MCP controls to the TypeScript SDK (#71115)",
+            "message": "Add per-connection MCP controls to the TypeScript SDK (#71115)\n\n## Why\n\nApps that host an MCP relay may need to replace one upstream connection\nduring an active turn while keeping the relay URL, tool list, and other\nconnections unchanged.\n\n## What changed\n\nExport `ManagedMcpServer` to let apps enable, reconnect, or disable one\nupstream client. Reconnecting or disabling immediately rejects new tool\ncalls and waits for in-flight calls to settle before closing the client.\nThe controller never replays calls.\n\n## Testing\n\nAdd tests for connection isolation and recovery from failed connections\nand closes. A relay test verifies that calls during the same turn reach\nthe replacement client through the original endpoint.\n\nGitOrigin-RevId: c2c7049e33520fad3cfd7f693688f40fa31b4f91",
+            "url": "https://github.com/openai/codex/commit/0236e34abfe07107e3b4eca86d969f33c2d92988"
+          },
+          {
+            "sha": "56f2d1769103778f55a1b796959c6aca2052f731",
+            "title": "Estimate per-turn token costs by model in the Python SDK (#71116)",
+            "message": "Estimate per-turn token costs by model in the Python SDK (#71116)\n\n## Why\n\n`TurnResult.usage` covers the whole thread, and child turns can be absent from the parent stream. That makes it hard to estimate the cost of a single turn and its child work.\n\n## What changed\n\nAdd `openai_codex.costs.track_costs` for synchronous and asynchronous clients. It observes existing notifications and responses on one connection without sending extra requests.\n\nUse `CostTracker.estimate` with caller-supplied rates to get USD estimates by model for a turn and its linked children. The estimate reports coverage and flags incomplete usage, missing model information, and missing rates.\n\n## Testing\n\nAdd tests for child events arriving before parent events, reused agents, restored usage snapshots, model reroutes, and client restarts.\n\nGitOrigin-RevId: ecea7de1a82715cd52c80e510531cfcc27239d7d",
+            "url": "https://github.com/openai/codex/commit/56f2d1769103778f55a1b796959c6aca2052f731"
+          },
+          {
+            "sha": "9e3eebc427355eade47c0e085b0c0362dde83010",
+            "title": "Allow one local repair of structured output in the Python SDK (#71117)",
+            "message": "Allow one local repair of structured output in the Python SDK (#71117)\n\n## Why\n\nA Markdown code fence can cause otherwise valid JSON to fail validation. Callers who know how to remove the fence can recover the result without repeating the turn or its tool calls.\n\n## What changed\n\nAdd `OutputParseError.repair()` to both Python clients. A synchronous callback receives the original response and validation error and returns replacement JSON. The SDK validates it against the same Pydantic model using the original strict rules.\n\nOnly `parsed` reflects the correction. If the single repair attempt fails, the SDK preserves the original result and validation error and exposes the new exception through `repair_error`.\n\n## Testing\n\nCover strict validation, the one-attempt limit, and error preservation. An app-server test verifies that repair keeps the run to one turn and one tool call.\n\nGitOrigin-RevId: db86cfcd3e17a9c7539850658f5d9589e73fa158",
+            "url": "https://github.com/openai/codex/commit/9e3eebc427355eade47c0e085b0c0362dde83010"
+          },
+          {
+            "sha": "3ced933537fbc85f0e238b77af12d84e99d126b2",
+            "title": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)",
+            "message": "Add a per-turn option to preserve input order in the TypeScript SDK (#71122)\n\n## Why\n\nThe SDK sends local images first and joins text entries into one prompt. This can separate labels like “Before” and “After” from the images they describe.\n\n## What changed\n\nPass `{ preserveInputOrder: true }` to `run()` or `runStreamed()` to send each text and image entry as a separate part in array order in the `turn/start` request. Queued context comes first, with one text part per entry. Turns that omit the option keep the existing behavior.\n\n## Testing\n\nAdd tests for mixed text and image input in both run modes, default ordering on subsequent turns, and rejection of images with `isolatedDynamicTools`.\n\nGitOrigin-RevId: 28290803bb32c41838e3201b5160e2651ba13844",
+            "url": "https://github.com/openai/codex/commit/3ced933537fbc85f0e238b77af12d84e99d126b2"
+          },
+          {
+            "sha": "1615ee78a49612ec85ddc510eab56e1b49ef7ba4",
+            "title": "Add thread archiving and restoration to the TypeScript SDK (#71123)",
+            "message": "Add thread archiving and restoration to the TypeScript SDK (#71123)\n\n## What changed\n\nUse `codex.archiveThread(id)` to archive a saved thread while preserving its conversation history. Call `codex.unarchiveThread(id)` to restore it, then resume it with the original UUID.\n\nBoth methods require a saved thread UUID and reject session names. Close the last thread handle before archiving. The SDK rejects the request if it still holds an App Server open for that thread.\n\n## Testing\n\nAdd tests that restore a thread and verify its conversation history, check that an open Code Mode handle blocks archiving, and cover invalid IDs and App Server failures.\n\nGitOrigin-RevId: 18db306092be8122112ebd9b09ed5ca0a4a9884f",
+            "url": "https://github.com/openai/codex/commit/1615ee78a49612ec85ddc510eab56e1b49ef7ba4"
+          },
+          {
+            "sha": "6bbeeb05832a809271804c9403738e9913913785",
+            "title": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)",
+            "message": "Align TypeScript SDK API key handling with Agent Plugins and Bedrock (#71124)\n\n## Why\n\nWhen plugins declare the same MCP server name, the CLI can skip an invalid command or URL and select a later server. Checking the wrong declaration can expose a matching `CODEX_API_KEY` unnecessarily or withhold it from a server that needs it. Bedrock can also run an AWS credential refresh that the SDK previously overlooked.\n\n## What changed\n\n- Give root Agent Plugin manifests precedence over legacy declarations. Let the CLI resolve competing servers and confirm which environment variables the active stdio server can receive. Respect project settings when a plugin is enabled globally.\n- Account for `aws.auth_refresh` when Bedrock can run the `aws` command. Ignore that setting for other providers.\n\n## Testing\n\nAdd unit tests for provider credential helpers and plugin environment grants, plus CLI integration cases for competing HTTP and stdio servers, disabled servers, and remote plugins.\n\nGitOrigin-RevId: fb7f7ac1bac0b0b716aca1abf4b3b6d8c240bc48",
+            "url": "https://github.com/openai/codex/commit/6bbeeb05832a809271804c9403738e9913913785"
+          },
+          {
+            "sha": "514843143e3dfc031bb0ab17840b95099060083b",
+            "title": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)",
+            "message": "Support legacy MCP servers over SSE in the TypeScript SDK (#71125)\n\nLegacy MCP servers advertise a separate POST endpoint over an SSE stream.\nUse `legacyMcpSse` under `config.mcp_servers` to connect to one of these\nservers without changing the transports used by other servers.\n\nThe SDK bundles a Node.js relay that bridges stdio to SSE and HTTP POST.\nIt requires a same-origin POST endpoint, refuses redirects, and can read\na bearer token from the CLI environment. It retries transient startup\nfailures twice and never replays a POST.\n\nIntegration tests cover a CLI tool call after a startup disconnect,\ncancellation during a pending POST, cleanup on EOF, proxy bypass, and\nthe timeout for an unacknowledged POST.\n\nGitOrigin-RevId: 39bc84fa85f410a3d429a3242926a4e160559ceb",
+            "url": "https://github.com/openai/codex/commit/514843143e3dfc031bb0ab17840b95099060083b"
+          },
+          {
+            "sha": "f4cdf3492036193a59baa0f91a5fd5903ead706b",
+            "title": "Let Python SDK callers add context without starting a turn (#71130)",
+            "message": "Let Python SDK callers add context without starting a turn (#71130)\n\n## Why\n\nApplications may receive information such as build results between turns and want Codex to use it on the next turn without requesting an immediate response.\n\n## What changed\n\nAdd `add_context(text)` to `Thread` and `AsyncThread`. It appends nonblank text to an idle thread's model history as tool output named `add_context`. The text has lower authority than user and developer instructions and creates no visible turn.\n\nAppending context during an active turn can trigger another model request. Track active turns even after their handles are released, and serialize the idle check and append with turn starts on the same client.\n\n## Testing\n\nAdd tests for context ordering, persistence across resume, input validation, injection errors, and rejection before the runtime reports a turn as active.\n\nGitOrigin-RevId: 94be0914083833a5da7c99f5bb9d5ce8b2a7baf1",
+            "url": "https://github.com/openai/codex/commit/f4cdf3492036193a59baa0f91a5fd5903ead706b"
+          },
+          {
+            "sha": "7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4",
+            "title": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)",
+            "message": "Add typed structured output and optional repair to TypeScript SDK runs (#71131)\n\n## Why\n\nWith `outputSchema` alone, callers still have to decode and validate `turn.finalResponse` to get a typed value.\n\n## What changed\n\nPass `parseOutput` alongside `outputSchema` to `Thread.run()` to validate decoded JSON. The SDK infers the result type from the callback and returns the value or error in `turn.output`, preserving the original `turn.finalResponse`.\n\nIf decoding or validation fails, an optional `repairOutput` callback can supply replacement JSON once. The SDK decodes and validates it without rerunning the turn or its tools. If repair fails, `turn.output` retains both errors.\n\nGitOrigin-RevId: 61c1192a0731d11024f644745d197c46dde35e38",
+            "url": "https://github.com/openai/codex/commit/7cff95a6cc35b42dfdb1a3a5a4b7d73ac8a6aee4"
+          },
+          {
+            "sha": "53d1d4c861866c19919afda06dc675c970695e90",
+            "title": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)",
+            "message": "Let TypeScript SDK callers answer MCP elicitation requests (#71133)\n\n## Why\n\nMCP tools can ask users for information while they run. The SDK previously\ncancelled these prompts, so applications could not pass answers back to the\ntool.\n\n## What changed\n\nAdd a per-turn `onMcpElicitation` handler to `run()` and `runStreamed()` for\nforms and HTTPS URL prompts. Codex applies its approval policy first. The\nhandler receives an `AbortSignal` so the application can dismiss the prompt\nwhen Codex withdraws it or the turn ends.\n\nValidate form answers against the requested schema and send only declared\nfields. Accept URL prompts without sending content or opening the link.\nCancel prompts when the handler is absent, throws, or returns an invalid\nanswer.\n\n## Testing\n\nAdd an App Server integration test that answers MCP prompts and verifies\nthat resumed threads require a fresh handler. Cover invalid replies,\nrequest ID reuse, and cancellation when a stream closes.\n\nGitOrigin-RevId: 445fb31586dfcc8322d66aed6e0724ea02959f0f",
+            "url": "https://github.com/openai/codex/commit/53d1d4c861866c19919afda06dc675c970695e90"
+          },
+          {
+            "sha": "9867be857f304159ecbc8360084f518e31e87372",
+            "title": "Add bounded local file reads to the TypeScript SDK (#71134)",
+            "message": "Add bounded local file reads to the TypeScript SDK (#71134)\n\n## Why\n\nWhen a turn supplies a path to an artifact, the app needs to control which workspace to read from and how many bytes to accept.\n\n## What changed\n\nExport `readLocalFile()` and `ReadLocalFileOptions`. Callers provide a relative path, an absolute workspace `root`, and a `maxBytes` limit. The helper returns a `Uint8Array` by default or strictly decoded text with `encoding: \"utf8\"`. It rejects oversized files, parent references, symbolic links, and files with multiple hard links.\n\nDocument host permissions and include a usage sample. Reads run outside the thread sandbox, and path checks cannot rule out concurrent directory swaps. Use the helper only in app-controlled workspaces.\n\n## Testing\n\nAdd tests for byte limits, malformed UTF-8, link handling, file substitution during open, and file growth during reads.\n\nGitOrigin-RevId: 337d46ef109c946ce0ea0b4ec00915b45b41b357",
+            "url": "https://github.com/openai/codex/commit/9867be857f304159ecbc8360084f518e31e87372"
+          },
+          {
+            "sha": "ae4859285d57dde0ee3cfaa99cf183c2f6ebc132",
+            "title": "Reset the Python SDK's async client thread pools after fork (#71138)",
+            "message": "Reset the Python SDK's async client thread pools after fork (#71138)\n\n## Why\n\nA forked child inherits the thread pools but loses their worker threads. If the parent has already started a worker, the child can queue work for a missing worker and hang when starting a text stream.\n\n## What changed\n\nUse `os.register_at_fork` where available to recreate the client startup, shutdown, and turn startup pools in the child.\n\n## Testing\n\nAdd a regression test that runs `stream_text` in the parent before forking and verifies that a stream completes in the child. Additional tests cover connection isolation, subscription cleanup on cancellation, and worker availability for tool callbacks while waiting for a turn.\n\nGitOrigin-RevId: 47a492ffd089aeddbd993ab85f908d6f9e0b09f8",
+            "url": "https://github.com/openai/codex/commit/ae4859285d57dde0ee3cfaa99cf183c2f6ebc132"
+          },
+          {
+            "sha": "4c05f9af551902e9fd586e94262d0008e38b6e20",
+            "title": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)",
+            "message": "Let Codex call Python functions as thread-scoped tools in the SDK (#71139)\n\n## Why\n\nA turn may need information that only the host application can provide, such as which team owns a component. The application can now expose a lookup function to a specific thread and let Codex use the result during the turn.\n\n## What changed\n\nAdd `with_tools()` to the sync and async Python clients. Derive tool descriptions and input schemas from function docstrings and type annotations, validate arguments before calling the function, and keep exception details local.\n\nBind handlers to the thread and its App Server connection. Callers can rebind functions when resuming or forking a thread. Reject custom transports because a shared server could forward another client's calls to functions that run with the host application's permissions.\n\n## Testing\n\nAdd sync and async tool round trips and regression tests for argument validation, cancellation, replayed calls, and connection changes during a turn.\n\nGitOrigin-RevId: 8de1c97350f819422e5dfdb077147646e585f754",
+            "url": "https://github.com/openai/codex/commit/4c05f9af551902e9fd586e94262d0008e38b6e20"
+          },
+          {
+            "sha": "6da8517d46e7b2c73e585710650c0a9a772c3404",
+            "title": "Expose MCP server status in the Python SDK (#71140)",
+            "message": "Expose MCP server status in the Python SDK (#71140)\n\n## Why\n\nPython callers can now inspect configured MCP servers before running a turn.\nDiscovery may start servers and fetch tool catalogs, but it does not invoke\ntools or request a model response.\n\n## What changed\n\nAdd `mcp_server_status()` to `Codex` and `AsyncCodex`. Callers can page\nthrough global registrations or pass `thread_id` to inspect a running\nthread's configuration and connection states.\n\nReport authentication status, sorted tool names, standard capabilities,\nand whether tool discovery failed. Use `None` when the runtime omits\ncapabilities or discovery information. Omit URLs, tool schemas, free-form\nmetadata, and raw errors because they can contain credentials.\n\n## Testing\n\nAdd tests for thread-scoped pagination, sensitive data filtering, and\nrequest failures, including malformed UTF-8 responses.\n\nGitOrigin-RevId: 405dad43e205bdafeb606a06f82bcfcd534176a6",
+            "url": "https://github.com/openai/codex/commit/6da8517d46e7b2c73e585710650c0a9a772c3404"
+          },
+          {
+            "sha": "b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6",
+            "title": "Organize the Python SDK docs around common tasks (#71141)",
+            "message": "Organize the Python SDK docs around common tasks (#71141)\n\nAdd a guide index and walk readers through installing the SDK, starting a read-only conversation, and resuming it from another script.\n\nCover configuration, threads, turn control, inputs, structured output, and offline testing in dedicated guides. Explain how to check the installed SDK version and use `output_schema` when `output_type` is unavailable.\n\nGitOrigin-RevId: d360d1c3b09e105645978c687957d2b1d565dfb0",
+            "url": "https://github.com/openai/codex/commit/b2dd19ddda3920ea212b578c8f6fbffcc5d86fa6"
+          },
+          {
+            "sha": "1febf8ac6c58811497013493c99c1983bc0ab2e7",
+            "title": "Let TypeScript SDK clients browse and rename saved threads (#71143)",
+            "message": "Let TypeScript SDK clients browse and rename saved threads (#71143)\n\nClients can now find a saved conversation, inspect its messages, and\nrename it without resuming the thread or starting a new turn.\n\n## What changed\n\n- Add `Codex.listThreads()` to page through saved threads and filter by\n  working directory or search term. Use `Codex.readThread()` to fetch\n  a single thread's metadata.\n- Add `Codex.listThreadTurns()` to page through turns with user and\n  assistant text in message order. Omit attachments, tool calls,\n  reasoning, and hidden or moderated answers.\n- Add `Codex.renameThread()` to change a saved thread's title.\n\nUse the local App Server to check that a thread appears in the current\nlogin's non-archived history before reading or renaming it. Document\nthe visibility limits for older threads and API-key logins, and include\na runnable sample for Codex CLI 0.179.0 or later.\n\n## Testing\n\nAdd tests for pagination, renaming without another turn, missing\nthreads, invalid titles, and login policy enforcement.\n\nGitOrigin-RevId: 4dd3f984833fe188b5a408df97ddc5802b204a48",
+            "url": "https://github.com/openai/codex/commit/1febf8ac6c58811497013493c99c1983bc0ab2e7"
+          },
+          {
+            "sha": "b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e",
+            "title": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)",
+            "message": "Avoid reporting unconfirmed usage resets as failures in the TUI (#71157)\n\nGitOrigin-RevId: 3640495cff991cb216353544ec86dc7941a019f1",
+            "url": "https://github.com/openai/codex/commit/b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e"
+          },
+          {
+            "sha": "ee870da581849471f939ae2f7ee3a6681c66bc34",
+            "title": "Release 0.181.0-alpha.30",
+            "message": "Release 0.181.0-alpha.30",
+            "url": "https://github.com/openai/codex/commit/ee870da581849471f939ae2f7ee3a6681c66bc34"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.29",
+          "head": "rust-v0.181.0-alpha.30",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.29...rust-v0.181.0-alpha.30",
+          "status": "diverged",
+          "total": 19,
+          "behind": 1,
+          "complete": true,
+          "fetched": 19
         },
         "comparisonError": null
       }
