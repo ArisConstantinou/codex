@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T20:12:11.020Z",
+  "generatedAt": "2026-12-28T00:01:58.858Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31711,9 +31711,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32",
-      "at": "2026-12-27T19:07:39.000Z",
+      "at": "2026-12-27T20:29:53.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
-      "text": "rust-v0.181.0-alpha.32. Release 0.181.0-alpha.32",
+      "text": "0.181.0-alpha.32. Release 0.181.0-alpha.32",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -31722,7 +31722,120 @@
         "release"
       ],
       "origin": "direct-official",
-      "prerelease": true
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.32",
+        "title": "0.181.0-alpha.32",
+        "body": "Release 0.181.0-alpha.32\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-28T00:01:58.867Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+        "publishedAt": "2026-12-27T20:21:22Z",
+        "commits": [
+          {
+            "sha": "b5899a303b6994aec88408efd5e768f6ba46fac2",
+            "title": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)",
+            "message": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)\n\n## Why\n\nPlugin MCP servers inherit the app server's working directory. Passing the physical checkout to `thread/start` alone can leave them running in the wrong directory.\n\n## What changed\n\nPass `--plugin-mcp-launch-cwd` for enabled local plugin stdio servers that inherit their working directory. Preserve explicit directories and Agent Plugin defaults. Keep the symlink in the thread's workspace roots so a fresh resume follows its current target.\n\nWhen comparing project configurations across nested symlinks, match the deepest verified path prefix first.\n\n## Testing\n\nExtend SDK tests to verify that servers start once in the physical checkout, follow a retargeted symlink on resume, and keep login-only API keys out of the app server environment.\n\nGitOrigin-RevId: 113ac796f89b07809db3de5ba476e7b5177a0632",
+            "url": "https://github.com/openai/codex/commit/b5899a303b6994aec88408efd5e768f6ba46fac2"
+          },
+          {
+            "sha": "c48627d7f9f2a0afbf4893471eee68e779e22efa",
+            "title": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)",
+            "message": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)\n\nA `turn/completed` handler can retry a failed turn before the stream yields\n`turn.failed`. Mark the completion notification as the final event when\n`onNotification` is set so the retry can reuse the retained writer.\n\nAdd a regression test that retries with a command still running, verifies\nthat the app server starts only once, and checks that the original stream\nstill yields `turn.failed` before throwing the provider error.\n\nGitOrigin-RevId: a8ac736df09428de3d1869ba589de672536d0914",
+            "url": "https://github.com/openai/codex/commit/c48627d7f9f2a0afbf4893471eee68e779e22efa"
+          },
+          {
+            "sha": "97ab8675be850fd299e309fa9350c6217e4187a3",
+            "title": "Stop buffering global notifications in high-level Python SDK clients (#71211)",
+            "message": "Stop buffering global notifications in high-level Python SDK clients (#71211)\n\n## Why\n\n`Codex` and `AsyncCodex` have no public reader for global notifications, so events such as `thread/status/changed` could accumulate in memory across turns.\n\n## What changed\n\nDisable the global queue for high-level clients, including after restarts and when using custom transports. Continue delivering notifications to turn subscribers. Low-level clients still buffer global notifications until callers read them with `next_notification()`.\n\n## Testing\n\nAdd regression tests that use weak references to verify that high-level clients release notification payloads. Check that low-level clients deliver events queued before the first read in order before reporting transport closure.\n\nGitOrigin-RevId: f12a9311aff0e2b353f53d0457f571a563d82cdf",
+            "url": "https://github.com/openai/codex/commit/97ab8675be850fd299e309fa9350c6217e4187a3"
+          },
+          {
+            "sha": "19455813f987646687bbbffba920b0b2a2cc4ba6",
+            "title": "Wait for local shutdown before restarting `AsyncCodex` (#71212)",
+            "message": "Wait for local shutdown before restarting `AsyncCodex` (#71212)\n\n## Why\n\nCancelling `AsyncCodex.close()` could let a new session start while the previous App Server process was still shutting down. If the shutdown executor rejected the work, the client could also lose its reference to a live session.\n\n## What changed\n\nReserve a shutdown worker before detaching the session. Make repeated calls to `close()` and new initialization attempts wait for local cleanup, including any child process that finishes launching during shutdown. Propagate cancellation once cleanup finishes.\n\nLet turn handles read buffered results from closed subscriptions without restarting the client.\n\n## Testing\n\nAdd Python SDK regression tests for cancelled and repeated shutdown, late child processes, worker startup failures, and turn handles that outlive their connection.\n\nGitOrigin-RevId: 3894da534c3aaf453009096aea31b0acc9fa8476",
+            "url": "https://github.com/openai/codex/commit/19455813f987646687bbbffba920b0b2a2cc4ba6"
+          },
+          {
+            "sha": "8d7785d4753f983354aa52f0910cf7e10515f876",
+            "title": "Resume unloaded threads on the first turn after unarchive in Python (#71215)",
+            "message": "Resume unloaded threads on the first turn after unarchive in Python (#71215)\n\n## Why\n\nUnarchiving a thread can leave it unloaded. Callers need to resume it to start a turn, but resuming can also restart a saved goal before the caller has set permissions for that turn.\n\n## What changed\n\nIn both `Codex` and `AsyncCodex`, callers can use `turn()` or `run()` directly on the thread returned by `thread_unarchive()`. Reading saved turns leaves the thread unloaded.\n\nBefore the first turn, recheck whether the thread still needs to be resumed so an explicit resume takes precedence. Pass the turn's `cwd`, `sandbox`, and `approval_mode` to the automatic resume so they apply as soon as a saved goal continues.\n\n## Testing\n\nExtend synchronous and asynchronous app-server lifecycle tests to start a turn after unarchiving and verify the assistant's response.\n\nGitOrigin-RevId: aa869ddb56395fbb14342f1ddaeb517400bcf0b2",
+            "url": "https://github.com/openai/codex/commit/8d7785d4753f983354aa52f0910cf7e10515f876"
+          },
+          {
+            "sha": "9e7ae8456a033f0850f6684b8007642e56185d72",
+            "title": "Fix final response selection after retries in the TypeScript SDK (#71217)",
+            "message": "Fix final response selection after retries in the TypeScript SDK (#71217)\n\n`Thread.run()` could return a stale `finalResponse` when an earlier\n`final_answer` took precedence over a retry's unphased answer.\n\nAfter a reported retry, keep the previous answer until a replacement\narrives so progress updates alone cannot erase it. For silent WebSocket\nretries, prefer the last nonblank unphased message when it matches the\nanswer selected in the turn summary.\n\nAdd regression tests for live and summary responses, blank replacements,\nand retries that produce only progress or no new messages.\n\nGitOrigin-RevId: 89459c2acb1237b98b37ef755b0170423f0a96ea",
+            "url": "https://github.com/openai/codex/commit/9e7ae8456a033f0850f6684b8007642e56185d72"
+          },
+          {
+            "sha": "cc7c7bcc2f43b77de252b64e25e157ce07318474",
+            "title": "Support switching models during a turn in the Python SDK (#71218)",
+            "message": "Support switching models during a turn in the Python SDK (#71218)\n\n## Why\n\nA caller may want a different model to handle the response to a tool call\nwithout restarting the turn or changing the model for future turns.\n\n## What changed\n\nAdd experimental `set_model(model)` to synchronous and asynchronous turn\nhandles. With `features.step_model_switching` and the experimental API\nenabled, the update applies only to requests that have yet to start in\nthe targeted turn.\n\nThe method returns `True` when the runtime accepts the update, even if\nthe turn finishes before another request. It returns `False` if the\ntarget turn is unavailable, leaving any newer turn untouched.\n\n## Testing\n\nAdd tests for switching models between steps, handling completion before\nthe update reply, and reporting invalid input or unavailable capabilities.\n\nGitOrigin-RevId: b5327fdec29a1e73c3d6346da659179b2d006ab3",
+            "url": "https://github.com/openai/codex/commit/cc7c7bcc2f43b77de252b64e25e157ce07318474"
+          },
+          {
+            "sha": "bce74f8dcd9704c69ed2561071344195ad0f154c",
+            "title": "Add isolated tool jobs to the Python SDK (#71220)",
+            "message": "Add isolated tool jobs to the Python SDK (#71220)\n\n## Why\n\nOrdinary threads can use built-in tools and MCP servers alongside application functions. Some jobs need to limit Codex to the functions the caller supplies.\n\n## What changed\n\nAdd `isolated_tools.run()` and `isolated_tools.run_async()` to run one text prompt on a fresh ephemeral thread. Before binding functions or sending the prompt, require App Server to confirm tool isolation, an empty environment list, and no instruction files. Raise `CodexError` if confirmation is missing.\n\nThe functions still run with the application's permissions. Both helpers require Codex CLI `0.179.0` or newer.\n\n## Testing\n\nAdd tests for both helpers, missing isolation confirmation, rejected built-in tool calls, and cancellation that discards late results.\n\nGitOrigin-RevId: aa94044440b654330e0496c2e807620873fa1ecf",
+            "url": "https://github.com/openai/codex/commit/bce74f8dcd9704c69ed2561071344195ad0f154c"
+          },
+          {
+            "sha": "93eb80596b33c716c3f7250bc828e53086200f11",
+            "title": "Add a shared reader-writer lock for Python SDK tools (#71221)",
+            "message": "Add a shared reader-writer lock for Python SDK tools (#71221)\n\n## Why\n\nPython tools can run concurrently. Tools that share mutable data may need exclusive access for updates while still allowing reads to overlap.\n\n## What changed\n\nPass `lock.read(fn)` and `lock.write(fn)` to `with_tools()` using the same `ToolLock` across tools, threads, or clients in one process. A queued writer waits for earlier calls to finish and blocks later readers and writers. Plain functions keep their existing concurrency behavior.\n\nBoth sync and async clients hold the lock until the underlying work finishes, even if the call is cancelled.\n\n## Testing\n\nAdd tests for overlapping reads, writer ordering, cancellation, and exclusive access in direct and code mode calls.\n\nGitOrigin-RevId: 4c0c6679f3ac3401d7f3ebffdab3f37fbbb22419",
+            "url": "https://github.com/openai/codex/commit/93eb80596b33c716c3f7250bc828e53086200f11"
+          },
+          {
+            "sha": "2c2394b0b219ba456938f3e8bd0c588f6b16e1f2",
+            "title": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)",
+            "message": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)\n\n## Why\n\nWhen a turn failed, `stream_text()` ended silently. Callers could mistake partial output for a complete answer.\n\n## What changed\n\nBoth sync and async clients now raise `TurnFailedError` during iteration, matching `run()`. Document how to catch the exception around the loop, since a turn can fail before the first delta or after partial output.\n\n## Testing\n\nAdd regression tests for both clients covering failures before and after output, preservation of server error details, and normal stream termination for completed and interrupted turns.\n\nGitOrigin-RevId: 8c12b88ebbce95b2b5a587cb5b92e17c3c118788",
+            "url": "https://github.com/openai/codex/commit/2c2394b0b219ba456938f3e8bd0c588f6b16e1f2"
+          },
+          {
+            "sha": "d67252e7481ca803a546071fd1d28a14567adc5b",
+            "title": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)",
+            "message": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)\n\nUse `codex.threadTags` to tag saved threads by UUID and find thread IDs\nby tag. Tags stay in memory on one client across resumed handles.\n\nCall `codex.deleteThread(id, { confirm: true })` to permanently delete a\nsaved thread through App Server without starting a turn. Deletion affects\nall clients sharing the store and can also remove subagent threads. Only\nthe requested ID's local tags are cleared after a successful reply.\n\nAdd an interactive example and tests for tag isolation, explicit\nconfirmation, and preserving tags when deletion fails.\n\nGitOrigin-RevId: 2b421a909541adda7fe9e94cab6c3a49323a72e6",
+            "url": "https://github.com/openai/codex/commit/d67252e7481ca803a546071fd1d28a14567adc5b"
+          },
+          {
+            "sha": "1254da8f16c008751eb99495de85dabb795518ef",
+            "title": "Support per-thread instructions in the TypeScript SDK (#71229)",
+            "message": "Support per-thread instructions in the TypeScript SDK (#71229)\n\n## Why\n\nApplications can use a consistent review format across turns without changing the user's prompt or affecting other threads.\n\n## What changed\n\nAdd two optional settings to `startThread()`. Use `developerInstructions` to add guidance alongside the model's built-in instructions. Set `baseInstructions` to replace the built-in guidance entirely.\n\nReject blank strings and malformed Unicode. Keep explicit instructions ahead of client configuration across turns on the same `Thread`. Isolated jobs still require and use their own instructions from `isolatedDynamicTools`.\n\n## Testing\n\nAdd tests for preserving the default instructions and user prompt, applying overrides across turns on only the selected thread, and enforcing isolated job instructions.\n\nGitOrigin-RevId: 145a9620c40cd607ed895686b6c6db9b086d86dc",
+            "url": "https://github.com/openai/codex/commit/1254da8f16c008751eb99495de85dabb795518ef"
+          },
+          {
+            "sha": "fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16",
+            "title": "Let TypeScript SDK callers steer a running turn (#71230)",
+            "message": "Let TypeScript SDK callers steer a running turn (#71230)\n\nCallers can now send corrections while Codex works without starting a new turn. Pass `onTurnStarted` to `run()` or `runStreamed()` to receive an `ActiveTurn` handle. Its `steer()` promise resolves when App Server accepts the input. The answer still arrives through the original run.\n\nEach handle targets one thread and turn. When the turn ends or is canceled, pending corrections reject and the handle expires. Automatic goal continuations get fresh handles so delayed input cannot reach a later turn.\n\nAdd an interactive sample and tests for concurrent corrections, paused event readers, late replies, and steering while a tool awaits confirmation.\n\nGitOrigin-RevId: 559aa2132a29d0b5268255f1e0aa30e688d03917",
+            "url": "https://github.com/openai/codex/commit/fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16"
+          },
+          {
+            "sha": "966b4b198f0ab6743ef3b98460abec5cd198d910",
+            "title": "Support checked binary file downloads over exec-server Noise connections (#71239)",
+            "message": "Support checked binary file downloads over exec-server Noise connections (#71239)\n\n## Why\n\nThe default `fs/readFile` response buffers the entire file and encodes it as base64. Callers that need to authorize a download may also need the executor's resolved paths and local settings before any file data is sent.\n\n## What changed\n\nConcurrent Noise connections now advertise `checkedBinaryFileRead` during initialization. Clients can opt into binary streaming with `streamResponse: true` and `followSymlinks: false`. The default response stays unchanged.\n\nThe executor opens a sandboxed regular file once, reports its length with the first block, and uses acknowledgments to bound outstanding data across readers. Clients can cancel a stream and must receive the advertised byte count and a final JSON-RPC `null` result for success.\n\nWith `checkConfig`, the executor returns resolved paths and settings for review if it cannot proceed under the supplied authorization. The client can approve the pending read only on the same connection.\n\n## Testing\n\nAdd relay tests for sandboxed downloads and path aliases, plus protocol tests for backpressure, cancellation, deadlines, and incomplete or oversized responses.\n\nGitOrigin-RevId: e96f00bd3608cd98ccd5b4f0e7b18000973db2b0",
+            "url": "https://github.com/openai/codex/commit/966b4b198f0ab6743ef3b98460abec5cd198d910"
+          },
+          {
+            "sha": "f0f36e63beb5626729251413a2e4e615e088af39",
+            "title": "Release 0.181.0-alpha.32",
+            "message": "Release 0.181.0-alpha.32",
+            "url": "https://github.com/openai/codex/commit/f0f36e63beb5626729251413a2e4e615e088af39"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.31",
+          "head": "rust-v0.181.0-alpha.32",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.31...rust-v0.181.0-alpha.32",
+          "status": "diverged",
+          "total": 15,
+          "behind": 1,
+          "complete": true,
+          "fetched": 15
+        },
+        "comparisonError": null
+      }
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.31",
@@ -31746,7 +31859,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
+      "lastSuccessAt": "2026-12-28T00:01:58.490Z",
       "error": null,
       "count": 150
     },
@@ -31755,7 +31868,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
+      "lastSuccessAt": "2026-12-28T00:01:58.490Z",
       "error": null,
       "count": 10
     },
@@ -31764,7 +31877,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-27T20:12:10.558Z",
+      "lastSuccessAt": "2026-12-28T00:01:58.490Z",
       "error": null,
       "count": 25
     }
@@ -121557,6 +121670,257 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32:2026-12-28T00:01:58.858Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-28T00:01:58.858Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32",
+        "at": "2026-12-27T20:29:53.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+        "text": "0.181.0-alpha.32. Release 0.181.0-alpha.32",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.32",
+          "title": "0.181.0-alpha.32",
+          "body": "Release 0.181.0-alpha.32\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-28T00:01:58.867Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+          "publishedAt": "2026-12-27T20:21:22Z",
+          "commits": [
+            {
+              "sha": "b5899a303b6994aec88408efd5e768f6ba46fac2",
+              "title": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)",
+              "message": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)\n\n## Why\n\nPlugin MCP servers inherit the app server's working directory. Passing the physical checkout to `thread/start` alone can leave them running in the wrong directory.\n\n## What changed\n\nPass `--plugin-mcp-launch-cwd` for enabled local plugin stdio servers that inherit their working directory. Preserve explicit directories and Agent Plugin defaults. Keep the symlink in the thread's workspace roots so a fresh resume follows its current target.\n\nWhen comparing project configurations across nested symlinks, match the deepest verified path prefix first.\n\n## Testing\n\nExtend SDK tests to verify that servers start once in the physical checkout, follow a retargeted symlink on resume, and keep login-only API keys out of the app server environment.\n\nGitOrigin-RevId: 113ac796f89b07809db3de5ba476e7b5177a0632",
+              "url": "https://github.com/openai/codex/commit/b5899a303b6994aec88408efd5e768f6ba46fac2"
+            },
+            {
+              "sha": "c48627d7f9f2a0afbf4893471eee68e779e22efa",
+              "title": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)",
+              "message": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)\n\nA `turn/completed` handler can retry a failed turn before the stream yields\n`turn.failed`. Mark the completion notification as the final event when\n`onNotification` is set so the retry can reuse the retained writer.\n\nAdd a regression test that retries with a command still running, verifies\nthat the app server starts only once, and checks that the original stream\nstill yields `turn.failed` before throwing the provider error.\n\nGitOrigin-RevId: a8ac736df09428de3d1869ba589de672536d0914",
+              "url": "https://github.com/openai/codex/commit/c48627d7f9f2a0afbf4893471eee68e779e22efa"
+            },
+            {
+              "sha": "97ab8675be850fd299e309fa9350c6217e4187a3",
+              "title": "Stop buffering global notifications in high-level Python SDK clients (#71211)",
+              "message": "Stop buffering global notifications in high-level Python SDK clients (#71211)\n\n## Why\n\n`Codex` and `AsyncCodex` have no public reader for global notifications, so events such as `thread/status/changed` could accumulate in memory across turns.\n\n## What changed\n\nDisable the global queue for high-level clients, including after restarts and when using custom transports. Continue delivering notifications to turn subscribers. Low-level clients still buffer global notifications until callers read them with `next_notification()`.\n\n## Testing\n\nAdd regression tests that use weak references to verify that high-level clients release notification payloads. Check that low-level clients deliver events queued before the first read in order before reporting transport closure.\n\nGitOrigin-RevId: f12a9311aff0e2b353f53d0457f571a563d82cdf",
+              "url": "https://github.com/openai/codex/commit/97ab8675be850fd299e309fa9350c6217e4187a3"
+            },
+            {
+              "sha": "19455813f987646687bbbffba920b0b2a2cc4ba6",
+              "title": "Wait for local shutdown before restarting `AsyncCodex` (#71212)",
+              "message": "Wait for local shutdown before restarting `AsyncCodex` (#71212)\n\n## Why\n\nCancelling `AsyncCodex.close()` could let a new session start while the previous App Server process was still shutting down. If the shutdown executor rejected the work, the client could also lose its reference to a live session.\n\n## What changed\n\nReserve a shutdown worker before detaching the session. Make repeated calls to `close()` and new initialization attempts wait for local cleanup, including any child process that finishes launching during shutdown. Propagate cancellation once cleanup finishes.\n\nLet turn handles read buffered results from closed subscriptions without restarting the client.\n\n## Testing\n\nAdd Python SDK regression tests for cancelled and repeated shutdown, late child processes, worker startup failures, and turn handles that outlive their connection.\n\nGitOrigin-RevId: 3894da534c3aaf453009096aea31b0acc9fa8476",
+              "url": "https://github.com/openai/codex/commit/19455813f987646687bbbffba920b0b2a2cc4ba6"
+            },
+            {
+              "sha": "8d7785d4753f983354aa52f0910cf7e10515f876",
+              "title": "Resume unloaded threads on the first turn after unarchive in Python (#71215)",
+              "message": "Resume unloaded threads on the first turn after unarchive in Python (#71215)\n\n## Why\n\nUnarchiving a thread can leave it unloaded. Callers need to resume it to start a turn, but resuming can also restart a saved goal before the caller has set permissions for that turn.\n\n## What changed\n\nIn both `Codex` and `AsyncCodex`, callers can use `turn()` or `run()` directly on the thread returned by `thread_unarchive()`. Reading saved turns leaves the thread unloaded.\n\nBefore the first turn, recheck whether the thread still needs to be resumed so an explicit resume takes precedence. Pass the turn's `cwd`, `sandbox`, and `approval_mode` to the automatic resume so they apply as soon as a saved goal continues.\n\n## Testing\n\nExtend synchronous and asynchronous app-server lifecycle tests to start a turn after unarchiving and verify the assistant's response.\n\nGitOrigin-RevId: aa869ddb56395fbb14342f1ddaeb517400bcf0b2",
+              "url": "https://github.com/openai/codex/commit/8d7785d4753f983354aa52f0910cf7e10515f876"
+            },
+            {
+              "sha": "9e7ae8456a033f0850f6684b8007642e56185d72",
+              "title": "Fix final response selection after retries in the TypeScript SDK (#71217)",
+              "message": "Fix final response selection after retries in the TypeScript SDK (#71217)\n\n`Thread.run()` could return a stale `finalResponse` when an earlier\n`final_answer` took precedence over a retry's unphased answer.\n\nAfter a reported retry, keep the previous answer until a replacement\narrives so progress updates alone cannot erase it. For silent WebSocket\nretries, prefer the last nonblank unphased message when it matches the\nanswer selected in the turn summary.\n\nAdd regression tests for live and summary responses, blank replacements,\nand retries that produce only progress or no new messages.\n\nGitOrigin-RevId: 89459c2acb1237b98b37ef755b0170423f0a96ea",
+              "url": "https://github.com/openai/codex/commit/9e7ae8456a033f0850f6684b8007642e56185d72"
+            },
+            {
+              "sha": "cc7c7bcc2f43b77de252b64e25e157ce07318474",
+              "title": "Support switching models during a turn in the Python SDK (#71218)",
+              "message": "Support switching models during a turn in the Python SDK (#71218)\n\n## Why\n\nA caller may want a different model to handle the response to a tool call\nwithout restarting the turn or changing the model for future turns.\n\n## What changed\n\nAdd experimental `set_model(model)` to synchronous and asynchronous turn\nhandles. With `features.step_model_switching` and the experimental API\nenabled, the update applies only to requests that have yet to start in\nthe targeted turn.\n\nThe method returns `True` when the runtime accepts the update, even if\nthe turn finishes before another request. It returns `False` if the\ntarget turn is unavailable, leaving any newer turn untouched.\n\n## Testing\n\nAdd tests for switching models between steps, handling completion before\nthe update reply, and reporting invalid input or unavailable capabilities.\n\nGitOrigin-RevId: b5327fdec29a1e73c3d6346da659179b2d006ab3",
+              "url": "https://github.com/openai/codex/commit/cc7c7bcc2f43b77de252b64e25e157ce07318474"
+            },
+            {
+              "sha": "bce74f8dcd9704c69ed2561071344195ad0f154c",
+              "title": "Add isolated tool jobs to the Python SDK (#71220)",
+              "message": "Add isolated tool jobs to the Python SDK (#71220)\n\n## Why\n\nOrdinary threads can use built-in tools and MCP servers alongside application functions. Some jobs need to limit Codex to the functions the caller supplies.\n\n## What changed\n\nAdd `isolated_tools.run()` and `isolated_tools.run_async()` to run one text prompt on a fresh ephemeral thread. Before binding functions or sending the prompt, require App Server to confirm tool isolation, an empty environment list, and no instruction files. Raise `CodexError` if confirmation is missing.\n\nThe functions still run with the application's permissions. Both helpers require Codex CLI `0.179.0` or newer.\n\n## Testing\n\nAdd tests for both helpers, missing isolation confirmation, rejected built-in tool calls, and cancellation that discards late results.\n\nGitOrigin-RevId: aa94044440b654330e0496c2e807620873fa1ecf",
+              "url": "https://github.com/openai/codex/commit/bce74f8dcd9704c69ed2561071344195ad0f154c"
+            },
+            {
+              "sha": "93eb80596b33c716c3f7250bc828e53086200f11",
+              "title": "Add a shared reader-writer lock for Python SDK tools (#71221)",
+              "message": "Add a shared reader-writer lock for Python SDK tools (#71221)\n\n## Why\n\nPython tools can run concurrently. Tools that share mutable data may need exclusive access for updates while still allowing reads to overlap.\n\n## What changed\n\nPass `lock.read(fn)` and `lock.write(fn)` to `with_tools()` using the same `ToolLock` across tools, threads, or clients in one process. A queued writer waits for earlier calls to finish and blocks later readers and writers. Plain functions keep their existing concurrency behavior.\n\nBoth sync and async clients hold the lock until the underlying work finishes, even if the call is cancelled.\n\n## Testing\n\nAdd tests for overlapping reads, writer ordering, cancellation, and exclusive access in direct and code mode calls.\n\nGitOrigin-RevId: 4c0c6679f3ac3401d7f3ebffdab3f37fbbb22419",
+              "url": "https://github.com/openai/codex/commit/93eb80596b33c716c3f7250bc828e53086200f11"
+            },
+            {
+              "sha": "2c2394b0b219ba456938f3e8bd0c588f6b16e1f2",
+              "title": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)",
+              "message": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)\n\n## Why\n\nWhen a turn failed, `stream_text()` ended silently. Callers could mistake partial output for a complete answer.\n\n## What changed\n\nBoth sync and async clients now raise `TurnFailedError` during iteration, matching `run()`. Document how to catch the exception around the loop, since a turn can fail before the first delta or after partial output.\n\n## Testing\n\nAdd regression tests for both clients covering failures before and after output, preservation of server error details, and normal stream termination for completed and interrupted turns.\n\nGitOrigin-RevId: 8c12b88ebbce95b2b5a587cb5b92e17c3c118788",
+              "url": "https://github.com/openai/codex/commit/2c2394b0b219ba456938f3e8bd0c588f6b16e1f2"
+            },
+            {
+              "sha": "d67252e7481ca803a546071fd1d28a14567adc5b",
+              "title": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)",
+              "message": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)\n\nUse `codex.threadTags` to tag saved threads by UUID and find thread IDs\nby tag. Tags stay in memory on one client across resumed handles.\n\nCall `codex.deleteThread(id, { confirm: true })` to permanently delete a\nsaved thread through App Server without starting a turn. Deletion affects\nall clients sharing the store and can also remove subagent threads. Only\nthe requested ID's local tags are cleared after a successful reply.\n\nAdd an interactive example and tests for tag isolation, explicit\nconfirmation, and preserving tags when deletion fails.\n\nGitOrigin-RevId: 2b421a909541adda7fe9e94cab6c3a49323a72e6",
+              "url": "https://github.com/openai/codex/commit/d67252e7481ca803a546071fd1d28a14567adc5b"
+            },
+            {
+              "sha": "1254da8f16c008751eb99495de85dabb795518ef",
+              "title": "Support per-thread instructions in the TypeScript SDK (#71229)",
+              "message": "Support per-thread instructions in the TypeScript SDK (#71229)\n\n## Why\n\nApplications can use a consistent review format across turns without changing the user's prompt or affecting other threads.\n\n## What changed\n\nAdd two optional settings to `startThread()`. Use `developerInstructions` to add guidance alongside the model's built-in instructions. Set `baseInstructions` to replace the built-in guidance entirely.\n\nReject blank strings and malformed Unicode. Keep explicit instructions ahead of client configuration across turns on the same `Thread`. Isolated jobs still require and use their own instructions from `isolatedDynamicTools`.\n\n## Testing\n\nAdd tests for preserving the default instructions and user prompt, applying overrides across turns on only the selected thread, and enforcing isolated job instructions.\n\nGitOrigin-RevId: 145a9620c40cd607ed895686b6c6db9b086d86dc",
+              "url": "https://github.com/openai/codex/commit/1254da8f16c008751eb99495de85dabb795518ef"
+            },
+            {
+              "sha": "fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16",
+              "title": "Let TypeScript SDK callers steer a running turn (#71230)",
+              "message": "Let TypeScript SDK callers steer a running turn (#71230)\n\nCallers can now send corrections while Codex works without starting a new turn. Pass `onTurnStarted` to `run()` or `runStreamed()` to receive an `ActiveTurn` handle. Its `steer()` promise resolves when App Server accepts the input. The answer still arrives through the original run.\n\nEach handle targets one thread and turn. When the turn ends or is canceled, pending corrections reject and the handle expires. Automatic goal continuations get fresh handles so delayed input cannot reach a later turn.\n\nAdd an interactive sample and tests for concurrent corrections, paused event readers, late replies, and steering while a tool awaits confirmation.\n\nGitOrigin-RevId: 559aa2132a29d0b5268255f1e0aa30e688d03917",
+              "url": "https://github.com/openai/codex/commit/fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16"
+            },
+            {
+              "sha": "966b4b198f0ab6743ef3b98460abec5cd198d910",
+              "title": "Support checked binary file downloads over exec-server Noise connections (#71239)",
+              "message": "Support checked binary file downloads over exec-server Noise connections (#71239)\n\n## Why\n\nThe default `fs/readFile` response buffers the entire file and encodes it as base64. Callers that need to authorize a download may also need the executor's resolved paths and local settings before any file data is sent.\n\n## What changed\n\nConcurrent Noise connections now advertise `checkedBinaryFileRead` during initialization. Clients can opt into binary streaming with `streamResponse: true` and `followSymlinks: false`. The default response stays unchanged.\n\nThe executor opens a sandboxed regular file once, reports its length with the first block, and uses acknowledgments to bound outstanding data across readers. Clients can cancel a stream and must receive the advertised byte count and a final JSON-RPC `null` result for success.\n\nWith `checkConfig`, the executor returns resolved paths and settings for review if it cannot proceed under the supplied authorization. The client can approve the pending read only on the same connection.\n\n## Testing\n\nAdd relay tests for sandboxed downloads and path aliases, plus protocol tests for backpressure, cancellation, deadlines, and incomplete or oversized responses.\n\nGitOrigin-RevId: e96f00bd3608cd98ccd5b4f0e7b18000973db2b0",
+              "url": "https://github.com/openai/codex/commit/966b4b198f0ab6743ef3b98460abec5cd198d910"
+            },
+            {
+              "sha": "f0f36e63beb5626729251413a2e4e615e088af39",
+              "title": "Release 0.181.0-alpha.32",
+              "message": "Release 0.181.0-alpha.32",
+              "url": "https://github.com/openai/codex/commit/f0f36e63beb5626729251413a2e4e615e088af39"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.31",
+            "head": "rust-v0.181.0-alpha.32",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.31...rust-v0.181.0-alpha.32",
+            "status": "diverged",
+            "total": 15,
+            "behind": 1,
+            "complete": true,
+            "fetched": 15
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.32:2026-12-28T00:01:58.858Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-28T00:01:58.858Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.32",
+        "title": "0.181.0-alpha.32",
+        "body": "Release 0.181.0-alpha.32\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-28T00:01:58.867Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+        "publishedAt": "2026-12-27T20:21:22Z",
+        "commits": [
+          {
+            "sha": "b5899a303b6994aec88408efd5e768f6ba46fac2",
+            "title": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)",
+            "message": "Fix plugin MCP launch directories for symlinked TypeScript SDK projects (#71208)\n\n## Why\n\nPlugin MCP servers inherit the app server's working directory. Passing the physical checkout to `thread/start` alone can leave them running in the wrong directory.\n\n## What changed\n\nPass `--plugin-mcp-launch-cwd` for enabled local plugin stdio servers that inherit their working directory. Preserve explicit directories and Agent Plugin defaults. Keep the symlink in the thread's workspace roots so a fresh resume follows its current target.\n\nWhen comparing project configurations across nested symlinks, match the deepest verified path prefix first.\n\n## Testing\n\nExtend SDK tests to verify that servers start once in the physical checkout, follow a retargeted symlink on resume, and keep login-only API keys out of the app server environment.\n\nGitOrigin-RevId: 113ac796f89b07809db3de5ba476e7b5177a0632",
+            "url": "https://github.com/openai/codex/commit/b5899a303b6994aec88408efd5e768f6ba46fac2"
+          },
+          {
+            "sha": "c48627d7f9f2a0afbf4893471eee68e779e22efa",
+            "title": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)",
+            "message": "Reuse the TypeScript SDK writer on retries from failed turn callbacks (#71210)\n\nA `turn/completed` handler can retry a failed turn before the stream yields\n`turn.failed`. Mark the completion notification as the final event when\n`onNotification` is set so the retry can reuse the retained writer.\n\nAdd a regression test that retries with a command still running, verifies\nthat the app server starts only once, and checks that the original stream\nstill yields `turn.failed` before throwing the provider error.\n\nGitOrigin-RevId: a8ac736df09428de3d1869ba589de672536d0914",
+            "url": "https://github.com/openai/codex/commit/c48627d7f9f2a0afbf4893471eee68e779e22efa"
+          },
+          {
+            "sha": "97ab8675be850fd299e309fa9350c6217e4187a3",
+            "title": "Stop buffering global notifications in high-level Python SDK clients (#71211)",
+            "message": "Stop buffering global notifications in high-level Python SDK clients (#71211)\n\n## Why\n\n`Codex` and `AsyncCodex` have no public reader for global notifications, so events such as `thread/status/changed` could accumulate in memory across turns.\n\n## What changed\n\nDisable the global queue for high-level clients, including after restarts and when using custom transports. Continue delivering notifications to turn subscribers. Low-level clients still buffer global notifications until callers read them with `next_notification()`.\n\n## Testing\n\nAdd regression tests that use weak references to verify that high-level clients release notification payloads. Check that low-level clients deliver events queued before the first read in order before reporting transport closure.\n\nGitOrigin-RevId: f12a9311aff0e2b353f53d0457f571a563d82cdf",
+            "url": "https://github.com/openai/codex/commit/97ab8675be850fd299e309fa9350c6217e4187a3"
+          },
+          {
+            "sha": "19455813f987646687bbbffba920b0b2a2cc4ba6",
+            "title": "Wait for local shutdown before restarting `AsyncCodex` (#71212)",
+            "message": "Wait for local shutdown before restarting `AsyncCodex` (#71212)\n\n## Why\n\nCancelling `AsyncCodex.close()` could let a new session start while the previous App Server process was still shutting down. If the shutdown executor rejected the work, the client could also lose its reference to a live session.\n\n## What changed\n\nReserve a shutdown worker before detaching the session. Make repeated calls to `close()` and new initialization attempts wait for local cleanup, including any child process that finishes launching during shutdown. Propagate cancellation once cleanup finishes.\n\nLet turn handles read buffered results from closed subscriptions without restarting the client.\n\n## Testing\n\nAdd Python SDK regression tests for cancelled and repeated shutdown, late child processes, worker startup failures, and turn handles that outlive their connection.\n\nGitOrigin-RevId: 3894da534c3aaf453009096aea31b0acc9fa8476",
+            "url": "https://github.com/openai/codex/commit/19455813f987646687bbbffba920b0b2a2cc4ba6"
+          },
+          {
+            "sha": "8d7785d4753f983354aa52f0910cf7e10515f876",
+            "title": "Resume unloaded threads on the first turn after unarchive in Python (#71215)",
+            "message": "Resume unloaded threads on the first turn after unarchive in Python (#71215)\n\n## Why\n\nUnarchiving a thread can leave it unloaded. Callers need to resume it to start a turn, but resuming can also restart a saved goal before the caller has set permissions for that turn.\n\n## What changed\n\nIn both `Codex` and `AsyncCodex`, callers can use `turn()` or `run()` directly on the thread returned by `thread_unarchive()`. Reading saved turns leaves the thread unloaded.\n\nBefore the first turn, recheck whether the thread still needs to be resumed so an explicit resume takes precedence. Pass the turn's `cwd`, `sandbox`, and `approval_mode` to the automatic resume so they apply as soon as a saved goal continues.\n\n## Testing\n\nExtend synchronous and asynchronous app-server lifecycle tests to start a turn after unarchiving and verify the assistant's response.\n\nGitOrigin-RevId: aa869ddb56395fbb14342f1ddaeb517400bcf0b2",
+            "url": "https://github.com/openai/codex/commit/8d7785d4753f983354aa52f0910cf7e10515f876"
+          },
+          {
+            "sha": "9e7ae8456a033f0850f6684b8007642e56185d72",
+            "title": "Fix final response selection after retries in the TypeScript SDK (#71217)",
+            "message": "Fix final response selection after retries in the TypeScript SDK (#71217)\n\n`Thread.run()` could return a stale `finalResponse` when an earlier\n`final_answer` took precedence over a retry's unphased answer.\n\nAfter a reported retry, keep the previous answer until a replacement\narrives so progress updates alone cannot erase it. For silent WebSocket\nretries, prefer the last nonblank unphased message when it matches the\nanswer selected in the turn summary.\n\nAdd regression tests for live and summary responses, blank replacements,\nand retries that produce only progress or no new messages.\n\nGitOrigin-RevId: 89459c2acb1237b98b37ef755b0170423f0a96ea",
+            "url": "https://github.com/openai/codex/commit/9e7ae8456a033f0850f6684b8007642e56185d72"
+          },
+          {
+            "sha": "cc7c7bcc2f43b77de252b64e25e157ce07318474",
+            "title": "Support switching models during a turn in the Python SDK (#71218)",
+            "message": "Support switching models during a turn in the Python SDK (#71218)\n\n## Why\n\nA caller may want a different model to handle the response to a tool call\nwithout restarting the turn or changing the model for future turns.\n\n## What changed\n\nAdd experimental `set_model(model)` to synchronous and asynchronous turn\nhandles. With `features.step_model_switching` and the experimental API\nenabled, the update applies only to requests that have yet to start in\nthe targeted turn.\n\nThe method returns `True` when the runtime accepts the update, even if\nthe turn finishes before another request. It returns `False` if the\ntarget turn is unavailable, leaving any newer turn untouched.\n\n## Testing\n\nAdd tests for switching models between steps, handling completion before\nthe update reply, and reporting invalid input or unavailable capabilities.\n\nGitOrigin-RevId: b5327fdec29a1e73c3d6346da659179b2d006ab3",
+            "url": "https://github.com/openai/codex/commit/cc7c7bcc2f43b77de252b64e25e157ce07318474"
+          },
+          {
+            "sha": "bce74f8dcd9704c69ed2561071344195ad0f154c",
+            "title": "Add isolated tool jobs to the Python SDK (#71220)",
+            "message": "Add isolated tool jobs to the Python SDK (#71220)\n\n## Why\n\nOrdinary threads can use built-in tools and MCP servers alongside application functions. Some jobs need to limit Codex to the functions the caller supplies.\n\n## What changed\n\nAdd `isolated_tools.run()` and `isolated_tools.run_async()` to run one text prompt on a fresh ephemeral thread. Before binding functions or sending the prompt, require App Server to confirm tool isolation, an empty environment list, and no instruction files. Raise `CodexError` if confirmation is missing.\n\nThe functions still run with the application's permissions. Both helpers require Codex CLI `0.179.0` or newer.\n\n## Testing\n\nAdd tests for both helpers, missing isolation confirmation, rejected built-in tool calls, and cancellation that discards late results.\n\nGitOrigin-RevId: aa94044440b654330e0496c2e807620873fa1ecf",
+            "url": "https://github.com/openai/codex/commit/bce74f8dcd9704c69ed2561071344195ad0f154c"
+          },
+          {
+            "sha": "93eb80596b33c716c3f7250bc828e53086200f11",
+            "title": "Add a shared reader-writer lock for Python SDK tools (#71221)",
+            "message": "Add a shared reader-writer lock for Python SDK tools (#71221)\n\n## Why\n\nPython tools can run concurrently. Tools that share mutable data may need exclusive access for updates while still allowing reads to overlap.\n\n## What changed\n\nPass `lock.read(fn)` and `lock.write(fn)` to `with_tools()` using the same `ToolLock` across tools, threads, or clients in one process. A queued writer waits for earlier calls to finish and blocks later readers and writers. Plain functions keep their existing concurrency behavior.\n\nBoth sync and async clients hold the lock until the underlying work finishes, even if the call is cancelled.\n\n## Testing\n\nAdd tests for overlapping reads, writer ordering, cancellation, and exclusive access in direct and code mode calls.\n\nGitOrigin-RevId: 4c0c6679f3ac3401d7f3ebffdab3f37fbbb22419",
+            "url": "https://github.com/openai/codex/commit/93eb80596b33c716c3f7250bc828e53086200f11"
+          },
+          {
+            "sha": "2c2394b0b219ba456938f3e8bd0c588f6b16e1f2",
+            "title": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)",
+            "message": "Raise `TurnFailedError` for failed turns in the Python SDK's `stream_text()` (#71222)\n\n## Why\n\nWhen a turn failed, `stream_text()` ended silently. Callers could mistake partial output for a complete answer.\n\n## What changed\n\nBoth sync and async clients now raise `TurnFailedError` during iteration, matching `run()`. Document how to catch the exception around the loop, since a turn can fail before the first delta or after partial output.\n\n## Testing\n\nAdd regression tests for both clients covering failures before and after output, preservation of server error details, and normal stream termination for completed and interrupted turns.\n\nGitOrigin-RevId: 8c12b88ebbce95b2b5a587cb5b92e17c3c118788",
+            "url": "https://github.com/openai/codex/commit/2c2394b0b219ba456938f3e8bd0c588f6b16e1f2"
+          },
+          {
+            "sha": "d67252e7481ca803a546071fd1d28a14567adc5b",
+            "title": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)",
+            "message": "Add local thread tags and confirmed thread deletion to the TypeScript SDK (#71227)\n\nUse `codex.threadTags` to tag saved threads by UUID and find thread IDs\nby tag. Tags stay in memory on one client across resumed handles.\n\nCall `codex.deleteThread(id, { confirm: true })` to permanently delete a\nsaved thread through App Server without starting a turn. Deletion affects\nall clients sharing the store and can also remove subagent threads. Only\nthe requested ID's local tags are cleared after a successful reply.\n\nAdd an interactive example and tests for tag isolation, explicit\nconfirmation, and preserving tags when deletion fails.\n\nGitOrigin-RevId: 2b421a909541adda7fe9e94cab6c3a49323a72e6",
+            "url": "https://github.com/openai/codex/commit/d67252e7481ca803a546071fd1d28a14567adc5b"
+          },
+          {
+            "sha": "1254da8f16c008751eb99495de85dabb795518ef",
+            "title": "Support per-thread instructions in the TypeScript SDK (#71229)",
+            "message": "Support per-thread instructions in the TypeScript SDK (#71229)\n\n## Why\n\nApplications can use a consistent review format across turns without changing the user's prompt or affecting other threads.\n\n## What changed\n\nAdd two optional settings to `startThread()`. Use `developerInstructions` to add guidance alongside the model's built-in instructions. Set `baseInstructions` to replace the built-in guidance entirely.\n\nReject blank strings and malformed Unicode. Keep explicit instructions ahead of client configuration across turns on the same `Thread`. Isolated jobs still require and use their own instructions from `isolatedDynamicTools`.\n\n## Testing\n\nAdd tests for preserving the default instructions and user prompt, applying overrides across turns on only the selected thread, and enforcing isolated job instructions.\n\nGitOrigin-RevId: 145a9620c40cd607ed895686b6c6db9b086d86dc",
+            "url": "https://github.com/openai/codex/commit/1254da8f16c008751eb99495de85dabb795518ef"
+          },
+          {
+            "sha": "fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16",
+            "title": "Let TypeScript SDK callers steer a running turn (#71230)",
+            "message": "Let TypeScript SDK callers steer a running turn (#71230)\n\nCallers can now send corrections while Codex works without starting a new turn. Pass `onTurnStarted` to `run()` or `runStreamed()` to receive an `ActiveTurn` handle. Its `steer()` promise resolves when App Server accepts the input. The answer still arrives through the original run.\n\nEach handle targets one thread and turn. When the turn ends or is canceled, pending corrections reject and the handle expires. Automatic goal continuations get fresh handles so delayed input cannot reach a later turn.\n\nAdd an interactive sample and tests for concurrent corrections, paused event readers, late replies, and steering while a tool awaits confirmation.\n\nGitOrigin-RevId: 559aa2132a29d0b5268255f1e0aa30e688d03917",
+            "url": "https://github.com/openai/codex/commit/fbcfc5c19f3a8a77f6c282f4ef7a792c1849fc16"
+          },
+          {
+            "sha": "966b4b198f0ab6743ef3b98460abec5cd198d910",
+            "title": "Support checked binary file downloads over exec-server Noise connections (#71239)",
+            "message": "Support checked binary file downloads over exec-server Noise connections (#71239)\n\n## Why\n\nThe default `fs/readFile` response buffers the entire file and encodes it as base64. Callers that need to authorize a download may also need the executor's resolved paths and local settings before any file data is sent.\n\n## What changed\n\nConcurrent Noise connections now advertise `checkedBinaryFileRead` during initialization. Clients can opt into binary streaming with `streamResponse: true` and `followSymlinks: false`. The default response stays unchanged.\n\nThe executor opens a sandboxed regular file once, reports its length with the first block, and uses acknowledgments to bound outstanding data across readers. Clients can cancel a stream and must receive the advertised byte count and a final JSON-RPC `null` result for success.\n\nWith `checkConfig`, the executor returns resolved paths and settings for review if it cannot proceed under the supplied authorization. The client can approve the pending read only on the same connection.\n\n## Testing\n\nAdd relay tests for sandboxed downloads and path aliases, plus protocol tests for backpressure, cancellation, deadlines, and incomplete or oversized responses.\n\nGitOrigin-RevId: e96f00bd3608cd98ccd5b4f0e7b18000973db2b0",
+            "url": "https://github.com/openai/codex/commit/966b4b198f0ab6743ef3b98460abec5cd198d910"
+          },
+          {
+            "sha": "f0f36e63beb5626729251413a2e4e615e088af39",
+            "title": "Release 0.181.0-alpha.32",
+            "message": "Release 0.181.0-alpha.32",
+            "url": "https://github.com/openai/codex/commit/f0f36e63beb5626729251413a2e4e615e088af39"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.31",
+          "head": "rust-v0.181.0-alpha.32",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.31...rust-v0.181.0-alpha.32",
+          "status": "diverged",
+          "total": 15,
+          "behind": 1,
+          "complete": true,
+          "fetched": 15
+        },
+        "comparisonError": null
+      }
     }
   ],
   "releaseRequests": {
@@ -121626,8 +121990,7 @@
       "rust-v0.181.0-alpha.12": 1798060276236,
       "rust-v0.181.0-alpha.14": 1798076237540,
       "rust-v0.181.0-alpha.21": 1798160971850,
-      "rust-v0.181.0-alpha.25": 1798337244888,
-      "rust-v0.181.0-alpha.32": 1798403231026
+      "rust-v0.181.0-alpha.25": 1798337244888
     }
   }
 }
