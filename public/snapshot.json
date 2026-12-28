@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T06:04:33.775Z",
+  "generatedAt": "2026-12-28T16:24:37.221Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31854,9 +31854,9 @@
     },
     {
       "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.33",
-      "at": "2026-12-28T05:47:03.000Z",
+      "at": "2026-12-28T07:01:10.000Z",
       "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
-      "text": "rust-v0.181.0-alpha.33. Release 0.181.0-alpha.33",
+      "text": "0.181.0-alpha.33. Release 0.181.0-alpha.33",
       "kind": "release",
       "status": "post",
       "author": "Codex Releases",
@@ -31865,7 +31865,42 @@
         "release"
       ],
       "origin": "direct-official",
-      "prerelease": true
+      "prerelease": true,
+      "releaseNotes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.33",
+        "title": "0.181.0-alpha.33",
+        "body": "Release 0.181.0-alpha.33\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-28T16:24:37.227Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+        "publishedAt": "2026-12-28T06:53:21Z",
+        "commits": [
+          {
+            "sha": "8eb11e410dab255ba2cb9ab4545b73e4805a3e1a",
+            "title": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)",
+            "message": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)\n\nMoving the cursor into an existing thread name leaves the text unchanged,\nso a late suggestion could replace the name and move the cursor before\nthe user started typing.\n\nApply the suggestion only if the text is unedited and the cursor is at\nthe end. This still allows suggestions when the user moves away and\nreturns to the end before the suggestion arrives.\n\nAdd regression tests for editing in place, Vim normal mode, and returning\nto the end, plus a snapshot of the `/rename` popup retaining the name.\n\nGitOrigin-RevId: 7fee82d9a49c1def6b7d516b395b6d33eb8a2129",
+            "url": "https://github.com/openai/codex/commit/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"
+          },
+          {
+            "sha": "cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9",
+            "title": "Release 0.181.0-alpha.33",
+            "message": "Release 0.181.0-alpha.33",
+            "url": "https://github.com/openai/codex/commit/cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.32",
+          "head": "rust-v0.181.0-alpha.33",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.32...rust-v0.181.0-alpha.33",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
     }
   ],
   "sources": {
@@ -31874,7 +31909,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-28T06:04:33.293Z",
+      "lastSuccessAt": "2026-12-28T16:24:36.869Z",
       "error": null,
       "count": 150
     },
@@ -31883,7 +31918,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-28T06:04:33.293Z",
+      "lastSuccessAt": "2026-12-28T16:24:36.869Z",
       "error": null,
       "count": 10
     },
@@ -31892,7 +31927,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-28T06:04:33.293Z",
+      "lastSuccessAt": "2026-12-28T16:24:36.869Z",
       "error": null,
       "count": 25
     }
@@ -121956,6 +121991,101 @@
         "origin": "direct-official",
         "prerelease": true
       }
+    },
+    {
+      "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.33:2026-12-28T16:24:37.221Z",
+      "kind": "official-item-observed",
+      "at": "2026-12-28T16:24:37.221Z",
+      "item": {
+        "id": "codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.33",
+        "at": "2026-12-28T07:01:10.000Z",
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+        "text": "0.181.0-alpha.33. Release 0.181.0-alpha.33",
+        "kind": "release",
+        "status": "post",
+        "author": "Codex Releases",
+        "hasAnnouncement": true,
+        "tags": [
+          "release"
+        ],
+        "origin": "direct-official",
+        "prerelease": true,
+        "releaseNotes": {
+          "version": 1,
+          "tag": "rust-v0.181.0-alpha.33",
+          "title": "0.181.0-alpha.33",
+          "body": "Release 0.181.0-alpha.33\n\n",
+          "authored": false,
+          "fetchedAt": "2026-12-28T16:24:37.227Z",
+          "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+          "publishedAt": "2026-12-28T06:53:21Z",
+          "commits": [
+            {
+              "sha": "8eb11e410dab255ba2cb9ab4545b73e4805a3e1a",
+              "title": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)",
+              "message": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)\n\nMoving the cursor into an existing thread name leaves the text unchanged,\nso a late suggestion could replace the name and move the cursor before\nthe user started typing.\n\nApply the suggestion only if the text is unedited and the cursor is at\nthe end. This still allows suggestions when the user moves away and\nreturns to the end before the suggestion arrives.\n\nAdd regression tests for editing in place, Vim normal mode, and returning\nto the end, plus a snapshot of the `/rename` popup retaining the name.\n\nGitOrigin-RevId: 7fee82d9a49c1def6b7d516b395b6d33eb8a2129",
+              "url": "https://github.com/openai/codex/commit/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"
+            },
+            {
+              "sha": "cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9",
+              "title": "Release 0.181.0-alpha.33",
+              "message": "Release 0.181.0-alpha.33",
+              "url": "https://github.com/openai/codex/commit/cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9"
+            }
+          ],
+          "comparison": {
+            "base": "rust-v0.181.0-alpha.32",
+            "head": "rust-v0.181.0-alpha.33",
+            "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.32...rust-v0.181.0-alpha.33",
+            "status": "diverged",
+            "total": 2,
+            "behind": 1,
+            "complete": true,
+            "fetched": 2
+          },
+          "comparisonError": null
+        }
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.33:2026-12-28T16:24:37.221Z",
+      "kind": "release-notes-saved",
+      "at": "2026-12-28T16:24:37.221Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.33",
+        "title": "0.181.0-alpha.33",
+        "body": "Release 0.181.0-alpha.33\n\n",
+        "authored": false,
+        "fetchedAt": "2026-12-28T16:24:37.227Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+        "publishedAt": "2026-12-28T06:53:21Z",
+        "commits": [
+          {
+            "sha": "8eb11e410dab255ba2cb9ab4545b73e4805a3e1a",
+            "title": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)",
+            "message": "Preserve the cursor position when a late `/rename` suggestion arrives (#71323)\n\nMoving the cursor into an existing thread name leaves the text unchanged,\nso a late suggestion could replace the name and move the cursor before\nthe user started typing.\n\nApply the suggestion only if the text is unedited and the cursor is at\nthe end. This still allows suggestions when the user moves away and\nreturns to the end before the suggestion arrives.\n\nAdd regression tests for editing in place, Vim normal mode, and returning\nto the end, plus a snapshot of the `/rename` popup retaining the name.\n\nGitOrigin-RevId: 7fee82d9a49c1def6b7d516b395b6d33eb8a2129",
+            "url": "https://github.com/openai/codex/commit/8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"
+          },
+          {
+            "sha": "cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9",
+            "title": "Release 0.181.0-alpha.33",
+            "message": "Release 0.181.0-alpha.33",
+            "url": "https://github.com/openai/codex/commit/cc4a41c7a94a85d3fa2207e8b2a0fd4ae1bbdcf9"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.32",
+          "head": "rust-v0.181.0-alpha.33",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.32...rust-v0.181.0-alpha.33",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
     }
   ],
   "releaseRequests": {
@@ -122025,8 +122155,7 @@
       "rust-v0.181.0-alpha.12": 1798060276236,
       "rust-v0.181.0-alpha.14": 1798076237540,
       "rust-v0.181.0-alpha.21": 1798160971850,
-      "rust-v0.181.0-alpha.25": 1798337244888,
-      "rust-v0.181.0-alpha.33": 1798438773781
+      "rust-v0.181.0-alpha.25": 1798337244888
     }
   }
 }
