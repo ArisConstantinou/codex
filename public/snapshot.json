@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T16:00:00.766Z",
+  "generatedAt": "2026-12-29T22:10:33.297Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31959,7 +31959,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2026-12-29T16:00:00.415Z",
+      "lastSuccessAt": "2026-12-29T22:10:32.883Z",
       "error": null,
       "count": 150
     },
@@ -31968,7 +31968,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2026-12-29T16:00:00.415Z",
+      "lastSuccessAt": "2026-12-29T22:10:32.883Z",
       "error": null,
       "count": 10
     },
@@ -31977,7 +31977,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2026-12-29T16:00:00.415Z",
+      "lastSuccessAt": "2026-12-29T22:10:32.883Z",
       "error": null,
       "count": 25
     }
@@ -122314,7 +122314,7 @@
     }
   ],
   "releaseRequests": {
-    "blockedUntil": 1797786312000,
+    "blockedUntil": 1798582300000,
     "retryByTag": {
       "rust-v0.162.0-alpha.17": 1791321037742,
       "rust-v0.163.0-alpha.1": 1791488791542,
@@ -122380,7 +122380,8 @@
       "rust-v0.181.0-alpha.12": 1798060276236,
       "rust-v0.181.0-alpha.14": 1798076237540,
       "rust-v0.181.0-alpha.21": 1798160971850,
-      "rust-v0.181.0-alpha.25": 1798337244888
+      "rust-v0.181.0-alpha.25": 1798337244888,
+      "rust-v0.181.0-alpha.34": 1798582300000
     }
   }
 }
