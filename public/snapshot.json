@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T22:11:00.338Z",
+  "generatedAt": "2027-01-02T02:45:07.298Z",
   "items": [
     {
       "id": "openai-news:https://openai.com/index/practical-guide-building-gpt-6",
@@ -31922,7 +31922,7 @@
         "title": "0.181.0-alpha.34",
         "body": "Release 0.181.0-alpha.34\n\n",
         "authored": false,
-        "fetchedAt": "2027-01-01T22:11:00.342Z",
+        "fetchedAt": "2027-01-02T02:45:07.303Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
         "publishedAt": "2026-12-28T17:39:14Z",
         "commits": [
@@ -31975,7 +31975,7 @@
       "name": "OpenAI News",
       "url": "https://openai.com/news/rss.xml",
       "type": "rss",
-      "lastSuccessAt": "2027-01-01T22:10:59.965Z",
+      "lastSuccessAt": "2027-01-02T02:45:06.806Z",
       "error": null,
       "count": 150
     },
@@ -31984,7 +31984,7 @@
       "name": "Codex Releases",
       "url": "https://github.com/openai/codex/releases.atom",
       "type": "atom",
-      "lastSuccessAt": "2027-01-01T22:10:59.965Z",
+      "lastSuccessAt": "2027-01-02T02:45:06.806Z",
       "error": null,
       "count": 10
     },
@@ -31993,7 +31993,7 @@
       "name": "OpenAI Status",
       "url": "https://status.openai.com/api/v2/incidents.json",
       "type": "status",
-      "lastSuccessAt": "2027-01-01T22:10:59.965Z",
+      "lastSuccessAt": "2027-01-02T02:45:06.806Z",
       "error": null,
       "count": 25
     }
@@ -122760,6 +122760,46 @@
         "body": "Release 0.181.0-alpha.34\n\n",
         "authored": false,
         "fetchedAt": "2027-01-01T22:11:00.342Z",
+        "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+        "publishedAt": "2026-12-28T17:39:14Z",
+        "commits": [
+          {
+            "sha": "cfbdbdcc4a6308425c91e70d30fca332f1bdd530",
+            "title": "Support base-layout `Command+C` for TUI selection copy (#71421)",
+            "message": "Support base-layout `Command+C` for TUI selection copy (#71421)\n\n## Why\n\nOn a non-Latin keyboard layout, a terminal can report a non-ASCII character for `Command+C` even when it identifies the base key as `c`. The TUI could miss the copy shortcut in that case.\n\n## What changed\n\nUse the base-layout shortcut to copy selected text unless the active layout's key matches a binding or chord. Preserve the original key identity so holding the key across a focus or modifier change cannot trigger an unintended copy or insert text into the draft.\n\n## Testing\n\nAdd regression tests for copy precedence, key repeats after a composer chord, and held keys across changes to `Shift`, focus, and navigation.\n\nGitOrigin-RevId: 122eca6939cd90e3c70b3b52fce1fd5e9f235a79",
+            "url": "https://github.com/openai/codex/commit/cfbdbdcc4a6308425c91e70d30fca332f1bdd530"
+          },
+          {
+            "sha": "ca3330cf1adbff537f9e28969c3708981d73b88f",
+            "title": "Release 0.181.0-alpha.34",
+            "message": "Release 0.181.0-alpha.34",
+            "url": "https://github.com/openai/codex/commit/ca3330cf1adbff537f9e28969c3708981d73b88f"
+          }
+        ],
+        "comparison": {
+          "base": "rust-v0.181.0-alpha.33",
+          "head": "rust-v0.181.0-alpha.34",
+          "url": "https://github.com/openai/codex/compare/rust-v0.181.0-alpha.33...rust-v0.181.0-alpha.34",
+          "status": "diverged",
+          "total": 2,
+          "behind": 1,
+          "complete": true,
+          "fetched": 2
+        },
+        "comparisonError": null
+      }
+    },
+    {
+      "id": "notes:codex-releases:tag:github.com,2008:Repository/965415649/rust-v0.181.0-alpha.34:2027-01-02T02:45:07.298Z",
+      "kind": "release-notes-saved",
+      "at": "2027-01-02T02:45:07.298Z",
+      "notes": {
+        "version": 1,
+        "tag": "rust-v0.181.0-alpha.34",
+        "title": "0.181.0-alpha.34",
+        "body": "Release 0.181.0-alpha.34\n\n",
+        "authored": false,
+        "fetchedAt": "2027-01-02T02:45:07.303Z",
         "releaseUrl": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
         "publishedAt": "2026-12-28T17:39:14Z",
         "commits": [
